@@ -1,0 +1,26 @@
+name: Radar
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "Account names to check, with commas between them. Reads only, changes nothing."
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: radar
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          PROBE: ${{ inputs.probe }}
+        run: node scripts/radar.mjs
