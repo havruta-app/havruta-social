@@ -97,35 +97,36 @@
       }
     },
     {
-      "id": "g2-wa-sheet",
+      "id": "g4-np-sylvester",
       "type": "reel",
       "publish_at": "2026-12-31T19:37:00+02:00",
       "media": [
-        "media/g2-wa-sheet.mp4"
+        "media/g4-np-sylvester.mp4"
       ],
-      "cover": "media/g2-wa-sheet.jpg",
-      "caption": "דף נוסחאות אחד, 13 שבועות של חומר. מי מוותר על מה?\n\nמסמנים פתקים, בוחרים 2 עד 4 עמודות וגודל גופן, ומדפיסים. לפני זה תבדקו מה מותר להכניס אצלכם.\n\nשלחו לקבוצה של הקורס. ההדגמה פתוחה, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #דףנוסחאות #אוניברסיטה #מכללה",
+      "cover": "media/g4-np-sylvester.jpg",
+      "caption": "23:55 בסילבסטר. כולם סופרים לאחור, ואתם עוד מעלים PDF.\n\nכל ההגשות מהמודל ברשימה אחת, אז לפחות תדעו מראש מה מחכה לכם בחצות. החיבור למודל נבדק בטכניון ובאוניברסיטת חיפה.\n\nתייגו את מי שמגיש היום ב-23:59. הקישור בביו.\n\n#סילבסטר #סטודנטים #אוניברסיטה #מכללה #מודל",
       "status": "ready",
-      "origin": "g2-wa-sheet",
+      "origin": "g4-np-sylvester",
       "features": [
-        "cheat_sheet"
+        "deadlines"
       ],
       "dna": {
-        "generation": 2,
+        "generation": 4,
         "parent_id": null,
         "source": "wildcard",
-        "track": "study_tools",
-        "template": "whatsapp_drama",
-        "theme_skin": "organic_ios_dark",
-        "audio_bed": "bed_clean_groove",
+        "track": "moodle_chaos",
+        "template": "notification_panic",
+        "theme_skin": "havruta_midnight",
+        "audio_bed": "bed_urgent_tick",
         "has_live_clip": false,
-        "topic": "cheat_sheet",
-        "concept": "cheat_sheet",
+        "topic": "deadlines",
+        "concept": "sylvester_deadline",
+        "moment": "sylvester",
         "hook_type": "relatable_pov",
-        "hook_formula": "cold_open_demo",
-        "cta_trigger": "share_to_group",
-        "duration_sec": 10.9,
-        "duration_bucket": "short_11_15s",
+        "hook_formula": "deadline",
+        "cta_trigger": "tag_friend",
+        "duration_sec": 10.3,
+        "duration_bucket": "ultra_short_7_10s",
         "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
@@ -208,35 +209,36 @@
       }
     },
     {
-      "id": "g2-db-quota",
+      "id": "g4-cc-resolution",
       "type": "reel",
       "publish_at": "2027-01-01T11:07:00+02:00",
       "media": [
-        "media/g2-db-quota.mp4"
+        "media/g4-cc-resolution.mp4"
       ],
-      "cover": "media/g2-db-quota.jpg",
-      "caption": "כמה תרגילים עוד אפשר לא להגיש? השאלה שכולם שואלים בשבוע 9.\n\nחובה 8 מתוך 10: דילגתם על 2, נגמר התקציב. הכלל כתוב בסילבוס שלכם.\n\nכתבו בתגובות על כמה כבר דילגתם. החיבור למודל נבדק בטכניון ובאוניברסיטת חיפה. ההדגמה פתוחה, הקישור בביו.\n\n#סטודנטים #תרגיליבית #אוניברסיטה #מכללה #סמסטר",
+      "cover": "media/g4-cc-resolution.jpg",
+      "caption": "החלטה ל-2027: מפסיקים לחשב ממוצע באקסל.\n\nמקלידים ציון שעוד לא קיבלתם, ורואים מה הוא עושה לממוצע. בלי נוסחאות ובלי v7_סופי.\n\nשלחו לחבר עם הגיליון. ההדגמה פתוחה, הקישור בביו.\n\n#2027 #סטודנטים #ממוצע #אוניברסיטה #מכללה",
       "status": "ready",
-      "origin": "g2-db-quota",
+      "origin": "g4-cc-resolution",
       "features": [
-        "submission_quota"
+        "what_if"
       ],
       "dna": {
-        "generation": 2,
+        "generation": 4,
         "parent_id": null,
         "source": "wildcard",
-        "track": "moodle_chaos",
-        "template": "debate_math_shock",
-        "theme_skin": "kinetic_contrast",
+        "track": "grades",
+        "template": "chaos_vs_calm",
+        "theme_skin": "editorial_cream",
         "audio_bed": "bed_clean_groove",
         "has_live_clip": true,
-        "topic": "submission_quota",
-        "concept": "skip_assignments",
-        "hook_type": "question_debate",
-        "hook_formula": "verbatim_question",
-        "cta_trigger": "comment_number",
-        "duration_sec": 11.1,
-        "duration_bucket": "short_11_15s",
+        "topic": "gpa_credits",
+        "concept": "resolution_no_excel",
+        "moment": "new_year",
+        "hook_type": "relatable_pov",
+        "hook_formula": "contrarian_flip",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 8.7,
+        "duration_bucket": "ultra_short_7_10s",
         "post_hour": "morning_11_12",
         "is_trial_reel": false
       }
