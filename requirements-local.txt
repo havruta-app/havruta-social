@@ -1,0 +1,5 @@
+numpy
+faster-whisper>=1.1,<2
+# NVIDIA libraries for CTranslate2 on the graphics card (cuBLAS, cuDNN 9, CUDA 12)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

@@ -35,7 +35,7 @@
     fly: (e, a, d) => { const [x, y, t] = e.dataset.fly.split(",").map(Number); for (let s = a + +(e.dataset.wait || 0); s + t < a + d; s += t) tl.fromTo(e, { x: 0, y: 0, opacity: 1 }, { x, y, opacity: 0, duration: t * 0.98, ease: "power2.out", immediateRender: false }, s); },
     throb: (e, a, d) => tl.fromTo(e, { opacity: 0.15 }, { opacity: 1, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor(d / 0.42) - 1) }, a),
     // The word that is being said right now.
-    lit: (e, a, d) => tl.set(e, { color: "#0B0D12", backgroundColor: "#F6C84C" }, a).set(e, { color: "#FFFFFF", backgroundColor: "rgba(246,200,76,0)" }, a + d),
+    lit: (e, a, d) => { const own = getComputedStyle(e).textShadow; tl.set(e, { color: "#0B0D12", backgroundColor: "#F6C84C", textShadow: "none" }, a).set(e, { color: "#FFFFFF", backgroundColor: "rgba(246,200,76,0)", textShadow: own }, a + d); },
     pop: (e, a, d) => tl.fromTo(e, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: d, ease: "back.out(1.8)" }, a),
     up: (e, a, d) => tl.fromTo(e, { opacity: 0, y: 110 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, a),
     fade: (e, a, d) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: d }, a),

@@ -15,10 +15,45 @@
  "buffer_days": 5,
  "lead_hours": 6,
  "not_before": "2026-12-31",
- "payoff_clip_by_track": {"grades": "clip_what_if", "moodle_chaos": "clip_moodle_diff", "study_tools": "clip_flashcards", "israeli_student": "clip_miluim", "community_privacy": "clip_board"},
- "reel_archetypes": ["comedy_explainer", "math_mythbuster", "brain_science", "moodle_roast", "student_survival"],
- "hook_formulas": ["paradox_question", "absurd_problem", "math_shock", "secret_hack", "relatable_scene", "myth_bust", "countdown", "what_if"],
- "visual_styles": ["ai_comic_3plus1", "ai_cinematic", "diagram_story"],
- "product_tie_ins": ["last_4s_punchline", "mid_reveal", "subtle_brand_only"],
- "cta_triggers": ["share_friend", "save_finals", "comment_debate", "bio_tool"]
+ "payoff_clip_by_track": {
+  "grades": "clip_what_if",
+  "moodle_chaos": "clip_moodle_diff",
+  "study_tools": "clip_flashcards",
+  "israeli_student": "clip_miluim",
+  "community_privacy": "clip_board"
+ },
+ "reel_archetypes": [
+  "comedy_explainer",
+  "math_mythbuster",
+  "brain_science",
+  "moodle_roast",
+  "student_survival"
+ ],
+ "hook_formulas": [
+  "paradox_question",
+  "absurd_problem",
+  "math_shock",
+  "secret_hack",
+  "relatable_scene",
+  "myth_bust",
+  "countdown",
+  "what_if"
+ ],
+ "visual_styles": [
+  "ai_comic_3plus1",
+  "ai_cinematic",
+  "diagram_story"
+ ],
+ "product_tie_ins": [
+  "last_4s_punchline",
+  "mid_reveal",
+  "subtle_brand_only"
+ ],
+ "cta_triggers": [
+  "share_friend",
+  "save_finals",
+  "comment_debate",
+  "bio_tool"
+ ],
+ "initial_prompt": "חברותא, מודל, חדו\"א, נ\"ז, מועד ב, מגן, PDF, ZIP, בביו."
 }

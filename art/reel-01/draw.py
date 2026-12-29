@@ -38,8 +38,10 @@ DEFS = """<defs>
 </defs>"""
 
 
-def svg(body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">{DEFS}{body}</svg>'
+def svg(body, under="#070d1c", up=170):
+    """The whole drawing sits higher by `up`: faces and action stay above the subtitles; `under` fills the bottom."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">{DEFS}'
+            f'<rect width="1080" height="1920" fill="{under}"/><g transform="translate(0,-{up})">{body}</g></svg>')
 
 
 def dots(x, y, w, h, o=1):
@@ -169,7 +171,7 @@ def scene1():
     b += G(flick_arm(), 396, 990, .72)
     b += "".join(L(f"M{690 + i * 8} {850 + i * 38} q34 -10 52 -34", 10, "#fff", .9) for i in range(3))
     b += G(mechanic("angry"), 838, 986, .98)
-    b += G(red_car(), 40, 1250, .94)
+    b += G(red_car(), 40, 1210, .94)
     b += L("M706 700 l-34 -30 M752 684 l-8 -46 M930 670 l18 -42 M972 706 l40 -26", 13, "#c62839")
     return svg(b)
 
@@ -262,7 +264,7 @@ def scene3():
     for y, c, dx in ((1590, "#2f64a8", 0), (1546, "#c62839", 22), (1504, "#2f7d4f", -8)):
         b += R(806 + dx, y + 60, 250, 44, c, 8, 8) + L(f"M{826 + dx} {y + 82} L{1030 + dx} {y + 82}", 7, "#fdf3ee")
     b += G(doc(100), 120, 660, 1, -18) + G(popup(200), 800, 800, 1, 9) + G(popup(170), 70, 980, 1, -10) + G(doc(92), 910, 1090, 1, 16) + G(doc(80), 190, 1180, 1, 12)
-    return svg(b)
+    return svg(b, "#3a2318")
 
 
 if __name__ == "__main__":

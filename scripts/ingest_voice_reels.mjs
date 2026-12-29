@@ -5,7 +5,8 @@ import fs from "node:fs"; import path from "node:path"; import { createRequire }
 import { claims, features } from "../algo/lint_copy.mjs";
 const need = createRequire(import.meta.url), ROOT = path.join(import.meta.dirname, ".."), args = process.argv.slice(2), val = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const { read, studio, themes, truth, tracks, clips } = need("../generators/shared/config.cjs"), cfg = read("config/voice.json"), EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/gu;
-const run = (cmd, a) => { const r = spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8", maxBuffer: 1e8 }); if (r.status) throw new Error((r.stderr + r.stdout).trim().split("\n").slice(-4).join(" | ").slice(0, 600)); return r.stdout.trim(); };
+const PY = process.platform === "win32" ? "python" : "python3";
+const run = (cmd, a) => { const r = spawnSync(cmd === "python3" ? PY : cmd, a, { env: { ...process.env, PYTHONUTF8: "1" }, cwd: ROOT, encoding: "utf8", maxBuffer: 1e8 }); if (r.status) throw new Error((r.stderr + r.stdout).trim().split("\n").slice(-4).join(" | ").slice(0, 600)); return r.stdout.trim(); };
 
 /** What people and other models write a little differently: "track_grades", and "auto_pick_zip_grades" instead of a clip name. */
 export function normalize(m) {
@@ -49,8 +50,10 @@ async function make(dir, name, b, OUT, film_) {
   for (const [k, f] of Object.entries(images)) { run("ffmpeg", ["-v", "error", "-y", "-i", path.join(dir, f), "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-frames:v", "1", "-q:v", "3", `${work}/${k}.jpg`]); files.images[`a/img/${k}.jpg`] = `${work}/${k}.jpg`; }
   console.log(`${id}: ${run("python3", ["voice/audio.py", dir, work]).split("\n").join(" | ")}`);
   const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`)); bad = claims(tl.transcript); if (bad.length) throw new Error("said in the recording: " + bad.join("; "));
+  // What was heard against what was said, and clean voice samples for later training: on the home computer only.
+  if (!test && !process.env.GITHUB_ACTIONS) console.log(`${id}: ${run("python3", ["voice/dataset.py", id, work, path.join(dir, "meta.json")])}`);
   const skin = m.dna.theme_skin || "kinetic_contrast", bed = m.dna.audio_bed === "none" ? null : m.dna.audio_bed || "bed_chill_pulse";
-  const clean = { ...m, title: m.title.replace(EMOJI, ""), chapters: m.chapters.map((c) => ({ ...c, label: c.label.replace(EMOJI, "") })) };
+  const clean = { ...m, title: m.title.replace(EMOJI, "") };
   const T = need("../generators/voice_story/index.cjs")(clean, tl, { skin, bed }, files);
   const r = await film_.reel(b, id, T, { skin, bed }, OUT); if (r.bad.length) throw new Error("layout: " + r.bad.join("; "));
   await film_.film(id, r.dir, OUT, { crf: cfg.crf, max_mbps: cfg.max_mbps, timeout: 3600000 });

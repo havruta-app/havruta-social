@@ -5,11 +5,14 @@
   "scripts": {
     "batch": "node scripts/render_batch.mjs",
     "test": "node scripts/self_test.mjs --fast",
-    "test:full": "node scripts/self_test.mjs"
+    "test:full": "node scripts/self_test.mjs",
+    "check:gpu": "node scripts/check_3060_env.mjs",
+    "reels:local": "node scripts/reels_local.mjs"
   },
   "dependencies": {
     "ajv": "^8.21.0",
     "gsap": "3.14.2",
-    "hyperframes": "0.10.81"
+    "hyperframes": "0.10.81",
+    "playwright": "1.63.0"
   }
 }

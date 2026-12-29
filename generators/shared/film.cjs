@@ -1,4 +1,5 @@
 // The one renderer. Templates describe; motion.js moves; HyperFrames (Apache-2.0) films; sound.py plays.
+const PY = process.platform === "win32" ? "python" : "python3";
 const { chromium } = require("playwright"), exec = require("util").promisify(require("child_process").execFile), fs = require("fs"), path = require("path"), os = require("os");
 const { ROOT, studio, registry } = require("./config.cjs"), K = require("./kit.cjs"), { safe_zone: Z, video: V } = studio, url = K.url;
 const page = (body, css, w, h, dur, audio, loop, fit) => `<!doctype html><html lang="he"><head><meta charset="UTF-8"><meta name="viewport" content="width=${w}, height=${h}"><script src="${url("gsap.min.js")}"></script><style>${css}#root{width:${w}px;height:${h}px}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="${dur}" data-loop="${loop}" data-width="${w}" data-height="${h}">${audio}${body}</div>${fit ? `<script>window.__FIT=${JSON.stringify(fit)}</script>` : ""}<script src="${url("motion.js")}"></script></body></html>`;
@@ -37,7 +38,7 @@ const pace = (p, dur) => p.evaluate((dur) => { const t = [0, dur]; for (const e 
 /** Opens the page twice: once to size the type with the real fonts, then as it will be filmed. */
 async function open(b, make, w, h, files) {
   const dir = await project(make(null), files), p = await b.newPage({ viewport: { width: w, height: h } }), lost = []; p.on("requestfailed", (r) => !/\.(wav|mp4)$/.test(r.url()) && lost.push(r.url().split("/").pop())); p.on("pageerror", (e) => lost.push(e.message));
-  const go = async () => { await p.goto(`file://${dir}/index.html`); await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); }); };
+  const go = async () => { await p.goto(require("url").pathToFileURL(path.join(dir, "index.html")).href); await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); }); };
   await go(); const fit = await p.evaluate(() => __measure()); fs.writeFileSync(dir + "/index.html", make(fit)); await go();
   for (const f of ["Rubik", "Plex"]) if (!(await p.evaluate((f) => [...document.fonts].some((x) => x.family === f && x.status === "loaded"), f))) lost.push(`font ${f}`);
   return { p, lost, dir };
@@ -55,7 +56,7 @@ async function reel(b, id, T, { skin, bed }, out) {
   const audio = `<audio id="snd" src="a/s.wav" data-start="0" data-duration="${T.dur}" data-track-index="99" data-volume="1"></audio>`, body = K.backdrop(skin, T.dur) + T.body + K.grain(T.dur);
   const { p, lost, dir } = await open(b, (fit) => page(body, css(T, skin), 1080, 1920, T.dur, audio, V.loop_seconds, fit), 1080, 1920, T.files), bad = new Set(lost.map((x) => `missing: ${x}`));
   // A template with its own sound and length (voice_story: Dor's voice) says so; the rest are mixed here.
-  if (T.audio) await T.audio(dir + "/a/s.wav"); else { fs.writeFileSync(dir + "/s.json", JSON.stringify({ dur: T.dur, sfx: [...T.sfx, [T.dur - V.loop_seconds, "whoosh"]].filter(([t]) => t >= 0 && t < T.dur), bed, mix: studio.audio })); await exec("python3", [path.join(__dirname, "sound.py"), dir + "/s.json", dir + "/a/s.wav"]); }
+  if (T.audio) await T.audio(dir + "/a/s.wav"); else { fs.writeFileSync(dir + "/s.json", JSON.stringify({ dur: T.dur, sfx: [...T.sfx, [T.dur - V.loop_seconds, "whoosh"]].filter(([t]) => t >= 0 && t < T.dur), bed, mix: studio.audio })); await exec(PY, [path.join(__dirname, "sound.py"), dir + "/s.json", dir + "/a/s.wav"]); }
   if (!T.audio && (T.dur < V.min_seconds || T.dur > V.max_seconds)) bad.add(`${T.dur}s long, allowed ${V.min_seconds} to ${V.max_seconds}: ${T.dur > V.max_seconds ? "fewer or shorter texts" : "more texts"}`);
   for (let t = 0; t < T.dur - V.loop_seconds; t += 0.25) (await measure(p, K.r2(t), true)).forEach((x) => bad.add(x));
   const [gap, from] = await pace(p, T.dur - V.loop_seconds); if (!T.audio && gap > V.longest_beat_seconds) bad.add(`nothing new for ${gap.toFixed(1)}s from ${from.toFixed(1)}s`);
@@ -66,7 +67,7 @@ async function reel(b, id, T, { skin, bed }, out) {
 const browser = () => { const full = chromium.executablePath(), root = process.env.PLAYWRIGHT_BROWSERS_PATH || path.resolve(full, "../../.."); try { for (const d of fs.readdirSync(root).filter((x) => /^chromium_headless_shell-\d/.test(x)).sort().reverse()) for (const s of fs.readdirSync(path.join(root, d))) for (const n of ["chrome-headless-shell", "headless_shell"]) if (fs.existsSync(path.join(root, d, s, n))) return path.join(root, d, s, n); } catch {} return full; };
 async function film(id, dir, out, o = {}) {
   const env = { ...process.env, DO_NOT_TRACK: "1", HYPERFRAMES_RENDER_LOCK: "off", HYPERFRAMES_BROWSER_PATH: browser() };
-  await exec(path.join(ROOT, "node_modules/.bin/hyperframes"), ["render", dir, "-o", `${dir}/raw.mp4`, "-f", String(V.fps), "--crf", "14", "--keyframe-interval", "2", "-w", "4", "--strict", "--quiet"], { maxBuffer: 1e8, timeout: o.timeout || 300000, env });
+  await exec(process.execPath, [path.join(ROOT, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", dir, "-o", `${dir}/raw.mp4`, "-f", String(V.fps), "--crf", "14", "--keyframe-interval", "2", "-w", "4", "--strict", "--quiet"], { maxBuffer: 1e8, timeout: o.timeout || 300000, env });
   await exec("ffmpeg", ["-v", "error", "-y", "-i", dir + "/raw.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", String(o.crf || V.crf), "-maxrate", `${o.max_mbps || V.max_mbps}M`, "-bufsize", `${(o.max_mbps || V.max_mbps) * 2}M`, "-pix_fmt", "yuv420p", "-g", String(V.fps * 2), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-use_editlist", "0", "-movflags", "+faststart", `${out}/${id}.mp4`]);
   fs.rmSync(dir, { recursive: true, force: true });
 }

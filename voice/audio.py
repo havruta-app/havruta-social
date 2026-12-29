@@ -50,19 +50,45 @@ def clean(src, out):
     os.remove(tmp)
 
 
-def hear(wav, hint=""):
+def gpu():
+    """True when CTranslate2 (under faster-whisper) sees an NVIDIA card."""
+    if os.environ.get("HAVRUTA_CPU"):
+        return False
+    try:
+        if sys.platform == "win32":  # cuBLAS and cuDNN from pip sit in folders Windows does not search
+            import sysconfig
+            for d in Path(sysconfig.get_paths()["purelib"]).glob("nvidia/*/bin"):
+                os.add_dll_directory(str(d))
+                os.environ["PATH"] = f"{d}{os.pathsep}{os.environ['PATH']}"
+        import ctranslate2
+        return ctranslate2.get_cuda_device_count() > 0
+    except Exception:
+        return False
+
+
+def hear(wav, info=None):
     """[(word, start, end)] as heard, or None when there is nothing to hear with."""
     if os.environ.get("HAVRUTA_NO_WHISPER"):
         return None
     try:
         os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # plain HTTPS; the other way of downloading stalls behind some proxies
         from faster_whisper import WhisperModel
-        m = WhisperModel(CFG["whisper_model"], device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
         import numpy as np
         # ffmpeg does the decoding: the library's own decoder breaks with newer versions of PyAV.
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
-        segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language="he", word_timestamps=True, beam_size=5, condition_on_previous_text=False, initial_prompt=hint[:600] or None)
-        return [(w.word.strip(), round(w.start, 2), round(w.end, 2)) for s in segs for w in (s.words or []) if plain(w.word)] or None
+        # The prompt is only the channel's own words, never the script: what is measured stays honest.
+        for device, kind in ([("cuda", "float16")] if gpu() else []) + [("cpu", "int8")]:
+            try:
+                m = WhisperModel(CFG["whisper_model"], device=device, compute_type=kind, cpu_threads=os.cpu_count() or 4)
+                segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language="he", word_timestamps=True, beam_size=5, condition_on_previous_text=False, initial_prompt=CFG["initial_prompt"])
+                words = [(w.word.strip(), round(w.start, 2), round(w.end, 2)) for s in segs for w in (s.words or []) if plain(w.word)]
+                if info is not None:
+                    info.update(device=device, raw=" ".join(w for w, _, _ in words))
+                return words or None
+            except Exception as e:  # missing CUDA libraries show up only here
+                if device == "cpu":
+                    raise
+                print(f"::warning::the graphics card did not run Whisper ({str(e)[:160]}), using the processor")
     except Exception as e:  # no package, no model, no memory: the estimate takes over
         print(f"::warning::Whisper did not run, times are estimated: {type(e).__name__}: {str(e)[:200]}")
         return None
@@ -145,17 +171,17 @@ def chapters(chs, words, dur):
 
 
 def chunks(words, cuts):
-    """Subtitles of 3 to 5 words that never cross a chapter, a long pause or the end of a sentence."""
+    """Subtitles of 3 to 4 words that never cross a chapter, a long pause or the end of a sentence."""
     out, cur = [], []
     def close():
         if cur:
             out.append({"start": cur[0][1], "end": cur[-1][2], "words": [list(w) for w in cur]})
             cur.clear()
     for i, w in enumerate(words):
-        if cur and (any(cur[0][1] < c <= w[1] + 0.02 for c in cuts) or w[1] - cur[-1][2] > 0.45 or sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 24):
+        if cur and (any(cur[0][1] < c <= w[1] + 0.02 for c in cuts) or w[1] - cur[-1][2] > 0.45 or sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 22):
             close()
         cur.append(w)
-        if len(cur) >= 5 or len(cur) >= 3 and re.search(r"[.?!,:]$", w[0]):
+        if len(cur) >= 4 or len(cur) >= 3 and re.search(r"[.?!,:]$", w[0]):
             close()
     close()
     for a, b in zip(out, out[1:]):  # no flicker between two lines, and no overlap
@@ -205,7 +231,8 @@ if __name__ == "__main__":
     dur = seconds(out / "voice.wav")
     if not CFG["min_seconds"] <= dur <= CFG["max_seconds"]:
         raise SystemExit(f"the voice is {dur:.0f} seconds after cutting the pauses; allowed {CFG['min_seconds']} to {CFG['max_seconds']}")
-    hint = " ".join(c.get("text") or c.get("cue_phrase") or "" for c in meta["chapters"])
-    t = timeline(meta, hear(out / "voice.wav", hint), dur)
+    info = {}
+    t = timeline(meta, hear(out / "voice.wav", info), dur)
+    t.update(info)
     (out / "timeline.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"voice {dur:.1f}s, {'heard' if t['heard'] else 'ESTIMATED'}, chapters " + " ".join(f"{c['start']}({c['sure']})" for c in t["chapters"]))

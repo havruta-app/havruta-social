@@ -12,6 +12,13 @@
 4. תוך שעה-שעתיים הם בתור (ריל לדקה וחצי-שלוש). מה שלא התקבל נפתח כ-[תקלה](https://github.com/havruta-app/havruta-social/issues) עם הסיבה.
 5. שימו לב: הריפו ציבורי, אז גם ההקלטה הגולמית ציבורית. לא אומרים בה שמות או פרטים פרטיים, ובתמונות אין לוגואים, אנשים אמיתיים או מסכים אמיתיים. לבדיקה בלי פרסום: שם תיקייה שמתחיל ב-`_test`.
 
+## על המחשב בבית (RTX 3060)
+
+1. פעם אחת: `git clone https://github.com/havruta-app/havruta-social`, ואז בתוך התיקייה `npm ci`, `npx playwright install chromium`, `pip install -r requirements-local.txt`. צריך גם Node, Python, Git, FFmpeg ו-[ComfyUI Portable](https://github.com/comfyanonymous/ComfyUI/releases) עם [flux1-schnell-fp8](https://huggingface.co/Comfy-Org/flux1-schnell/resolve/main/flux1-schnell-fp8.safetensors) בתיקייה `models/checkpoints`.
+2. `npm run check:gpu` אומר בירוק ואדום מה חסר.
+3. שמים תיקייה ב-`inbox/` (הקלטה ו-`meta.json` עם `scene_prompt` לכל איור), מפעילים `run_nvidia_gpu.bat`, ואז `npm run reels:local -- --preview`. בלי `--preview` זה נכנס לתור.
+4. ציור מחדש: `npm run reels:local -- --preview --regen scene_2`. דגימות הקול נשמרות רק אצלכם, ב-`training/`.
+
 | רוצה | קובץ | מה משנים |
 |---|---|---|
 | **פחות או יותר פרסומים** | [studio.json](config/studio.json) | `slots`: מוחקים או מוסיפים שעה. למשל `"mon": ["12:37"]` הוא ריל אחד ביום שני |

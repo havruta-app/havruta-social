@@ -41,7 +41,6 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           npm ci --ignore-scripts --no-audit --no-fund
-          npm i --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
           pip install -q numpy pillow
           pip install -q faster-whisper || echo "::warning::faster-whisper did not install, times will be estimated"

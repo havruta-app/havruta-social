@@ -984,7 +984,8 @@
    "hook_formulas",
    "visual_styles",
    "product_tie_ins",
-   "cta_triggers"
+   "cta_triggers",
+   "initial_prompt"
   ],
   "properties": {
    "whisper_model": {
@@ -1042,6 +1043,10 @@
      "minLength": 1
     },
     "minItems": 1
+   },
+   "initial_prompt": {
+    "type": "string",
+    "maxLength": 300
    }
   }
  },
@@ -1115,7 +1120,6 @@
     "items": {
      "type": "object",
      "required": [
-      "label",
       "visual"
      ],
      "properties": {
@@ -1202,6 +1206,11 @@
         "type": "string",
         "pattern": "^(shake|sparks|glow|pulse)(@.+)?$"
        }
+      },
+      "scene_prompt": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 900
       }
      },
      "allOf": [
@@ -1268,6 +1277,52 @@
      "audio_bed": {
       "type": "string"
      }
+    }
+   }
+  }
+ },
+ "visual_style": {
+  "type": "object",
+  "required": [
+   "comfy_url",
+   "preset",
+   "prefix",
+   "suffix",
+   "negative",
+   "width",
+   "height",
+   "out_width",
+   "out_height",
+   "timeout_seconds",
+   "presets"
+  ],
+  "properties": {
+   "comfy_url": {
+    "type": "string",
+    "pattern": "^http://(127\\.0\\.0\\.1|localhost):\\d+$"
+   },
+   "preset": {
+    "enum": [
+     "flux",
+     "sdxl"
+    ]
+   },
+   "presets": {
+    "type": "object",
+    "required": [
+     "flux",
+     "sdxl"
+    ],
+    "additionalProperties": {
+     "type": "object",
+     "required": [
+      "workflow",
+      "checkpoint",
+      "steps",
+      "cfg",
+      "sampler",
+      "scheduler"
+     ]
     }
    }
   }

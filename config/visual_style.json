@@ -1,0 +1,31 @@
+{
+ "_": "The look of the channel's own illustrations (scripts/generate_scenes.mjs, ComfyUI on the home computer). preset: flux or sdxl. Both run at CFG 1, where the negative prompt has no effect, so what to avoid is said in the suffix too.",
+ "comfy_url": "http://127.0.0.1:8188",
+ "preset": "flux",
+ "prefix": "Bold-ink animated comic illustration in the spirit of Arcane and Spider-Verse, original characters, thick confident outlines, painterly cel shading, halftone texture, deep navy shadows, warm gold and crimson accents, dramatic cinematic light. Scene:",
+ "suffix": "Vertical 9:16 composition, the faces and the action in the upper-middle 60 percent of the frame, the bottom quarter calm and dark. Clean art with no text, no letters, no numbers, no speech bubbles, no watermark, no logos.",
+ "negative": "text, letters, words, numbers, speech bubble, caption, watermark, signature, logo, photo of a real person, blurry, deformed hands, extra fingers",
+ "width": 768,
+ "height": 1344,
+ "out_width": 1080,
+ "out_height": 1920,
+ "timeout_seconds": 600,
+ "presets": {
+  "flux": {
+   "workflow": "config/comfy_workflow_flux.json",
+   "checkpoint": "flux1-schnell-fp8.safetensors",
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler": "euler",
+   "scheduler": "simple"
+  },
+  "sdxl": {
+   "workflow": "config/comfy_workflow_sdxl.json",
+   "checkpoint": "sdxl_lightning_4step.safetensors",
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler": "euler",
+   "scheduler": "sgm_uniform"
+  }
+ }
+}
