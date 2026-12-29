@@ -1,0 +1,12 @@
+# The only workflow on the branch "inbox": an upload starts the real one, which lives on main.
+name: Voice inbox
+on:
+  push:
+    branches: [inbox]
+    paths: ["inbox/**"]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  voice:
+    uses: havruta-app/havruta-social/.github/workflows/voice.yml@main
