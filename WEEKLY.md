@@ -1,36 +1,39 @@
-# Weekly refill (Sunday 09:07, Israel time)
+# Refill: Sunday and Wednesday, 09:07 Israel time
 
-Goal: at least 14 days queued. Work only in this repository; the app repository is read-only.
+Dor approves nothing in advance: render, check, queue, publish. Work only in this repository; the app repository is read-only. Stop only for a dead token, an API failure or rejected media.
 
-**Read first:** Dor wants existing finished pieces used up before anything new is made. New versions are made only as the generation rules below allow.
+1. `git pull`. If `queue.json` is `paused` or an issue is open: change nothing, say what happened in plain Hebrew, stop.
+2. Check that the last scheduled Publish and Insights runs are green, and look for `skipped_late` items.
+3. `python algo/analyze.py --cycle`. It scores everything, updates `algo/state.json` and the tables in `learnings.md`.
+4. Choose the next items so that the queue covers **7 to 10 days** (about 25 a week; make only what is missing). Follow `mix` in `state.json`:
+   - **exploit**: new versions of `winners` (another script, other numbers, a sharper first 1.5 s). `source: mutation`, `parent_id` = the winner.
+   - **crossover**: a winning topic in another template or with another call to action. Also `mutation`.
+   - **explore**: values with the highest `ucb`, new angles, 7 to 9 second loops. `source: wildcard`.
+   - Nothing `deprecated`. When `mutation_shock` is true: write at least one new template in `generators/templates/`, use 7 to 10 second pieces, and log the turn in `learnings.md`.
+5. Write a batch file in `generators/batches/` (copy the shape of the last one), with the sums in comments. `node generators/capture.cjs` first, so that every screen is today's live site; look at the pictures it made.
+6. `node generators/build.cjs BATCH OUT`, then `python generators/qa.py OUT SHEETS`. **Look at every sheet**, cover crop included. Two tries to fix a piece, then replace it.
+7. `node generators/build.cjs BATCH OUT --queue GENERATION`, `python tools/publish_media.py OUT`, wait for 200 on Pages, `python bot/check_queue.py && python tests/test_publish.py`, commit, push to `main`. Never commit media to `main`.
+8. Write the hand-written part of `learnings.md`: what won and why, what was dropped, what is tested next, and on how many items each claim rests.
+9. Tell Dor in 4 or 5 short Hebrew lines: views in the last 7 days (total, median, top reel, shares, saves) with ↑ or ↓, the winner and what was killed, what the next generation tests.
 
-1. `git pull`. If `queue.json` is `paused` or there is an open issue: change nothing, say what happened, stop.
-2. Clone the app's `main` (read-only) into a temporary folder. Finished pieces are in `public/news` (videos `v*.mp4`, `vs*.mp4`; carousels `ps*-N.webp`, `p*-N.webp`) and in `docs/instagram`.
-3. Run `python bot/score.py`, then choose by **Generations** and the calendar below. No reel twice within 6 weeks (mutations excepted). Skip what `README.md` lists as "Do not use".
-4. Check each new piece fully: a sheet of frames every 1.5 s, every carousel image, and the spoken words. If speech recognition is unavailable, read the burned-in captions in the frames. Check every claim against the live `main`. Drop it if it has a QR code, Google Calendar, a university where the connection was not tested, a time promise, a user number, "coming soon", real personal data, or "מוודל". Cutting a bad part off the start or end is fine.
-5. Convert. Video: `ffmpeg -i IN.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -g 60 -flags +cgop -c:a aac -b:a 128k -ar 48000 -use_editlist 0 -movflags +faststart new/ID.mp4` (`new` is a temporary folder outside git), and a good cover frame `new/ID.jpg` for every reel. Images: JPEG, quality 93. Stories: at most 60 s, no caption.
-6. Add to `queue.json` (Israel offset: +02:00, and +03:00 in summer time) with new captions: Hebrew, plural, short, a little humour, one action ("הקישור בביו"), at most one emoji, at most 5 hashtags. Every item has `origin` (source file) and a full `dna` (see any item); `concept` names the core promise.
-7. `python tools/publish_media.py new`, wait until the files answer 200 on GitHub Pages. Never commit media to `main`. Then `python bot/check_queue.py && python tests/test_publish.py`, update the source lists in `README.md`, commit, push to `main`.
-8. Update the hand-written part of `learnings.md`: winners, losers, hook and topic patterns, and concrete hypotheses. Say how many items each claim rests on.
-9. Write Dor a 5-line summary in Hebrew: generation number, last week's top item (or "not enough data yet"), the new hypotheses, what was queued, the preview link. Never touch PUBLISH_ENABLED, the token, comments or messages.
+Never touch PUBLISH_ENABLED, the token, comments, messages, the app repository or the site.
 
-## Generations
-- **Generation 0** is every existing piece, after the checks. Each one gets published at least once.
-- `score.py` says whether there is enough data. **While it says no: Generation 0 only.** Do not name winners from a handful of views.
-- When it says yes, a new batch is Generation N+1:
-  - about 60% mutations of the top 1 or 2 items: 3 or 4 versions with the same promise, each changing 1 or 2 things (first 2 seconds, pace or cut, angle, caption hook, or another format). `source: mutation`, `parent_id` = the winner.
-  - about 20% unused Generation 0 pieces, while there are any.
-  - about 20% wildcards: 1 or 2 new hooks, every claim checked on the live `main`. `source: wildcard`.
-- A mutation must look and read differently: another opening frame, another hook text, another cut. A re-encode or a new caption alone is not a mutation. It passes the same checks as everything else.
-- Never two items of one concept on the same day or on neighbouring days (`check_queue.py` enforces it). At most one reel a day.
-- More reels: after 2 weeks with no failure and with numbers coming in, `daily_reels: true` in `config.json` opens Monday and Wednesday (5 a week). Tell Dor when you do it. During exams the calendar's 2 a week still holds.
-- Trial Reels stay off (`trial_reels: false`) until Dor says the option appears in the Instagram app.
+## Slots (Israel time)
+| | Reels | Carousel | Story |
+|---|---|---|---|
+| Sun, Mon, Wed, Thu | 12:37, 19:37 | 16:07 | 21:07 |
+| Tue | 12:37, 19:37 | | 21:07 |
+| Fri | 11:07 | | 12:37 |
+| Sat | 20:37 | | 21:37 |
 
-## Slots
-Reels Sun, Tue, Thu 19:07. Carousel Wed 13:07. Stories Mon, Wed 20:07 and Thu 13:07. Nothing from Friday 14:00 to Saturday 20:00 or on memorial days.
+Nothing from Friday 14:00 to Saturday 20:00, or on memorial days (`BLOCKED_DAYS`). Two reels on one day: at least 6 hours apart, another template and another topic. One `concept` comes back after 3 days at the earliest, with another opening, cut and text. The same file never comes back within 6 weeks. `check_queue.py` enforces all of it.
 
-## Themes
-- Until 28 Jan 2027: classes (what changed, grades, privacy).
-- 28 Jan to 25 Feb 2027, exams A: flashcards and exam prep (v09), the grade calculator page. Two reels a week: Sunday and Thursday (Dor's calendar).
-- 3 to 26 Mar 2027, exams B; from 14 Mar start of semester (syllabus, timetable, connecting).
-- Now and then: reserve duty, rooms, feed, AI (say it needs the student's own key), staff tools.
+## Truth
+- Every product fact must be live on the app's `main`. Every sum must be right.
+- Never: Google Calendar, university or Moodle logos, real people's data, QR codes, tokens, user numbers, ratings, testimonials, time promises, "coming soon", "official".
+- Chats and alerts are sketches: made-up first names, and nobody in them recommends Havruta.
+- Moodle connection: checked at the Technion and the University of Haifa. AI needs the student's own key; say so.
+- Rules differ between institutions (moed B, minimum grade, reserve duty): say "check your rules".
+- Captions: Hebrew, plural, first line is the hook and is never reused, at most 1 emoji and 5 hashtags, "בביו" somewhere. מודל with one ו. No system emoji inside pictures.
+- No voice-over. Sound comes from `generators/sound.py`.
+- Trial Reels stay off until the option appears in the Instagram app of the account.

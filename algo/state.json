@@ -1,0 +1,341 @@
+{
+  "updated": "2026-12-29T17:45:50+00:00",
+  "generation_1": {
+    "open": true,
+    "why": "4 reels above 100 views, leader 4.8x the median"
+  },
+  "mutation_shock": false,
+  "mix": {
+    "exploit": 0.5,
+    "crossover": 0.3,
+    "explore": 0.2
+  },
+  "deprecated": {},
+  "winners": [
+    {
+      "template": "old_reel",
+      "topic": "exam_grade",
+      "hook_type": "question_debate",
+      "id": "old-272503",
+      "type": "reel",
+      "score": 60.6,
+      "views": 153
+    },
+    {
+      "template": "old_reel",
+      "topic": "zero_server",
+      "hook_type": "question_debate",
+      "id": "old-525606",
+      "type": "reel",
+      "score": 59.1,
+      "views": 142
+    },
+    {
+      "template": "old_reel",
+      "topic": "grade_posted",
+      "hook_type": "question_debate",
+      "id": "old-499445",
+      "type": "reel",
+      "score": 58.9,
+      "views": 135
+    },
+    {
+      "template": "old_reel",
+      "topic": "exam_grade",
+      "hook_type": "question_debate",
+      "id": "old-425630",
+      "type": "reel",
+      "score": 56.3,
+      "views": 106
+    },
+    {
+      "template": "old_carousel",
+      "topic": "miluim",
+      "hook_type": "question_debate",
+      "id": "old-959543",
+      "type": "carousel",
+      "score": 54.4,
+      "views": 52
+    },
+    {
+      "template": "old_carousel",
+      "topic": "zero_server",
+      "hook_type": "question_debate",
+      "id": "old-921811",
+      "type": "carousel",
+      "score": 54.0,
+      "views": 48
+    },
+    {
+      "template": "old_carousel",
+      "topic": "moodle_pain",
+      "hook_type": "question_debate",
+      "id": "old-728488",
+      "type": "carousel",
+      "score": 53.3,
+      "views": 42
+    },
+    {
+      "template": "old_carousel",
+      "topic": "app_tour",
+      "hook_type": "relatable_pov",
+      "id": "old-119431",
+      "type": "carousel",
+      "score": 53.1,
+      "views": 46
+    }
+  ],
+  "genes": {
+    "template": {
+      "chaos_vs_calm": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "debate_math_shock": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "editorial_guide": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "notification_panic": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "whatsapp_drama": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "old_reel": {
+        "n": 20,
+        "mean": 50.3,
+        "ucb": 55.4
+      },
+      "old_carousel": {
+        "n": 23,
+        "mean": 50.2,
+        "ucb": 54.9
+      }
+    },
+    "topic": {
+      "gpa_credits": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "student_humor": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "moed_b": {
+        "n": 1,
+        "mean": 50.1,
+        "ucb": 66.6
+      },
+      "course_choice": {
+        "n": 1,
+        "mean": 49.7,
+        "ucb": 66.2
+      },
+      "deadlines": {
+        "n": 1,
+        "mean": 49.7,
+        "ucb": 66.2
+      },
+      "grade_posted": {
+        "n": 2,
+        "mean": 52.1,
+        "ucb": 65.6
+      },
+      "syllabus": {
+        "n": 1,
+        "mean": 48.8,
+        "ucb": 65.3
+      },
+      "miluim": {
+        "n": 2,
+        "mean": 51.4,
+        "ucb": 64.9
+      },
+      "staff": {
+        "n": 2,
+        "mean": 50.3,
+        "ucb": 63.8
+      },
+      "recordings": {
+        "n": 2,
+        "mean": 49.9,
+        "ucb": 63.4
+      },
+      "ai_material": {
+        "n": 2,
+        "mean": 49.8,
+        "ucb": 63.3
+      },
+      "timetable": {
+        "n": 2,
+        "mean": 49.7,
+        "ucb": 63.2
+      },
+      "exam_grade": {
+        "n": 4,
+        "mean": 52.6,
+        "ucb": 63.1
+      },
+      "app_tour": {
+        "n": 3,
+        "mean": 50.1,
+        "ucb": 61.8
+      },
+      "zero_server": {
+        "n": 5,
+        "mean": 51.8,
+        "ucb": 61.4
+      },
+      "cram_cards": {
+        "n": 2,
+        "mean": 47.0,
+        "ucb": 60.5
+      },
+      "groups": {
+        "n": 4,
+        "mean": 49.5,
+        "ucb": 60.0
+      },
+      "moodle_pain": {
+        "n": 4,
+        "mean": 49.3,
+        "ucb": 59.7
+      },
+      "exam_night_panic": {
+        "n": 5,
+        "mean": 48.9,
+        "ucb": 58.4
+      }
+    },
+    "hook_type": {
+      "myth_bust": {
+        "n": 2,
+        "mean": 50.2,
+        "ucb": 63.7
+      },
+      "panic_alert": {
+        "n": 4,
+        "mean": 50.4,
+        "ucb": 60.9
+      },
+      "before_after": {
+        "n": 3,
+        "mean": 49.0,
+        "ucb": 60.7
+      },
+      "number_shock": {
+        "n": 4,
+        "mean": 48.2,
+        "ucb": 58.6
+      },
+      "question_debate": {
+        "n": 18,
+        "mean": 51.8,
+        "ucb": 57.2
+      },
+      "relatable_pov": {
+        "n": 12,
+        "mean": 49.0,
+        "ucb": 55.5
+      }
+    },
+    "cta_trigger": {
+      "comment_number": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "save_for_finals": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "share_to_group": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "tag_friend": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "link_in_bio": {
+        "n": 43,
+        "mean": 50.2,
+        "ucb": 53.7
+      }
+    },
+    "duration_bucket": {
+      "short_11_15s": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 70.6
+      },
+      "ultra_short_7_10s": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 70.6
+      },
+      "mid_16_22s": {
+        "n": 5,
+        "mean": 49.1,
+        "ucb": 57.5
+      },
+      "long_over_22s": {
+        "n": 13,
+        "mean": 50.9,
+        "ucb": 56.4
+      }
+    },
+    "post_hour": {
+      "morning_11_12": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 73.3
+      },
+      "afternoon_16": {
+        "n": 24,
+        "mean": 51.0,
+        "ucb": 55.7
+      },
+      "evening_19_20": {
+        "n": 19,
+        "mean": 49.2,
+        "ucb": 54.5
+      }
+    }
+  },
+  "week": {
+    "reels": 18,
+    "views": 930,
+    "median": 34.0,
+    "max": 153,
+    "top": "old-272503",
+    "shares": 0,
+    "saved": 0
+  },
+  "week_before": {
+    "reels": 2,
+    "views": 42,
+    "median": 21.0,
+    "max": 23,
+    "top": "old-153851",
+    "shares": 0,
+    "saved": 0
+  },
+  "cycles": []
+}

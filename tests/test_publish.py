@@ -1,7 +1,9 @@
 import datetime as dt, json, os, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
-import publish as p, check_queue, insights, score
+import publish as p, check_queue, insights
+sys.path.insert(0, str(check_queue.ROOT / "algo"))
+import score, analyze
 
 T = dt.datetime(2027, 1, 3, 17, 10, tzinfo=dt.timezone.utc)  # 19:10 in Israel
 
@@ -75,7 +77,7 @@ class Run(unittest.TestCase):
         it.update(cover="c.jpg", dna={"is_trial_reel": True}); f = p.api = Fake(); p.prepare("1", it, "u/")
         s.assertEqual(f.calls[0][2]["cover_url"], "u/c.jpg"); s.assertIn("MANUAL", f.calls[0][2]["trial_params"])
     def test_same_concept_on_neighbouring_days_is_refused(s):
-        q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel"][:2]
+        q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel" and i["status"] == "ready"][:2]
         b["dna"]["concept"] = a["dna"]["concept"]; b["publish_at"] = a["publish_at"]
         s.assertTrue(any("same concept" in x for x in check_queue.problems(q)))
 
@@ -103,13 +105,26 @@ class Insights(unittest.TestCase):
 
 
 class Score(unittest.TestCase):
-    def run_(s, *ms, type="reel"):
-        led = {"items": [dict(id=str(k), type=type, dna={"duration_sec": 20}) for k in range(len(ms))]}
-        return {r["id"]: r["fitness"] for r in score.score(led, {"snapshots": [dict(id=str(k), type=type, slot="72h", metrics=m) for k, m in enumerate(ms)]})}
-    def test_typical_is_50(s): s.assertEqual(s.run_(dict(views=100, reach=80, likes=4, ig_reels_avg_watch_time=9000)), {"0": 50.0})
-    def test_shares_beat_likes(s):
-        r = s.run_(dict(views=100, reach=80, shares=5), dict(views=100, reach=80, likes=5)); s.assertGreater(r["0"], r["1"])
-    def test_types_are_not_mixed_and_zero_is_safe(s): s.assertEqual(s.run_(dict(views=0, reach=0), type="carousel"), {"0": 50.0})
+    def row(s, k, m, type="reel", **d): return dict(id=str(k), type=type, media_id="1", published_at=(T - dt.timedelta(hours=1)).isoformat(), dna={"duration_sec": 20, "generation": 1, **d}), dict(id=str(k), type=type, slot="72h", metrics=m)
+    def data(s, *rows): return {"items": [r[0] for r in rows]}, {"snapshots": [r[1] for r in rows]}
+    def run_(s, *ms, type="reel"): return {r["id"]: r["score"] for r in score.score(*s.data(*[s.row(k, m, type) for k, m in enumerate(ms)]))}
+    def test_typical_is_50(s): s.assertEqual(s.run_(dict(views=100, likes=4, ig_reels_avg_watch_time=9000)), {"0": 50.0})
+    def test_shares_beat_likes_and_views_count(s):
+        r = s.run_(dict(views=100, shares=5), dict(views=100, likes=5), dict(views=900, likes=5)); s.assertGreater(r["0"], r["1"]); s.assertGreater(r["2"], r["1"])
+    def test_types_are_not_mixed_and_zero_is_safe(s): s.assertEqual(s.run_(dict(views=0), type="carousel"), {"0": 50.0})
+    def test_two_likes_from_three_viewers_do_not_win(s): r = s.run_(dict(views=3, likes=2), dict(views=150, likes=2)); s.assertGreater(r["1"], r["0"])
+    def test_gen1_rule(s):
+        g = lambda views, days=0: analyze.gen1(score.score(*s.data(*[s.row(k, dict(views=v), generation=0) for k, v in enumerate(views)])), T + dt.timedelta(days=days))[0]
+        s.assertFalse(g([500] * 5)); s.assertTrue(g([101, 101, 90, 90, 90, 90])); s.assertTrue(g([60, 30, 30, 20, 20, 20])); s.assertFalse(g([30] * 6)); s.assertTrue(g([30] * 6, 14))
+    def test_kill_needs_three_low_and_no_high(s):
+        rows = [s.row(k, dict(views=5), topic="bad") for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good") for k in range(3, 12)]
+        _, st = analyze.analyze(*s.data(*rows), {}, T); s.assertEqual(list(st["deprecated"]), ["topic:bad"])
+        _, later = analyze.analyze({"items": []}, {}, st, T + dt.timedelta(days=31)); s.assertEqual(later["deprecated"], {})
+    def test_plateau(s):
+        c = lambda d, m: {"at": (T - dt.timedelta(days=d)).isoformat(), "reels": 5, "median": m, "max": m * 3}
+        led, sto = s.data(*[s.row(k, dict(views=20)) for k in range(3)])
+        go = lambda *old: analyze.analyze(led, sto, {"cycles": list(old)}, T, True)[1]
+        s.assertTrue(go(c(7, 50), c(3, 40))["mutation_shock"]); s.assertEqual(go(c(7, 50), c(3, 40))["mix"]["explore"], .6); s.assertFalse(go(c(7, 10), c(3, 9))["mutation_shock"]); s.assertFalse(go(c(3, 50))["mutation_shock"])
 
 
 if __name__ == "__main__":

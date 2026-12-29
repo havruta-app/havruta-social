@@ -2,26 +2,487 @@
   "status": "active",
   "items": [
     {
-      "id": "reel-01-intro",
-      "type": "reel",
-      "publish_at": "2027-01-03T19:07:00+02:00",
+      "id": "g1-ed-dict",
+      "type": "carousel",
+      "publish_at": "2026-12-30T16:07:00+02:00",
       "media": [
-        "media/reel-01-intro.mp4"
+        "media/g1-ed-dict-1.jpg",
+        "media/g1-ed-dict-2.jpg",
+        "media/g1-ed-dict-3.jpg",
+        "media/g1-ed-dict-4.jpg",
+        "media/g1-ed-dict-5.jpg",
+        "media/g1-ed-dict-6.jpg"
       ],
-      "cover": "media/reel-01-intro.jpg",
-      "caption": "כל מה שצריך להגיש במודל, במסך אחד.\n\nהגשות, הקלטות, ציונים ודף נוסחאות, בלי לקפוץ בין לשוניות. חינם, בקוד פתוח, והכול רץ אצלכם בדפדפן.\n\nרוצים לראות לפני שמחברים? יש הדגמה עם נתונים מומצאים. הקישור בביו 👀\n\n#סטודנטים #טכניון #מודל #לימודים",
+      "alt": [
+        "המילון של תקופת המבחנים. מה אומרים, ומה באמת קרה",
+        "לפני המבחן. ״עברתי על החומר״: גללתי במצגת עד הסוף. ״נשאר לי רק לחזור״: עוד לא התחלתי. ״קבוצת לימוד״: ארבעה אנשים, פיצה אחת, אפס תרגילים",
+        "בזמן המבחן. ״שאלה 1 לחימום״: החלק שבו איבדתי 40 דקות. ״המבחן בחומר סגור״: ומישהו עדיין שואל אם מותר מחשבון. ״רעיון נכון, חישוב שגוי״: תקווה לשלוש נקודות",
+        "אחרי המבחן. ״היה הוגן״: מישהו אחר אמר, ואף אחד לא דיבר איתו שוב. ״יהיה פקטור״: תפילה עתיקה. ״מועד ב׳״: תוכנית א׳, בדיעבד",
+        "״הגשה עד 23:59״ = 23:58. כאן לפחות רואים את זה מראש: כל ההגשות מהמודל ברשימה אחת.",
+        "שלחו למי ש״רק צריך לחזור״. חברותא: אתר חינמי לסטודנטים, בקוד פתוח.. ההדגמה עובדת בלי להתחבר לכלום."
+      ],
+      "caption": "מילון קצר למי שנמצא ליד סטודנטים בינואר.\n\nאיזה משפט אתם אומרים הכי הרבה? תייגו מישהו שתמיד ״רק צריך לחזור״.\n\nההדגמה של חברותא פתוחה לכולם, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #הומורסטודנטים",
       "status": "ready",
-      "origin": "v01 (cut: first 2.2 s)",
+      "origin": "g1-ed-dict",
       "dna": {
-        "generation": 0,
+        "generation": 1,
         "parent_id": null,
-        "source": "existing",
-        "concept": "intro",
-        "pillar": "moodle_hub",
-        "hook_type": "demo_first",
-        "format_variant": "narrated",
-        "duration_sec": 20.8,
-        "cta_type": "bio_demo",
+        "source": "wildcard",
+        "template": "editorial_guide",
+        "topic": "student_humor",
+        "concept": "dictionary",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "tag_friend",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-wa-exam85",
+      "type": "reel",
+      "publish_at": "2026-12-30T19:37:00+02:00",
+      "media": [
+        "media/g1-wa-exam85.mp4"
+      ],
+      "cover": "media/g1-wa-exam85.jpg",
+      "caption": "בכל קבוצה של קורס יש אחד שעונה ״100 ליתר ביטחון״.\n\n90 בתרגילים (20%), מבחן 80%, ורוצים לסיים עם 85? צריך 83.8 במבחן.\nהמחשבון חינם ובלי הרשמה. הקישור בביו.\n\nתשלחו לקבוצה של הקורס, לפני שמישהו שואל שוב.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #חדוא",
+      "status": "ready",
+      "origin": "g1-wa-exam85",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-272503",
+        "source": "mutation",
+        "template": "whatsapp_drama",
+        "topic": "exam_grade",
+        "concept": "need_on_exam",
+        "hook_type": "question_debate",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 10.4,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-battery",
+      "type": "story",
+      "publish_at": "2026-12-30T21:07:00+02:00",
+      "media": [
+        "media/g1-st-battery.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g1-st-battery",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "student_humor",
+        "concept": "battery",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-db-moedb",
+      "type": "reel",
+      "publish_at": "2026-12-31T19:37:00+02:00",
+      "media": [
+        "media/g1-db-moedb.mp4"
+      ],
+      "cover": "media/g1-db-moedb.jpg",
+      "caption": "74 במועד א׳. ניגשים למועד ב׳ או סוגרים את המחברת?\n\nהחשבון: מבחן 80%, תרגילים 90. עליתם ל-84? הסופי 85.2. ירדתם ל-64? הסופי 69.2.\nואם אצלכם הציון האחרון קובע, הסיכון אמיתי. תבדקו בתקנון.\n\nמאיזה ציון אתם ניגשים? כתבו מספר בתגובות. מחשבון חינם בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #מועדב",
+      "status": "ready",
+      "origin": "g1-db-moedb",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "debate_math_shock",
+        "topic": "moed_b",
+        "concept": "moed_b",
+        "hook_type": "question_debate",
+        "cta_trigger": "comment_number",
+        "duration_sec": 12.1,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-sheet",
+      "type": "story",
+      "publish_at": "2026-12-31T21:07:00+02:00",
+      "media": [
+        "media/g1-st-sheet.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g1-st-sheet",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "cram_cards",
+        "concept": "formula_sheet",
+        "hook_type": "myth_bust",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-ed-4hours",
+      "type": "carousel",
+      "publish_at": "2027-01-01T09:07:00+02:00",
+      "media": [
+        "media/g1-ed-4hours-1.jpg",
+        "media/g1-ed-4hours-2.jpg",
+        "media/g1-ed-4hours-3.jpg",
+        "media/g1-ed-4hours-4.jpg",
+        "media/g1-ed-4hours-5.jpg",
+        "media/g1-ed-4hours-6.jpg"
+      ],
+      "alt": [
+        "המבחן מחר. יש לכם 4 שעות.. תוכנית שאפשר לעמוד בה, גם אם לא פתחתם כלום",
+        "חלוקת הזמן. זמן, מה עושים. חצי שעה, עוברים על מבחן ישן ומסמנים נושאים שחוזרים. שעה וחצי, 3 הנושאים שחזרו הכי הרבה. רבע שעה, הפסקה. באמת.. שעה, פותרים מבחן ישן, בלי פתרון ליד. 45 דקות, רק הטעויות ודף הנוסחאות",
+        "מה לא עושים הלילה. נושא חדש מאפס בחצות: עדיף לחזק מה שאתם כמעט יודעים. כותבים סיכום יפה: זה מרגיע, אבל זו לא חזרה. קוראים את הקבוצה של הקורס: שם כולם או יודעים הכול או נכנסים לפאניקה",
+        "הטריק: שאלה במקום סיכום. סגרו את המחברת וכתבו מהראש: מה התנאי? מה הנוסחה? מתי זה לא עובד?. מה שלא נזכרתם בו הוא בדיוק מה שצריך לחזור עליו.",
+        "קיצור דרך: לתרגל מהחומר שלכם. כרטיסיות מהפתקים שלכם, חינם. לבוחן אוטומטי מהקבצים צריך מפתח AI אישי.",
+        "ועכשיו: שמירה, ולישון. גם שינה היא חלק מהתוכנית.. ההדגמה של חברותא חינם, בלי להתחבר."
+      ],
+      "caption": "המבחן מחר ונשארו 4 שעות? זה לא הזמן ללמוד הכול. זה הזמן לבחור.\n\nשמרו עכשיו. ב-22:00 בלילה לא תמצאו את זה.\n\nכלים חינם לתקופת מבחנים: הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #טיפיםללמידה",
+      "status": "ready",
+      "origin": "g1-ed-4hours",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "editorial_guide",
+        "topic": "exam_night_panic",
+        "concept": "four_hours",
+        "hook_type": "number_shock",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-np-grade",
+      "type": "reel",
+      "publish_at": "2027-01-01T11:07:00+02:00",
+      "media": [
+        "media/g1-np-grade.mp4"
+      ],
+      "cover": "media/g1-np-grade.jpg",
+      "caption": "עלה ציון. לא פותחים. קודם נושמים.\n\nאפשר לבדוק לפני: מקלידים ציון ורואים מה הוא עושה לממוצע. זה לא משנה את הציון, אבל לפחות יודעים ממה להיבהל.\n\nתייגו את מי שפותח ציונים רק עם עוד מישהו בחדר. ההדגמה חינם, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ממוצע",
+      "status": "ready",
+      "origin": "g1-np-grade",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-499445",
+        "source": "mutation",
+        "template": "notification_panic",
+        "topic": "grade_posted",
+        "concept": "grade_posted",
+        "hook_type": "panic_alert",
+        "cta_trigger": "tag_friend",
+        "duration_sec": 11,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-friday",
+      "type": "story",
+      "publish_at": "2027-01-01T12:37:00+02:00",
+      "media": [
+        "media/g1-st-friday.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g1-st-friday",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "student_humor",
+        "concept": "friday",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-cc-files",
+      "type": "reel",
+      "publish_at": "2027-01-02T20:37:00+02:00",
+      "media": [
+        "media/g1-cc-files.mp4"
+      ],
+      "cover": "media/g1-cc-files.jpg",
+      "caption": "סופי_באמת_2.pdf. כולנו היינו שם.\n\nכל הקבצים של קורס מהמודל, בקובץ ZIP אחד, מסודרים בתיקיות לפי יחידות.\nהחיבור למודל נבדק בטכניון ובאוניברסיטת חיפה. את ההדגמה אפשר לנסות מכל מקום, בלי להתחבר. הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #מודל",
+      "status": "ready",
+      "origin": "g1-cc-files",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "chaos_vs_calm",
+        "topic": "moodle_pain",
+        "concept": "download_all",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 11.6,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-recall",
+      "type": "story",
+      "publish_at": "2027-01-02T21:37:00+02:00",
+      "media": [
+        "media/g1-st-recall.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g1-st-recall",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "cram_cards",
+        "concept": "recall",
+        "hook_type": "myth_bust",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-db-credits",
+      "type": "reel",
+      "publish_at": "2027-01-03T12:37:00+02:00",
+      "media": [
+        "media/g1-db-credits.mp4"
+      ],
+      "cover": "media/g1-db-credits.jpg",
+      "caption": "100 בקורס של 2 נ״ז נשמע כמו הצלה. בפועל: 0.33 נקודה.\n\nהדוגמה: ממוצע 80 אחרי 120 נ״ז.\n100 בקורס של 2 נ״ז: 80.33\n90 בקורס של 5 נ״ז: 80.40\n\nשמרו לפני שבוחרים קורסים. מחשבון ממוצע חינם בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ממוצע",
+      "status": "ready",
+      "origin": "g1-db-credits",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "debate_math_shock",
+        "topic": "gpa_credits",
+        "concept": "gpa_credits",
+        "hook_type": "number_shock",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": 11.6,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-ed-traps",
+      "type": "carousel",
+      "publish_at": "2027-01-03T16:07:00+02:00",
+      "media": [
+        "media/g1-ed-traps-1.jpg",
+        "media/g1-ed-traps-2.jpg",
+        "media/g1-ed-traps-3.jpg",
+        "media/g1-ed-traps-4.jpg",
+        "media/g1-ed-traps-5.jpg",
+        "media/g1-ed-traps-6.jpg"
+      ],
+      "alt": [
+        "4 מלכודות בציון הסופי. כולן כתובות בסילבוס. בעמוד שאף אחד לא קורא.",
+        "מגן או תקף?. מגן נספר רק אם הוא עוזר: קיבלתם 65 באמצע ו-80 במבחן? הוא פשוט לא נספר. תקף נספר תמיד: גם אם הוא מוריד. בדקו מה כתוב אצלכם לפני שמוותרים על בוחן",
+        "עברתם בממוצע. ונכשלתם.. רכיב, משקל, ציון. תרגילים, 20%, 90. מבחן, 80%, 50. משוקלל, , 58. אם צריך לפחות 55 במבחן עצמו כדי לעבור, ה-58 לא יעזור.",
+        "עוד שתיים שכואבות. 10 נקודות הן לא 10 נקודות: בתרגילים (20%) הן שוות 2 בסופי. במבחן (80%) הן שוות 8. מועד ב׳ יכול גם להוריד: יש מוסדות שבהם הציון האחרון קובע. קוראים את התקנון לפני שנרשמים",
+        "קיצור דרך: ממלאים ורואים. מגן, תקף וציון מינימום כבר בחישוב. חינם ובלי הרשמה.",
+        "שמרו ללילה שבו תחשבו את זה ידנית. כתבו בתגובות: איזו מלכודת כבר תפסה אתכם?"
+      ],
+      "caption": "אפשר לקבל 58 משוקלל ולהיכשל. כן, באמת. שקופית 3.\n\nשמרו לפני שפותחים את הסילבוס. ומי שכבר נפל באחת מהן, ספרו בתגובות באיזו.\n\nמחשבון ציון סופי חינם: הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ציונים",
+      "status": "ready",
+      "origin": "g1-ed-traps",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-425630",
+        "source": "mutation",
+        "template": "editorial_guide",
+        "topic": "exam_grade",
+        "concept": "grade_traps",
+        "hook_type": "myth_bust",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-wa-night",
+      "type": "reel",
+      "publish_at": "2027-01-03T19:37:00+02:00",
+      "media": [
+        "media/g1-wa-night.mp4"
+      ],
+      "cover": "media/g1-wa-night.jpg",
+      "caption": "״מה היה בשבוע 7?״ היא שאלה שנשאלת בדיוק פעם אחת, ב-23:40.\n\nכל שבוע והחומר שלו, בלי לחפש במודל. החיבור נבדק בטכניון ובאוניברסיטת חיפה, וההדגמה פתוחה לכולם. הקישור בביו.\n\nתשלחו לקבוצה של הקורס.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #לילהלפנימבחן",
+      "status": "ready",
+      "origin": "g1-wa-night",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "whatsapp_drama",
+        "topic": "exam_night_panic",
+        "concept": "exam_night",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 10.6,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-changes",
+      "type": "story",
+      "publish_at": "2027-01-03T21:07:00+02:00",
+      "media": [
+        "media/g1-st-changes.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g1-st-changes",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "moodle_pain",
+        "concept": "changes",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-np-2359",
+      "type": "reel",
+      "publish_at": "2027-01-04T12:37:00+02:00",
+      "media": [
+        "media/g1-np-2359.mp4"
+      ],
+      "cover": "media/g1-np-2359.jpg",
+      "caption": "״יש תרגיל??״ הודעה אמיתית, מכל קורס, מכל סמסטר.\n\nכל מה שצריך להגיש במודל, במסך אחד. מה מחר, מה בעוד 3 ימים ומה כבר הוגש.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה. ההדגמה פתוחה לכולם, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #מודל",
+      "status": "ready",
+      "origin": "g1-np-2359",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "notification_panic",
+        "topic": "deadlines",
+        "concept": "deadlines",
+        "hook_type": "panic_alert",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 10.6,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-ed-miluim",
+      "type": "carousel",
+      "publish_at": "2027-01-04T16:07:00+02:00",
+      "media": [
+        "media/g1-ed-miluim-1.jpg",
+        "media/g1-ed-miluim-2.jpg",
+        "media/g1-ed-miluim-3.jpg",
+        "media/g1-ed-miluim-4.jpg",
+        "media/g1-ed-miluim-5.jpg",
+        "media/g1-ed-miluim-6.jpg"
+      ],
+      "alt": [
+        "חזרתם ממילואים. הסמסטר לא חיכה.. צ׳ק ליסט לשבוע הראשון",
+        "יום ראשון: ניירת. אישור על ימי השירות: קובץ אחד, במקום שמוצאים מהטלפון. מי מטפל במילואים אצלכם: דקאנט, מזכירות או רכז/ת. שואלים מה מגיע לכם. הכול בכתב: גם אם סיכמתם בטלפון, שולחים מייל קצר",
+        "יום שני: מה פספסתי. רשימת שיעורים לפי תאריכים: לא ״בערך שבועיים״. מה הוקלט ומה לא: למה שלא הוקלט מבקשים סיכום מחבר. הגשות שעברו: מייל אחד לכל קורס, עם תאריך חדש שאתם מציעים",
+        "השבוע: מה קודם. קודם מה שיש לו תאריך: הגשות ובחנים לפני השלמת הרצאות. שיעור חדש לפני ישן: כדי שהפער לא ימשיך לגדול. יום אחד בלי לימודים: גם זה בתוכנית",
+        "קיצור דרך: תאריכים, ורשימה. מזינים את תאריכי השירות ורואים אילו שיעורים ומטלות נפגעו. התאריכים נשארים במכשיר.",
+        "שלחו למי שחוזר עכשיו. חברותא: חינם, קוד פתוח, ואפשר לנסות הדגמה בלי להתחבר."
+      ],
+      "caption": "חוזרים ממילואים לאמצע הסמסטר, והקורס המשיך בלעדיכם. צ׳ק ליסט לשבוע הראשון.\n\nשלחו למי שחוזר עכשיו. זה יחסוך לו ערב של בירורים.\n\nההדגמה של חברותא פתוחה לכולם, הקישור בביו.\n\n#סטודנטים #מילואים #אוניברסיטה #מכללה #מילואימניקים",
+      "status": "ready",
+      "origin": "g1-ed-miluim",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-959543",
+        "source": "mutation",
+        "template": "editorial_guide",
+        "topic": "miluim",
+        "concept": "miluim",
+        "hook_type": "before_after",
+        "cta_trigger": "share_to_group",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-db-types",
+      "type": "reel",
+      "publish_at": "2027-01-04T19:37:00+02:00",
+      "media": [
+        "media/g1-db-types.mp4"
+      ],
+      "cover": "media/g1-db-types.jpg",
+      "caption": "4 סוגי סטודנטים בתקופת מבחנים. אף אחד לא מודה שהוא 4.\n\nאיזה מספר אתם? כתבו בתגובות, ותייגו את מספר 4 שלכם.\n\nכלים חינם לתקופת מבחנים: הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #הומורסטודנטים",
+      "status": "ready",
+      "origin": "g1-db-types",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "debate_math_shock",
+        "topic": "student_humor",
+        "concept": "student_types",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "comment_number",
+        "duration_sec": 9.7,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
     },
@@ -49,305 +510,104 @@
       }
     },
     {
-      "id": "reel-02-changed",
-      "type": "reel",
-      "publish_at": "2027-01-05T19:07:00+02:00",
+      "id": "g1-st-pomodoro",
+      "type": "story",
+      "publish_at": "2027-01-04T21:07:00+02:00",
       "media": [
-        "media/reel-02-changed.mp4"
+        "media/g1-st-pomodoro.jpg"
       ],
-      "cover": "media/reel-02-changed.jpg",
-      "caption": "המועד זז, הקובץ התחלף, ואתם גיליתם מחבר.\n\nחברותא משווה כל סנכרון לקודם, ומראה מה השתנה בקורסים: הגשה שנדחתה, פתרון שעלה, ציון שהתפרסם.\n\nנסו את ההדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #הגשות",
+      "caption": "",
       "status": "ready",
-      "origin": "v02 (cut: first 14.45 s)",
+      "origin": "g1-st-pomodoro",
       "dna": {
-        "generation": 0,
+        "generation": 1,
         "parent_id": null,
-        "source": "existing",
-        "concept": "changes",
-        "pillar": "moodle_hub",
-        "hook_type": "pain_statement",
-        "format_variant": "narrated",
-        "duration_sec": 14.5,
-        "cta_type": "bio_demo",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "carousel-01-zip",
-      "type": "carousel",
-      "publish_at": "2027-01-06T13:07:00+02:00",
-      "media": [
-        "media/carousel-01-zip-1.jpg",
-        "media/carousel-01-zip-2.jpg",
-        "media/carousel-01-zip-3.jpg",
-        "media/carousel-01-zip-4.jpg",
-        "media/carousel-01-zip-5.jpg"
-      ],
-      "alt": [
-        "18 קבצים. 18 לחיצות. שמונה עשר קבצים שמסומנים אחד אחד",
-        "או לחיצה אחת חלון הורדת קבצי הקורס: 18 קבצים בארבע יחידות",
-        "תיקייה לכל שבוע תיקיות לפי שבועות ותיקיית מבחני עבר",
-        "ובלי הפתעות קבצים שלא נכנסו, פתיחת PDF והורדת יחידה אחת",
-        "כדאי לדעת מגבלות ההורדה: גודל קובץ, הקלטות וקישורים"
-      ],
-      "caption": "18 קבצים בקורס. 18 לחיצות. או אחת.\n\nחברותא אורזת את קבצי הקורס ל-ZIP אחד, בתיקיות לפי היחידות במודל. קובץ לא נכנס? כתוב איזה ולמה.\n\nקבצים מעל 50 מגה-בייט, הקלטות וקישורים לא נכללים.\n\nנסו את ההדגמה, הקישור בביו 📁\n\n#סטודנטים #טכניון #מודל #חומרילימוד",
-      "status": "ready",
-      "origin": "ps06",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "zip",
-        "pillar": "moodle_hub",
+        "source": "wildcard",
+        "template": "story",
+        "topic": "cram_cards",
+        "concept": "pomodoro",
         "hook_type": "number_shock",
-        "format_variant": "static_slides",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_demo",
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
     },
     {
-      "id": "story-04-price",
-      "type": "story",
-      "publish_at": "2027-01-06T20:07:00+02:00",
+      "id": "g1-cc-excel",
+      "type": "reel",
+      "publish_at": "2027-01-05T12:37:00+02:00",
       "media": [
-        "media/story-04-price.mp4"
+        "media/g1-cc-excel.mp4"
+      ],
+      "cover": "media/g1-cc-excel.jpg",
+      "caption": "האקסל של הציונים תמיד עובד. עד שמישהו מוסיף ״מגן״.\n\nתרגילים, אמצע, מגן, ציון מינימום: ממלאים ורואים כמה צריך במבחן. חינם ובלי הרשמה, הקישור בביו.\n\nשמרו לתקופת המבחנים.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #אקסל",
+      "status": "ready",
+      "origin": "g1-cc-excel",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-272503",
+        "source": "mutation",
+        "template": "chaos_vs_calm",
+        "topic": "exam_grade",
+        "concept": "need_on_exam",
+        "hook_type": "before_after",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": 11.4,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-db-server",
+      "type": "reel",
+      "publish_at": "2027-01-05T19:37:00+02:00",
+      "media": [
+        "media/g1-db-server.mp4"
+      ],
+      "cover": "media/g1-db-server.jpg",
+      "caption": "״אם זה חינם, אתם המוצר.״ בדרך כלל נכון. אז בדקו אותנו.\n\nאין לחברותא שרת. הציונים נשמרים בדפדפן שלכם, והקוד פתוח וכל אחד יכול לקרוא אותו.\n\nההדגמה עובדת בלי להתחבר לכלום. הקישור בביו.\n\n#סטודנטים #פרטיות #קודפתוח #אוניברסיטה #מכללה",
+      "status": "ready",
+      "origin": "g1-db-server",
+      "dna": {
+        "generation": 1,
+        "parent_id": "old-525606",
+        "source": "mutation",
+        "template": "debate_math_shock",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "myth_bust",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 8.9,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g1-st-avg",
+      "type": "story",
+      "publish_at": "2027-01-05T21:07:00+02:00",
+      "media": [
+        "media/g1-st-avg.jpg"
       ],
       "caption": "",
       "status": "ready",
-      "origin": "vs10",
+      "origin": "g1-st-avg",
       "dna": {
-        "generation": 0,
+        "generation": 1,
         "parent_id": null,
-        "source": "existing",
-        "concept": "zero_servers",
-        "pillar": "privacy",
-        "hook_type": "number_shock",
-        "format_variant": "narrated",
-        "duration_sec": 25.4,
-        "cta_type": "none",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "story-05-feed",
-      "type": "story",
-      "publish_at": "2027-01-07T13:07:00+02:00",
-      "media": [
-        "media/story-05-feed.mp4"
-      ],
-      "caption": "",
-      "status": "ready",
-      "origin": "v11",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "group",
-        "pillar": "study_together",
-        "hook_type": "pain_statement",
-        "format_variant": "narrated",
-        "duration_sec": 20.0,
-        "cta_type": "none",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "reel-03-exam",
-      "type": "reel",
-      "publish_at": "2027-01-07T19:07:00+02:00",
-      "media": [
-        "media/reel-03-exam.mp4"
-      ],
-      "cover": "media/reel-03-exam.jpg",
-      "caption": "״יש לי 90 בתרגילים. כמה אני צריך במבחן?״\n\nבוחרים ציון יעד, ומקבלים מספר. גם מבחן מגן וציון מינימלי נכנסים לחישוב. את הלמידה עצמה עוד לא הצלחנו לחסוך לכם.\n\nהציון הרשמי נקבע תמיד במערכת של המוסד.\n\nנסו בהדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #מבחנים #ציונים",
-      "status": "ready",
-      "origin": "vs02",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "exam_target",
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "narrated",
-        "duration_sec": 25.4,
-        "cta_type": "bio_demo",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "reel-04-privacy",
-      "type": "reel",
-      "publish_at": "2027-01-10T19:07:00+02:00",
-      "media": [
-        "media/reel-04-privacy.mp4"
-      ],
-      "cover": "media/reel-04-privacy.jpg",
-      "caption": "כמה שרתים יש לנו? אפס.\n\nהציונים וההגשות נשמרים אצלכם בדפדפן, לא אצלנו. גיבוי? רק אם תרצו, לענן שלכם. והקוד פתוח, אז לא חייבים להאמין לנו.\n\nחברותא היא פרויקט עצמאי, ולא מוצר של מודל או של מוסד לימודים.\n\nהקישור בביו 🔒\n\n#סטודנטים #טכניון #מודל #פרטיות #קודפתוח",
-      "status": "ready",
-      "origin": "vs01",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "zero_servers",
-        "pillar": "privacy",
-        "hook_type": "number_shock",
-        "format_variant": "narrated",
-        "duration_sec": 24.3,
-        "cta_type": "bio_link",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "story-02-zip",
-      "type": "story",
-      "publish_at": "2027-01-11T20:07:00+02:00",
-      "media": [
-        "media/story-02-zip.mp4"
-      ],
-      "caption": "",
-      "status": "ready",
-      "origin": "vs04",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "zip",
-        "pillar": "moodle_hub",
-        "hook_type": "number_shock",
-        "format_variant": "narrated",
-        "duration_sec": 21.6,
-        "cta_type": "none",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "reel-05-split",
-      "type": "reel",
-      "publish_at": "2027-01-12T19:07:00+02:00",
-      "media": [
-        "media/reel-05-split.mp4"
-      ],
-      "cover": "media/reel-05-split.jpg",
-      "caption": "8 לשוניות פתוחות, ואף אחת מהן היא לא המצגת.\n\nבחברותא מפצלים את המסך: קורס בצד אחד, מחברת בצד השני. מסמנים משימה פה, והיא מתעדכנת שם.\n\nעובד במחשב ובטאבלט רחב. עוזר ה-AI שבסרטון צריך מפתח אישי משלכם.\n\nנסו את ההדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #לימודים",
-      "status": "ready",
-      "origin": "vs11",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "split_screen",
-        "pillar": "student_pain",
-        "hook_type": "pain_statement",
-        "format_variant": "narrated",
-        "duration_sec": 21.8,
-        "cta_type": "bio_demo",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "carousel-02-group",
-      "type": "carousel",
-      "publish_at": "2027-01-13T13:07:00+02:00",
-      "media": [
-        "media/carousel-02-group-1.jpg",
-        "media/carousel-02-group-2.jpg",
-        "media/carousel-02-group-3.jpg",
-        "media/carousel-02-group-4.jpg",
-        "media/carousel-02-group-5.jpg"
-      ],
-      "alt": [
-        "ללמוד יחד. מרחוק. לוח משותף עם ציור של עץ בינארי",
-        "קבוצה לקורס קבוצת לימוד עם דיון, לוח, משימות וחדר חי",
-        "לוח שנשאר הלוח המשותף של הקבוצה",
-        "וחדר עם קול ומצלמה מסך הכניסה לחדר הלימוד החי",
-        "מה נשאר, מה נעלם מה נשמר בקבוצה ומה לא נשמר"
-      ],
-      "caption": "ללמוד יחד, כשכל אחד בבית אחר.\n\nקבוצה מוצפנת לקורס: דיון, לוח משותף, משימות וחדר חי. הלוח נשאר גם למחר. מי שהבטיח להביא סיכום, כבר פחות.\n\nנסו את ההדגמה, הקישור בביו ✏️\n\n#סטודנטים #טכניון #מודל #לומדיםביחד",
-      "status": "ready",
-      "origin": "ps09",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "group",
-        "pillar": "study_together",
-        "hook_type": "pain_statement",
-        "format_variant": "static_slides",
+        "source": "wildcard",
+        "template": "story",
+        "topic": "gpa_credits",
+        "concept": "what_if",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_demo",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "story-03-syllabus",
-      "type": "story",
-      "publish_at": "2027-01-13T20:07:00+02:00",
-      "media": [
-        "media/story-03-syllabus.mp4"
-      ],
-      "caption": "",
-      "status": "ready",
-      "origin": "v08",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "syllabus",
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "narrated",
-        "duration_sec": 21.4,
-        "cta_type": "none",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "story-06-miluim",
-      "type": "story",
-      "publish_at": "2027-01-14T13:07:00+02:00",
-      "media": [
-        "media/story-06-miluim.mp4"
-      ],
-      "caption": "",
-      "status": "ready",
-      "origin": "v03",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "miluim",
-        "pillar": "miluim",
-        "hook_type": "pain_statement",
-        "format_variant": "narrated",
-        "duration_sec": 26.4,
-        "cta_type": "none",
-        "is_trial_reel": false
-      }
-    },
-    {
-      "id": "reel-06-quiz",
-      "type": "reel",
-      "publish_at": "2027-01-14T19:07:00+02:00",
-      "media": [
-        "media/reel-06-quiz.mp4"
-      ],
-      "cover": "media/reel-06-quiz.jpg",
-      "caption": "״מישהו הכין שאלות למבחן?״ כן. פשוט תלחצו.\n\nמכינים קוויז בחברותא, שולחים קישור לקבוצה, והחברים עונים בלי חשבון ובלי מודל. השאלות נמצאות בתוך הקישור עצמו.\n\nהקישור לחברותא בביו.\n\n#סטודנטים #טכניון #מודל #מבחנים",
-      "status": "ready",
-      "origin": "vs09",
-      "dna": {
-        "generation": 0,
-        "parent_id": null,
-        "source": "existing",
-        "concept": "quiz_link",
-        "pillar": "exam_prep",
-        "hook_type": "number_shock",
-        "format_variant": "narrated",
-        "duration_sec": 20.1,
-        "cta_type": "bio_link",
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
     }

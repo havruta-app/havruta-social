@@ -4,10 +4,12 @@ import re
 import sys
 from publish import ROOT, Stop, check_media, load, when
 
-SLOTS = {("reel", 6, "19:07"), ("reel", 1, "19:07"), ("reel", 3, "19:07"), ("carousel", 2, "13:07"),
-         ("story", 0, "20:07"), ("story", 2, "20:07"), ("story", 3, "13:07")}  # Monday is 0
-EXTRA = {("reel", 0, "19:07"), ("reel", 2, "19:07")}  # only when config.daily_reels is true
-DNA = {"generation", "parent_id", "source", "concept", "pillar", "hook_type", "format_variant", "duration_sec", "cta_type", "is_trial_reel"}
+# (type, weekday, time) with Monday = 0. Reels: 2 a day Sunday to Thursday, 1 on Friday morning, 1 on Saturday night.
+WEEK = [6, 0, 1, 2, 3]
+SLOTS = {("reel", d, h) for d in WEEK for h in ("12:37", "19:37")} | {("reel", 4, "11:07"), ("reel", 5, "20:37")} \
+    | {("carousel", d, "16:07") for d in (6, 0, 2, 3)} | {("story", d, "21:07") for d in WEEK} | {("story", 4, "12:37"), ("story", 5, "21:37")}
+WARM_UP = {("carousel", "2027-01-01T09:07")}  # the first three days had a carousel every other day
+DNA = {"generation", "parent_id", "source", "template", "topic", "concept", "hook_type", "cta_trigger", "duration_sec", "duration_bucket", "post_hour", "is_trial_reel"}
 BANNED = ["Google Calendar", "יומן Google", "יומן גוגל", "בקרוב", "דקות ואתם", "אוניברסיטת תל אביב", "בן-גוריון", "בן גוריון",
           "האוניברסיטה העברית", "מוודל", "הכי טוב"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]")
@@ -17,14 +19,16 @@ BLOCKED_DAYS = {"2027-05-04", "2027-05-11", "2027-05-12"}  # Holocaust day, Memo
 def problems(queue, root=ROOT, cfg=None):
     cfg = cfg or load(ROOT / "config.json")
     out, ids, last, hooks = [], set(), {}, set()
-    slots = SLOTS | (EXTRA if cfg.get("daily_reels") else set())
+    state = load(ROOT / "algo/state.json") if (ROOT / "algo/state.json").is_file() else {}
+    dead = state.get("deprecated", {})
     live = [i for i in queue["items"] if i["status"] != "skipped_late"]
     for i in queue["items"]:
         def bad(m): out.append(f"{i['id']}: {m}")
+        if i["status"] == "published" and (i.get("dna") or {}).get("generation", 1) < 1: continue  # from before the current rules
         t, cap = when(i), i["caption"]
         if i["id"] in ids: bad("id used twice")
         ids.add(i["id"])
-        if (i["type"], t.weekday(), t.strftime("%H:%M")) not in slots: bad(f"not a planned slot: {t}")
+        if (i["type"], t.weekday(), t.strftime("%H:%M")) not in SLOTS and (i["type"], t.strftime("%Y-%m-%dT%H:%M")) not in WARM_UP: bad(f"not a planned slot: {t}")
         if t.strftime("%Y-%m-%d") in BLOCKED_DAYS: bad("memorial day")
         files = i["media"] + ([i["cover"]] if i.get("cover") else [])
         for f in files:
@@ -45,16 +49,22 @@ def problems(queue, root=ROOT, cfg=None):
         if DNA - set(d): bad(f"dna is missing {sorted(DNA - set(d))}"); continue
         if (d["source"] == "mutation") != bool(d["parent_id"]): bad("a mutation, and only a mutation, has a parent_id")
         if d["is_trial_reel"] and not (cfg.get("trial_reels") and i["type"] == "reel"): bad("trial reels are off")
+        for g in ("template", "topic"):
+            if i["status"] == "ready" and f"{g}:{d[g]}" in dead: bad(f"{g} {d[g]} is deprecated")
         for o in live:
-            if o is not i and o["id"] > i["id"] and (o.get("dna") or {}).get("concept") == d["concept"] and abs((when(o).date() - t.date()).days) <= 1:
-                bad(f"same concept as {o['id']} on the same or the next day")
+            od = o.get("dna") or {}
+            if o is i or o["id"] < i["id"]: continue
+            days = abs((when(o).date() - t.date()).days)
+            if od.get("concept") == d["concept"] and days < 3: bad(f"same concept as {o['id']}, less than 3 days apart")
+            if o["type"] == i["type"] == "reel" and days == 0 and (od.get("template") == d["template"] or od.get("topic") == d["topic"] or abs(when(o) - t) < dt.timedelta(hours=6)):
+                bad(f"too close to {o['id']}: two reels a day need another template, another topic and 6 hours")
         if i["type"] == "reel":
             if not i.get("cover"): bad("a reel needs a cover")
             hook = cap.split("\n")[0]
             if hook in hooks: bad("same opening line as another reel")
             hooks.add(hook)
             src = i["origin"].split()[0]
-            if d["source"] != "mutation" and src in last and t - last[src] < dt.timedelta(weeks=6): bad(f"{src} repeats within 6 weeks")
+            if src in last and t - last[src] < dt.timedelta(weeks=6): bad(f"{src} repeats within 6 weeks")
             last[src] = t
     return out
 

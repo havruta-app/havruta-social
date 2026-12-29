@@ -1,6 +1,6 @@
 """Once: numbers for what was on @havrutaapp before this pipeline (generation -1, the baseline). Reads only.
 
-These are lifetime numbers at different ages, so score.py compares them only with each other, never with +72h numbers.
+These are lifetime numbers at different ages, so algo/score.py compares them only with each other, never with +72h numbers.
 Safe to run again: it replaces the old baseline and keeps tags that were corrected by hand.
 """
 import datetime as dt

@@ -1,0 +1,18 @@
+// Big type, moving bars, one argument. {colors:[bg,fg,hi,alt],beats:[{at,big,small,flip}],bars?:{from,to,title,items:[[label,value,color,shown]],max,note},end:{at,big,small}}
+const { an, scene, count, page, LOGO } = require("../engine.cjs");
+module.exports = (o) => {
+  const [bg, fg, hi, alt] = o.colors, sfx = [], cuts = [...o.beats.map((b) => b.at), ...(o.bars ? [o.bars.from] : []), o.end.at].sort((x, y) => x - y), next = (t) => cuts.find((c) => c > t + 0.01), dur = o.dur;
+  o.beats.forEach((b) => sfx.push([b.at, "hit"])); sfx.push([o.end.at, "whoosh"], [o.end.at + 0.1, "hit"], [o.end.at + 0.7, "pop"]);
+  const text = (b, i) => { const f = b.flip ? [hi, bg === "#ffffff" ? fg : bg] : [bg, fg]; return scene(b.at, next(b.at), `background:${f[0]};color:${f[1]}`, `<div class=mid><div class=bg data-t style="font-size:${b.size || 170}px;${an("slam", b.at - (i ? 0 : 0.3), 0.26)}">${b.big}</div>${b.small ? `<div class=sm data-t style="${an("up", b.at + (i ? 0.3 : 0.1), 0.3)}">${b.small}</div>` : ""}</div>${b.tag ? `<div class=tg data-t>${b.tag}</div>` : ""}`, null, (next(b.at) || dur) - b.at); };
+  let bars = "";
+  if (o.bars) {
+    const B = o.bars, W = 860 / B.items.length;
+    B.items.forEach((x, i) => sfx.push([B.from + 0.4 + i * 0.8, "tick"], [B.from + 0.85 + i * 0.8, "pop"])); if (B.note) sfx.push([B.noteAt, "wrong"]);
+    bars = scene(B.from, next(B.from), `background:${bg};color:${fg}`, `<div class=bt data-t style="${an("up", B.from, 0.3)}">${B.title}</div><div class=abs style="left:110px;top:560px;width:860px;height:760px;direction:rtl;display:flex;align-items:flex-end;border-bottom:8px solid ${fg}">${B.items.map(([l, v, c, s], i) => { const t = B.from + 0.4 + i * 0.8; return `<div style="width:${W}px;padding:0 26px;text-align:center"><div style="font-size:92px;font-weight:900;color:${c};${an("fade", t, 0.1)}">${s ?? count(0, v, t, t + 0.6, B.dec || 0)}</div><div style="height:${(v - (B.min || 0)) / (B.max - (B.min || 0)) * 560}px;background:${c};border-radius:22px 22px 0 0;transform-origin:bottom;${an("grow", t, 0.6)}"></div></div>`; }).join("")}</div>
+      <div class=abs style="left:110px;top:1350px;width:860px;display:flex">${B.items.map(([l]) => `<div data-t style="width:${W}px;text-align:center;font-size:42px;font-weight:700;line-height:1.15;padding:0 8px">${l}</div>`).join("")}</div>${B.note ? `<div class=nb data-t style="${an("slam", B.noteAt, 0.25)}">${B.note}</div>` : ""}`, "whip", next(B.from) - B.from);
+  }
+  const E = o.end, html = page(o.beats.map(text).join("") + bars + scene(E.at, 0, `background:${hi};color:${E.ink || "#111"}`, `<div class=mid><div class=bg data-t style="font-size:${E.size || 140}px;${an("slam", E.at, 0.28)}">${E.big}</div><div class=sm data-t style="font-weight:800;${an("pop", E.at + 0.7, 0.35)}">${E.small}</div></div><div class=lg data-t>${LOGO}חברותא</div>`, null, dur - E.at),
+    `.mid{position:absolute;inset:330px 70px 520px;display:flex;flex-direction:column;justify-content:center;gap:50px;text-align:center}.bg{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balance}.sm{font-size:68px;font-weight:600;line-height:1.2;text-wrap:balance}.tg{position:absolute;top:260px;width:100%;text-align:center;font-size:46px;font-weight:700;opacity:.75}
+     .bt{position:absolute;top:260px;inset-inline:70px;text-align:center;font-size:78px;font-weight:900;line-height:1.1;text-wrap:balance}.nb{position:absolute;top:480px;left:130px;right:130px;background:${alt};color:#fff;border-radius:34px;padding:28px 36px;font-size:62px;font-weight:900;text-align:center;line-height:1.12}.lg{position:absolute;top:1530px;width:100%;text-align:center;font-size:46px;font-weight:700}`);
+  return { html, dur, sfx, bed: o.bed || [104, 110], cover: o.cover ?? 0.9 };
+};

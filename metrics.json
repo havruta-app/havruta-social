@@ -14,14 +14,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_reel",
+        "topic": "moed_b",
+        "concept": "moed_b",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 34,
@@ -49,14 +50,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
+        "template": "old_carousel",
+        "topic": "moodle_pain",
+        "concept": "moodle_pain",
         "hook_type": "number_shock",
-        "format_variant": "unknown",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 30,
@@ -68,7 +70,8 @@
         "follows": 0,
         "profile_visits": 1
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "ps06"
     },
     {
       "id": "old-142989",
@@ -83,14 +86,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
+        "template": "old_reel",
+        "topic": "moodle_pain",
+        "concept": "moodle_pain",
         "hook_type": "number_shock",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 21.5,
+        "duration_bucket": "mid_16_22s",
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 35,
@@ -103,7 +107,8 @@
         "ig_reels_video_view_total_time": 132078,
         "reels_skip_rate": 80.6
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "vs04"
     },
     {
       "id": "old-067296",
@@ -118,14 +123,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "timetable",
+        "concept": "timetable",
+        "hook_type": "panic_alert",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 24.0,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 54,
@@ -138,7 +144,8 @@
         "ig_reels_video_view_total_time": 213844,
         "reels_skip_rate": 85.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "vs05"
     },
     {
       "id": "old-499445",
@@ -153,14 +160,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "grade_posted",
+        "concept": "grade_posted",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 23.6,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 135,
@@ -173,7 +181,8 @@
         "ig_reels_video_view_total_time": 1121223,
         "reels_skip_rate": 61.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "vs12"
     },
     {
       "id": "old-168681",
@@ -188,14 +197,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "course_choice",
+        "concept": "course_choice",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 27,
@@ -222,14 +232,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "grade_posted",
+        "concept": "grade_posted",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 29,
@@ -256,14 +267,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "exam_grade",
+        "concept": "exam_grade",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 25.3,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 153,
@@ -276,7 +288,8 @@
         "ig_reels_video_view_total_time": 2406683,
         "reels_skip_rate": 58.8
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "vs02"
     },
     {
       "id": "old-792589",
@@ -291,14 +304,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "myth_bust",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 24.2,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 47,
@@ -311,7 +325,8 @@
         "ig_reels_video_view_total_time": 227599,
         "reels_skip_rate": 76.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "vs01"
     },
     {
       "id": "old-896024",
@@ -326,14 +341,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "exam_grade",
+        "concept": "exam_grade",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 35,
@@ -360,14 +376,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "myth_bust",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 24,
@@ -394,14 +411,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "staff",
+        "concept": "staff",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 26.9,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 36,
@@ -414,7 +432,8 @@
         "ig_reels_video_view_total_time": 237264,
         "reels_skip_rate": 82.1
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v13"
     },
     {
       "id": "old-525606",
@@ -429,14 +448,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 24.8,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 142,
@@ -449,7 +469,8 @@
         "ig_reels_video_view_total_time": 1057559,
         "reels_skip_rate": 74.4
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v12"
     },
     {
       "id": "old-255500",
@@ -464,14 +485,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "study_together",
-        "hook_type": "number_shock",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "groups",
+        "concept": "groups",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 19.9,
+        "duration_bucket": "mid_16_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 18,
@@ -484,7 +506,8 @@
         "ig_reels_video_view_total_time": 116307,
         "reels_skip_rate": 88.2
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v11"
     },
     {
       "id": "old-668794",
@@ -499,14 +522,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "student_pain",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "recordings",
+        "concept": "recordings",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 21.1,
+        "duration_bucket": "mid_16_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 25,
@@ -519,7 +543,8 @@
         "ig_reels_video_view_total_time": 170268,
         "reels_skip_rate": 78.9
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v10"
     },
     {
       "id": "old-414745",
@@ -534,14 +559,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "exam_night_panic",
+        "concept": "exam_night_panic",
+        "hook_type": "panic_alert",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 21.3,
+        "duration_bucket": "mid_16_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 30,
@@ -554,7 +580,8 @@
         "ig_reels_video_view_total_time": 166249,
         "reels_skip_rate": 66.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v09"
     },
     {
       "id": "old-746271",
@@ -569,14 +596,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "timetable",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "syllabus",
+        "concept": "syllabus",
+        "hook_type": "before_after",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 21.3,
+        "duration_bucket": "mid_16_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 20,
@@ -589,7 +617,8 @@
         "ig_reels_video_view_total_time": 90789,
         "reels_skip_rate": 75
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v08"
     },
     {
       "id": "old-290360",
@@ -604,14 +633,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "student_pain",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "ai_material",
+        "concept": "ai_material",
+        "hook_type": "before_after",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 22.7,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 27,
@@ -624,7 +654,8 @@
         "ig_reels_video_view_total_time": 115136,
         "reels_skip_rate": 87
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v07"
     },
     {
       "id": "old-912766",
@@ -639,14 +670,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "cram_cards",
+        "concept": "cram_cards",
+        "hook_type": "number_shock",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 24.8,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 7,
@@ -659,7 +691,8 @@
         "ig_reels_video_view_total_time": 57124,
         "reels_skip_rate": 85.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v06"
     },
     {
       "id": "old-752682",
@@ -674,14 +707,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "student_pain",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "exam_night_panic",
+        "concept": "exam_night_panic",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 23.6,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 14,
@@ -694,7 +728,8 @@
         "ig_reels_video_view_total_time": 47813,
         "reels_skip_rate": 90.9
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v05"
     },
     {
       "id": "old-425630",
@@ -709,14 +744,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "exam_grade",
+        "concept": "exam_grade",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 26.3,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 106,
@@ -729,7 +765,8 @@
         "ig_reels_video_view_total_time": 644690,
         "reels_skip_rate": 68.9
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v04"
     },
     {
       "id": "old-994145",
@@ -744,14 +781,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "miluim",
-        "hook_type": "question",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "miluim",
+        "concept": "miluim",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 26.3,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 34,
@@ -764,7 +802,8 @@
         "ig_reels_video_view_total_time": 227544,
         "reels_skip_rate": 82.1
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v03"
     },
     {
       "id": "old-780239",
@@ -779,14 +818,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "moodle_pain",
+        "concept": "moodle_pain",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 26.9,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 13,
@@ -799,7 +839,8 @@
         "ig_reels_video_view_total_time": 80054,
         "reels_skip_rate": 76.9
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v02"
     },
     {
       "id": "old-153851",
@@ -814,14 +855,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "miluim",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
-        "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "template": "old_reel",
+        "topic": "app_tour",
+        "concept": "app_tour",
+        "hook_type": "before_after",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": 23.0,
+        "duration_bucket": "long_over_22s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 23,
@@ -834,7 +876,8 @@
         "ig_reels_video_view_total_time": 266560,
         "reels_skip_rate": 73.7
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "v01"
     },
     {
       "id": "old-680719",
@@ -849,14 +892,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "ai_material",
+        "concept": "ai_material",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 32,
@@ -883,14 +927,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "study_together",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "groups",
+        "concept": "groups",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 34,
@@ -917,14 +962,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "recordings",
+        "concept": "recordings",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 29,
@@ -951,14 +997,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "staff",
+        "concept": "staff",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 29,
@@ -985,14 +1032,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "timetable",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "cram_cards",
+        "concept": "cram_cards",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 29,
@@ -1019,14 +1067,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "study_together",
-        "hook_type": "pain_statement",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "groups",
+        "concept": "groups",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 23,
@@ -1053,14 +1102,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "student_pain",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "exam_night_panic",
+        "concept": "exam_night_panic",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 16,
@@ -1087,14 +1137,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "grades",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 48,
@@ -1121,14 +1172,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "number_shock",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "exam_night_panic",
+        "concept": "exam_night_panic",
+        "hook_type": "panic_alert",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 27,
@@ -1155,14 +1207,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "miluim",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "miluim",
+        "concept": "miluim",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 52,
@@ -1189,14 +1242,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "study_together",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "timetable",
+        "concept": "timetable",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 16,
@@ -1223,14 +1277,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "groups",
+        "concept": "groups",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 25,
@@ -1257,14 +1312,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "exam_prep",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "exam_grade",
+        "concept": "exam_grade",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 20,
@@ -1291,14 +1347,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "moodle_pain",
+        "concept": "moodle_pain",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 42,
@@ -1325,14 +1382,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "app_tour",
+        "concept": "app_tour",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 22,
@@ -1359,14 +1417,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "zero_server",
+        "concept": "zero_server",
+        "hook_type": "question_debate",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 23,
@@ -1393,14 +1452,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "moodle_hub",
+        "template": "old_carousel",
+        "topic": "exam_night_panic",
+        "concept": "exam_night_panic",
         "hook_type": "number_shock",
-        "format_variant": "unknown",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "none",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 29,
@@ -1427,14 +1487,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "question",
-        "format_variant": "unknown",
+        "template": "old_reel",
+        "topic": "deadlines",
+        "concept": "deadlines",
+        "hook_type": "panic_alert",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "bio_link",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 19,
@@ -1447,7 +1508,8 @@
         "ig_reels_video_view_total_time": 396187,
         "reels_skip_rate": 58.3
       },
-      "unavailable": {}
+      "unavailable": {},
+      "origin": "docs/instagram/reel.mp4"
     },
     {
       "id": "old-119431",
@@ -1462,14 +1524,15 @@
         "generation": -1,
         "parent_id": null,
         "source": "existing",
-        "concept": null,
-        "pillar": "privacy",
-        "hook_type": "number_shock",
-        "format_variant": "unknown",
+        "template": "old_carousel",
+        "topic": "app_tour",
+        "concept": "app_tour",
+        "hook_type": "relatable_pov",
+        "cta_trigger": "link_in_bio",
         "duration_sec": null,
-        "cta_type": "none",
-        "is_trial_reel": false,
-        "tagged_by": "caption"
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
       },
       "metrics": {
         "views": 46,
