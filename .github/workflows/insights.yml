@@ -4,7 +4,6 @@ on:
     # Every 2 hours: a story can only be measured between 20 and 24 hours after publishing,
     # and a run every 6 hours could miss that.
     - cron: "22 */2 * * *"
-      timezone: "Asia/Jerusalem"
   workflow_dispatch:
 permissions:
   contents: write
