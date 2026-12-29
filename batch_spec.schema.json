@@ -1,18 +1,19 @@
 {
- "$comment": "The only thing a refill writes: batch_spec.json. Texts are plain Hebrew, no HTML. Sums may be written as a sum (\"0.2*90+0.8*74\"), the code works them out. Screens: exam:WEIGHT:GRADE:TARGET (public calculator, homework WEIGHT% with GRADE; the answer of the live site must appear in your text) | examform | whatif:GRADE (demo average, a 4-credit course goes from 82 to GRADE) | tasks (all submissions) | changes (what changed) | course (material by week) | zip (18 files, one ZIP) | study (needs AI key for the automatic quiz) | miluim | gpa",
+ "$comment": "The only thing a refill writes: batch_spec.json. Texts are plain Hebrew, no HTML. Sums may be written as a sum (\"0.2*90+0.8*74\"), the code works them out. Screens: exam:WEIGHT:GRADE:TARGET (public calculator, homework WEIGHT% with GRADE; the answer of the live site must appear in your text) | examform | whatif:GRADE (demo average, a 4-credit course goes from 82 to GRADE) | tasks (all submissions) | changes (what changed) | course (material by week) | zip (18 files, one ZIP) | study (needs AI key for the automatic quiz) | miluim | gpa | quota (8 of 10 must be handed in) | cram (exam tomorrow cards) | sheet (formula sheet, 2 to 4 columns, print) | notion (import) | hub (exam countdown and tools) | partner (work in pairs) | appeal (letter builder) | free (shared free hours) | chapters (recording chapters) | starter (course starter pack) | board (shared whiteboard) | room (live room door)",
  "type": "object", "required": ["generation", "items"], "additionalProperties": false,
  "properties": {
   "generation": {"type": "integer", "minimum": 1},
   "learned": {"type": "array", "maxItems": 4, "items": {"type": "string"}, "description": "English, up to 4 lines for learnings.md: what won, what was dropped, what this batch tests"},
   "items": {"type": "array", "minItems": 1, "items": {
    "type": "object", "additionalProperties": false,
-   "required": ["id", "type", "at", "template", "topic", "concept", "hook_type", "hook_formula", "cta_trigger", "source", "parent_id", "p"],
+   "required": ["id", "type", "at", "track", "template", "topic", "concept", "hook_type", "hook_formula", "cta_trigger", "source", "parent_id", "p"],
    "properties": {
     "id": {"type": "string", "pattern": "^g\\d+-[a-z0-9-]+$"},
     "type": {"enum": ["reel", "carousel", "story"]},
     "at": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\dT\\d\\d:\\d\\d$", "description": "a slot from next_batch_brief.txt, Israel time"},
+    "track": {"enum": ["grades", "moodle_chaos", "study_tools", "israeli_student", "community_privacy"], "description": "the one written next to the slot in next_batch_brief.txt"},
     "template": {"type": "string", "description": "a file in generators/templates"},
-    "topic": {"type": "string", "pattern": "^[a-z_]+$", "description": "exam_grade, moed_b, grade_posted, exam_night_panic, gpa_credits, moodle_pain, miluim, zero_server, cram_cards, deadlines, student_humor, or a new one"},
+    "topic": {"type": "string", "pattern": "^[a-z_]+$", "description": "one of the topics of the track (TOPICS in the brief), or a new one"},
     "concept": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "the idea itself; the same one returns after 3 days at the earliest"},
     "hook_type": {"enum": ["question_debate", "panic_alert", "number_shock", "relatable_pov", "before_after", "myth_bust"]},
     "hook_formula": {"type": "string", "description": "a name from algo/hook_cheatsheet.md"},

@@ -1,8 +1,20 @@
 # What works
 
 <!-- scores:start -->
-Updated 2026-12-29T18:17 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
-Next batch: 50% exploit, 30% crossover, 20% explore.
+Updated 2026-12-29T19:05 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
+Next batch: 80% explore, 20% crossover.
+
+Cold start: **on**, every track gets the same share until it has 3 reels measured at +72h. Share of the next slots: grades 20%, moodle_chaos 20%, study_tools 20%, israeli_student 20%, community_privacy 20%.
+
+### Tracks (only pieces of this pipeline)
+
+| Track | Reels out | Measured | Views | Median reel | Shares | Saved | Avg watch s |
+|---|---|---|---|---|---|---|---|
+| grades | 0 | 0 | 0 | – | 0 | 0 | – |
+| moodle_chaos | 0 | 0 | 0 | – | 0 | 0 | – |
+| study_tools | 0 | 0 | 0 | – | 0 | 0 | – |
+| israeli_student | 0 | 0 | 0 | – | 0 | 0 | – |
+| community_privacy | 0 | 0 | 0 | – | 0 | 0 | – |
 
 Killed: nothing.
 
@@ -46,6 +58,7 @@ Killed: nothing.
 
 ### Genes (reels and carousels): mean score, and what to try next (UCB)
 
+- **track**: community_privacy 50 (n=0, ucb 50), grades 50 (n=0, ucb 50), israeli_student 50 (n=0, ucb 50), moodle_chaos 50 (n=0, ucb 50), study_tools 50 (n=0, ucb 50)
 - **template**: chaos_vs_calm 50 (n=0, ucb 73), debate_math_shock 50 (n=0, ucb 73), editorial_guide 50 (n=0, ucb 73), notification_panic 50 (n=0, ucb 73), whatsapp_drama 50 (n=0, ucb 73), old_reel 50 (n=20, ucb 55), old_carousel 50 (n=23, ucb 55)
 - **topic**: gpa_credits 50 (n=0, ucb 73), student_humor 50 (n=0, ucb 73), moed_b 50 (n=1, ucb 67), course_choice 50 (n=1, ucb 66), deadlines 50 (n=1, ucb 66), grade_posted 52 (n=2, ucb 66), syllabus 49 (n=1, ucb 65), miluim 51 (n=2, ucb 65), staff 50 (n=2, ucb 64), recordings 50 (n=2, ucb 63), ai_material 50 (n=2, ucb 63), timetable 50 (n=2, ucb 63), exam_grade 53 (n=4, ucb 63), app_tour 50 (n=3, ucb 62), zero_server 52 (n=5, ucb 61), cram_cards 47 (n=2, ucb 60), groups 50 (n=4, ucb 60), moodle_pain 49 (n=4, ucb 60), exam_night_panic 49 (n=5, ucb 58)
 - **hook_type**: myth_bust 50 (n=2, ucb 64), panic_alert 50 (n=4, ucb 61), before_after 49 (n=3, ucb 61), number_shock 48 (n=4, ucb 59), question_debate 52 (n=18, ucb 57), relatable_pov 49 (n=12, ucb 56)

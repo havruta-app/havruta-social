@@ -1,18 +1,78 @@
 {
-  "updated": "2026-12-29T18:17:10+00:00",
+  "updated": "2026-12-29T19:05:56+00:00",
   "generation_1": {
     "open": true,
     "why": "4 reels above 100 views, leader 4.8x the median"
   },
   "mutation_shock": false,
   "mix": {
-    "exploit": 0.5,
-    "crossover": 0.3,
-    "explore": 0.2
+    "explore": 0.8,
+    "crossover": 0.2
+  },
+  "cold_start": true,
+  "tracks": {
+    "grades": {
+      "published": 0,
+      "measured": 0,
+      "posts": 0,
+      "views": 0,
+      "median": null,
+      "shares": 0,
+      "saved": 0,
+      "watch": null
+    },
+    "moodle_chaos": {
+      "published": 0,
+      "measured": 0,
+      "posts": 0,
+      "views": 0,
+      "median": null,
+      "shares": 0,
+      "saved": 0,
+      "watch": null
+    },
+    "study_tools": {
+      "published": 0,
+      "measured": 0,
+      "posts": 0,
+      "views": 0,
+      "median": null,
+      "shares": 0,
+      "saved": 0,
+      "watch": null
+    },
+    "israeli_student": {
+      "published": 0,
+      "measured": 0,
+      "posts": 0,
+      "views": 0,
+      "median": null,
+      "shares": 0,
+      "saved": 0,
+      "watch": null
+    },
+    "community_privacy": {
+      "published": 0,
+      "measured": 0,
+      "posts": 0,
+      "views": 0,
+      "median": null,
+      "shares": 0,
+      "saved": 0,
+      "watch": null
+    }
+  },
+  "track_weights": {
+    "grades": 0.2,
+    "moodle_chaos": 0.2,
+    "study_tools": 0.2,
+    "israeli_student": 0.2,
+    "community_privacy": 0.2
   },
   "deprecated": {},
   "winners": [
     {
+      "track": null,
       "template": "old_reel",
       "topic": "exam_grade",
       "hook_type": "question_debate",
@@ -23,6 +83,7 @@
       "views": 153
     },
     {
+      "track": null,
       "template": "old_reel",
       "topic": "zero_server",
       "hook_type": "question_debate",
@@ -33,6 +94,7 @@
       "views": 142
     },
     {
+      "track": null,
       "template": "old_reel",
       "topic": "grade_posted",
       "hook_type": "question_debate",
@@ -43,6 +105,7 @@
       "views": 135
     },
     {
+      "track": null,
       "template": "old_reel",
       "topic": "exam_grade",
       "hook_type": "question_debate",
@@ -53,6 +116,7 @@
       "views": 106
     },
     {
+      "track": null,
       "template": "old_carousel",
       "topic": "miluim",
       "hook_type": "question_debate",
@@ -63,6 +127,7 @@
       "views": 52
     },
     {
+      "track": null,
       "template": "old_carousel",
       "topic": "zero_server",
       "hook_type": "question_debate",
@@ -73,6 +138,7 @@
       "views": 48
     },
     {
+      "track": null,
       "template": "old_carousel",
       "topic": "moodle_pain",
       "hook_type": "question_debate",
@@ -83,6 +149,7 @@
       "views": 42
     },
     {
+      "track": null,
       "template": "old_carousel",
       "topic": "app_tour",
       "hook_type": "relatable_pov",
@@ -94,6 +161,33 @@
     }
   ],
   "genes": {
+    "track": {
+      "community_privacy": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "grades": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "israeli_student": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "moodle_chaos": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "study_tools": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      }
+    },
     "template": {
       "chaos_vs_calm": {
         "n": 0,

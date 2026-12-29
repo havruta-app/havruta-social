@@ -1,21 +1,22 @@
 PLATEAU_SHOCK: off
-GENERATION: 2
-SLOTS reel: 2027-01-06 12:37 exploit, 19:37 crossover; 2027-01-07 12:37 explore, 19:37 exploit; 2027-01-08 11:07 exploit
-SLOTS carousel: 2027-01-06 16:07 exploit; 2027-01-07 16:07 crossover
-SLOTS story: 2027-01-06 21:07 explore; 2027-01-07 21:07 explore; 2027-01-08 12:37 explore
-LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-05, battery 12-30, moed_b 12-31, formula_sheet 12-31, four_hours 01-01, grade_posted 01-01, friday 01-01, download_all 01-02, recall 01-02, gpa_credits 01-03, grade_traps 01-03, exam_night 01-03, changes 01-03, deadlines 01-04, miluim 01-04, student_types 01-04, find 01-04, pomodoro 01-04, zero_server 01-05, what_if 01-05
+GENERATION: 3
+SLOTS reel: 2027-01-02 20:37 moodle_chaos/explore; 2027-01-04 12:37 study_tools/explore; 2027-01-05 12:37 israeli_student/crossover, 19:37 community_privacy/explore; 2027-01-06 19:37 study_tools/explore; 2027-01-07 19:37 israeli_student/explore; 2027-01-08 11:07 community_privacy/explore
+SLOTS carousel: 2027-01-06 16:07 community_privacy/explore; 2027-01-07 16:07 grades/explore
+SLOTS story: 2027-01-04 21:07 community_privacy/explore; 2027-01-06 21:07 moodle_chaos/explore; 2027-01-07 21:07 study_tools/explore
+TRACKS (cold start: even split until each has 3 measured reels): grades 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; moodle_chaos 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; study_tools 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; israeli_student 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; community_privacy 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet
+TOPICS of each track: grades: exam_grade, moed_b, gpa_credits, magen, drop_lowest; moodle_chaos: moodle_pain, grade_posted, deadlines, submission_quota, inline_pdf; study_tools: cram_cards, exam_night_panic, cheat_sheet, notion_import, pdf_notes; israeli_student: miluim, student_humor, appeal, partner, recording_chapters, timetable, free_windows; community_privacy: zero_server, study_room, starter_pack
+LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-03, battery 12-30, four_hours 01-01, friday 01-08, recall 01-02, zero_server 01-03, miluim 01-03, changes 01-03, grade_traps 01-04, download_all 01-04, find 01-04, what_if 01-05, gpa_credits 01-06, grade_posted 01-07
 WINNERS (parent_id for exploit and crossover):
   old-272503 reel score 61, 153 views: exam_grade / question_debate
   old-525606 reel score 59, 142 views: zero_server / question_debate
   old-499445 reel score 59, 135 views: grade_posted / question_debate
   old-425630 reel score 56, 106 views: exam_grade / question_debate
   old-959543 carousel score 54, 52 views: miluim / question_debate
-  old-921811 carousel score 54, 48 views: zero_server / question_debate
 GENES, best first (value, mean score, times tried; 0 = never tried):
   template: chaos_vs_calm 50/0, debate_math_shock 50/0, editorial_guide 50/0, notification_panic 50/0, whatsapp_drama 50/0
-  topic: gpa_credits 50/0, student_humor 50/0, moed_b 50/1, course_choice 50/1, deadlines 50/1, grade_posted 52/2, syllabus 49/1
   hook_type: myth_bust 50/2, panic_alert 50/4, before_after 49/3, number_shock 48/4, question_debate 52/18, relatable_pov 49/12
   hook_formula: before_after 50/0, callout 50/0, cold_open_demo 50/0, contrarian_flip 50/0, deadline 50/0, flop_record 50/0, head_to_head 50/0
   cta_trigger: comment_number 50/0, save_for_finals 50/0, share_to_group 50/0, tag_friend 50/0, link_in_bio 50/43
   duration_bucket: short_11_15s 50/0, ultra_short_7_10s 50/0, mid_16_22s 49/5, long_over_22s 51/13
 DEPRECATED (never use): none
+BACKLOG, ready pieces in algo/backlog.json (copy one into batch_spec.json with `at`): g1-db-moedb (grades, reel), g1-st-sheet (study_tools, story), g1-np-grade (moodle_chaos, reel), g1-wa-night (study_tools, reel), g1-np-2359 (moodle_chaos, reel), g1-db-types (israeli_student, reel), g1-st-pomodoro (study_tools, story), g2-homework-100 (grades, reel), g2-gpa-credits-guide (grades, carousel), g2-story-recall (study_tools, story), g2-downloads-to-zip (moodle_chaos, reel), g2-miluim-checklist (israeli_student, carousel), g2-aim-75 (grades, reel), g2-story-formula-sheet (study_tools, story), g2-moed-b-78 (grades, reel), g2-st-chapters (israeli_student, story), g2-st-pack (community_privacy, story)

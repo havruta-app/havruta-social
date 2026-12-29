@@ -123,12 +123,22 @@ class Score(unittest.TestCase):
         st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 25)
         mode = list(analyze.plan([("reel", f"{n:02}") for n in range(10)], {"exploit": .5, "crossover": .3, "explore": .2}).values()); s.assertEqual([mode.count(k) for k in ("exploit", "crossover", "explore")], [5, 3, 2])
     def test_kill_needs_three_low_and_no_high(s):
-        rows = [s.row(k, dict(views=5), topic="bad") for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good") for k in range(3, 12)]
+        lane = list(check_queue.TRACKS); rows = [s.row(k, dict(views=5), topic="bad", track=lane[k]) for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good", track=lane[k % 5]) for k in range(3, 18)]
         _, st = analyze.analyze(*s.data(*rows), {}, T); s.assertEqual(list(st["deprecated"]), ["topic:bad"])
         _, later = analyze.analyze({"items": []}, {}, st, T + dt.timedelta(days=31)); s.assertEqual(later["deprecated"], {})
+    def test_tracks_start_even_and_are_capped(s):
+        lane = list(check_queue.TRACKS); cold = [s.row(k, dict(views=5), topic="bad", track=lane[0]) for k in range(4)] + [s.row(k, dict(views=300), topic="good", track=lane[1]) for k in range(4, 16)]
+        _, st = analyze.analyze(*s.data(*cold), {}, T); s.assertTrue(st["cold_start"]); s.assertEqual(set(st["track_weights"].values()), {.2}); s.assertEqual(list(st["deprecated"]), [])
+        _, st = analyze.analyze(*s.data(*[s.row(k, dict(views=5000 if k % 5 == 0 else 5), track=lane[k % 5]) for k in range(25)]), {}, T); w = st["track_weights"]
+        s.assertFalse(st["cold_start"]); s.assertAlmostEqual(sum(w.values()), 1, 2); s.assertEqual(max(w, key=w.get), lane[0]); s.assertTrue(all(.099 <= v <= .3 for v in w.values()))
+    def test_lanes_obey_the_rules(s):
+        e = {"items": []}; free = [x for x in analyze.slots(e, T) if x[0]]; got = analyze.lanes(free, e, {t: .2 for t in check_queue.TRACKS}); s.assertEqual(len(got), len(free))
+        x = [(k, check_queue.when({"publish_at": at + ":00+02:00"}), t) for (k, at), t in got.items()]
+        s.assertFalse([1 for n, a in enumerate(x) for b in x[:n] if check_queue.track_clash(a, b)]); s.assertFalse([t for t in check_queue.TRACKS if check_queue.track_crowd(x, t)])
+        s.assertTrue(check_queue.track_clash(("reel", T, "grades"), ("reel", T + dt.timedelta(hours=35), "grades"))); s.assertFalse(check_queue.track_clash(("reel", T, "grades"), ("reel", T + dt.timedelta(hours=36), "grades")))
     def test_plateau(s):
         c = lambda d, m: {"at": (T - dt.timedelta(days=d)).isoformat(), "reels": 5, "median": m, "max": m * 3}
-        led, sto = s.data(*[s.row(k, dict(views=20)) for k in range(3)])
+        led, sto = s.data(*[s.row(k, dict(views=20)) for k in range(3)], *[s.row(k, dict(views=20), track=list(check_queue.TRACKS)[k % 5]) for k in range(3, 18)])
         go = lambda *old: analyze.analyze(led, sto, {"cycles": list(old)}, T, True)[1]
         s.assertTrue(go(c(7, 50), c(3, 40))["mutation_shock"]); s.assertEqual(go(c(7, 50), c(3, 40))["mix"]["explore"], .6); s.assertFalse(go(c(7, 10), c(3, 9))["mutation_shock"]); s.assertFalse(go(c(3, 50))["mutation_shock"])
 
