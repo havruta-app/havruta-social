@@ -31,7 +31,7 @@ export async function draw(scene, out, s = style) {
     const h = (await (await call(`${s.comfy_url}/history/${prompt_id}`)).json())[prompt_id];
     if (!h) continue;
     const img = Object.values(h.outputs || {}).flatMap((o) => o.images || [])[0];
-    if (!img) { if (h.status?.status_str === "error") throw new Error("ComfyUI: the drawing failed, see its window"); continue; }
+    if (!img) { if (h.status?.status_str === "error") throw new Error(`ComfyUI: the drawing failed: ${(h.status.messages || []).find(([k]) => k === "execution_error")?.[1]?.exception_message?.trim().slice(0, 400) || "see its window"}\nאם זה קובץ המודל, בודקים שההורדה הסתיימה (6,938,040,682 בתים) ומפעילים מחדש את ComfyUI.`); continue; }
     const raw = `${out}.raw.png`; fs.writeFileSync(raw, Buffer.from(await (await call(`${s.comfy_url}/view?${new URLSearchParams({ filename: img.filename, subfolder: img.subfolder, type: img.type })}`)).arrayBuffer()));
     const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-vf", `scale=${s.out_width}:${s.out_height}:force_original_aspect_ratio=increase:flags=lanczos,crop=${s.out_width}:${s.out_height}`, "-frames:v", "1", out]); fs.rmSync(raw);
     if (r.status) throw new Error("ffmpeg could not resize the picture");
