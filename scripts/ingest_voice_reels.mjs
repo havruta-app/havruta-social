@@ -7,6 +7,13 @@ const need = createRequire(import.meta.url), ROOT = path.join(import.meta.dirnam
 const { read, studio, themes, truth, tracks, clips } = need("../generators/shared/config.cjs"), cfg = read("config/voice.json"), EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/gu;
 const run = (cmd, a) => { const r = spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8", maxBuffer: 1e8 }); if (r.status) throw new Error((r.stderr + r.stdout).trim().split("\n").slice(-4).join(" | ").slice(0, 600)); return r.stdout.trim(); };
 
+/** What people and other models write a little differently: "track_grades", and "auto_pick_zip_grades" instead of a clip name. */
+export function normalize(m) {
+  if (m?.dna?.track) m.dna.track = String(m.dna.track).replace(/^track_/, "");
+  const words = [[/zip|files/, "clip_course_files"], [/grade|what_if/, "clip_what_if"], [/exam/, "clip_exam_grade"], [/flash|card/, "clip_flashcards"], [/miluim/, "clip_miluim"], [/diff|changed|deadline/, "clip_moodle_diff"], [/timetable/, "clip_timetable"], [/board|room/, "clip_board"]];
+  for (const c of m?.chapters || []) if (/^auto_pick/.test(c.clip_id || "")) { const got = words.filter(([re]) => re.test(c.clip_id)).map(([, k]) => k); c.clips = got.length ? got : [cfg.payoff_clip_by_track[m.dna?.track] || "clip_moodle_diff"]; c.clip_id = c.clips[0]; }
+  return m;
+}
 /** meta.json against its form and the lists in config/. Returns what is wrong. */
 export function checkMeta(m, files) {
   const Ajv = need("ajv"), S = read("config/schema.json"), ok = new Ajv({ allErrors: true, strict: false }).compile({ $defs: S.$defs, ...S.voice_meta });
@@ -32,7 +39,7 @@ export const bucket = (s) => (s < 30 ? "voice_under_30" : s < 38 ? "voice_30_38"
 async function make(dir, name, b, OUT, film_) {
   const list = fs.readdirSync(dir), m = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8").replace(/^\uFEFF/, ""));
   const images = Object.fromEntries([1, 2, 3].map((n) => [`scene_${n}`, list.find((f) => new RegExp(`^scene_${n}\\.(png|jpe?g|webp)$`, "i").test(f))]).filter(([, f]) => f));
-  let bad = checkMeta(m, images); if (bad.length) throw new Error(bad.join("; "));
+  normalize(m); let bad = checkMeta(m, images); if (bad.length) throw new Error(bad.join("; "));
   const id = `vs-${m.id.replace(/_/g, "-")}`, said = [m.title, m.caption, m.payoff?.title, ...(m.hashtags || []), ...m.chapters.flatMap((c) => [c.label, c.text, c.chart_data && JSON.stringify(c.chart_data)])].filter(Boolean).join("\n").replace(/\[\[|\]\]/g, "");
   const test = name.startsWith("_test"), taken = [...read("queue.json").items, ...read("published.json").items, ...read("voice_ready.json").items];
   if (!test && taken.some((i) => i.id === id)) throw new Error(`there is already a piece called ${id}: give meta.json a new id`);
@@ -49,7 +56,7 @@ async function make(dir, name, b, OUT, film_) {
   await film_.film(id, r.dir, OUT, { crf: cfg.crf, max_mbps: cfg.max_mbps, timeout: 3600000 });
   const mp4 = `${OUT}/${id}.mp4`, s = JSON.parse(run("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", mp4])), v = s.streams.find((x) => x.codec_type === "video"), a = s.streams.find((x) => x.codec_type === "audio"), raw = fs.readFileSync(mp4);
   if (v?.width !== 1080 || v.height !== 1920 || v.codec_name !== "h264" || v.pix_fmt !== "yuv420p" || a?.codec_name !== "aac" || raw.indexOf("moov") > raw.indexOf("mdat")) throw new Error("the film does not meet Instagram's form");
-  const dur = +(+s.format.duration).toFixed(1), shown = features({ p: { a: m.chapters.filter((c) => c.visual === "clip").map((c) => ({ clip: c.clip_id || m.payoff?.clip || cfg.payoff_clip_by_track[m.dna.track] })), b: T.body.match(/a\/clips\/clip_\w+?-(?:dark|light)/g)?.map((x) => ({ clip: x.slice(8).replace(/-(dark|light)$/, "") })) || [] } });
+  const dur = +(+s.format.duration).toFixed(1), shown = features({ p: { a: m.chapters.filter((c) => c.visual === "clip").flatMap((c) => (c.clips || [c.clip_id || m.payoff?.clip || cfg.payoff_clip_by_track[m.dna.track]]).map((clip) => ({ clip }))), b: T.body.match(/a\/clips\/clip_\w+?-(?:dark|light)/g)?.map((x) => ({ clip: x.slice(8).replace(/-(dark|light)$/, "") })) || [] } });
   if (shown.some((f) => f.startsWith("?") || !["live", "dev"].includes(truth.allowed_features[f]?.status) || truth.allowed_features[f].status === "dev" && !said.includes(truth.next_version_line))) throw new Error(`a clip shows something that may not be shown now: ${shown.join(", ")}`);
   console.log(`${id}: filmed, ${dur}s, ${(raw.length / 1e6).toFixed(1)}MB, subtitles ${tl.script ? "from your text" : "as heard"}${tl.heard ? "" : ", times ESTIMATED"}`);
   if (test) return null;

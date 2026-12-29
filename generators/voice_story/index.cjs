@@ -14,12 +14,16 @@ function chart(c, at) {
 module.exports = (meta, tl, { skin, bed }, files) => {
   const cfg = V(), dur = r2(tl.seconds + cfg.tail_seconds), loop = studio.video.loop_seconds, ch = meta.chapters, tie = meta.dna.product_tie_in;
   const own = ch.findIndex((c) => c.visual === "clip"), last = ch.length - 1;
-  const pay = tie !== "subtle_brand_only" && !(tie === "mid_reveal" && own >= 0), payAt = r2(Math.max(tl.chapters[last].start + 0.8, tl.seconds - cfg.payoff_seconds));
+  const pay = tie !== "subtle_brand_only" && own !== last && !(tie === "mid_reveal" && own >= 0), payAt = r2(Math.max(tl.chapters[last].start + 0.8, tl.seconds - cfg.payoff_seconds));
   const clipOf = (c) => c.clip_id || meta.payoff?.clip || cfg.payoff_clip_by_track[meta.dna.track];
   const sfx = [[0.02, "click"]];
   const picture = (c, i) => {
     const a = tl.chapters[i].start, b = tl.chapters[i].end, len = Math.max(1, (i === last ? dur : b) - a);
-    if (c.visual === "clip") return `<div class=sc style="background:#0b1324">${phone({ clip: clipOf(c) }, a + 0.05, (i === last ? dur : b) + 0.3, skin, { top: 440 })}</div>`;
+    if (c.visual === "clip") {
+      const list = c.clips || [clipOf(c)], to = i === last ? dur : b, each = (to - a) / list.length, closing = i === last && tie !== "subtle_brand_only";
+      const phones = list.map((clip, k) => sc(r2(a + k * each), k === list.length - 1 ? 0 : r2(a + (k + 1) * each), phone({ clip }, a + k * each + 0.05, a + (k + 1) * each + 0.3, skin, { top: closing ? 540 : 440 }))).join("");
+      return `<div class=sc style="background:linear-gradient(170deg,#0b1324,#1b365d)">${phones}${closing ? head(meta.payoff?.title || "נסו את זה [[בחברותא]]", { top: 344, h: 170, max: 88, min: 50, at: a + 0.15, fx: "rise", css: "color:#fff;" }) : ""}</div>`;
+    }
     if (c.visual === "chart") return `<div class=sc style="background:linear-gradient(160deg,#111a33,#090b10)">${chart(c.chart_data, a)}</div>`;
     const img = `<div class=sc style="${i === last && last ? g(an("shake", a + 0.25, 0.5)) : ""}"><img class=vimg src="a/img/${c.visual}.jpg" data-kb="${KB[i % KB.length]}" style="${g(an("kb", a, len))}"></div>`;
     return img;
@@ -30,7 +34,7 @@ module.exports = (meta, tl, { skin, bed }, files) => {
     const title = i ? "" : head(meta.title, { top: 330, h: 300, max: 108, min: 56, inset: 76, css: "color:#fff;text-shadow:0 6px 30px #000c;" });
     const pill = `<div class=vpill><span data-t>${esc(c.label)}</span></div>`;
     const bar = `<div class=vprog>${ch.map((_, k) => `<i>${k < i ? "<b></b>" : k === i ? `<b style="${g(an("wide", a, Math.max(0.5, tl.chapters[i].end - a)))}"></b>` : ""}</i>`).join("")}</div>`;
-    const body = picture(c, i) + `<div class=vshade></div>` + title + bar + pill;
+    const body = picture(c, i) + (c.visual === "clip" ? "" : `<div class=vshade></div>`) + title + bar + pill;
     return sc(a, b, i ? `<div class=sc style="${g(an("zoomin", a, 0.35))}">${body}</div>` : body);
   }).join("");
   let end = "";
@@ -39,7 +43,7 @@ module.exports = (meta, tl, { skin, bed }, files) => {
     end = sc(payAt, 0, `<div class=sc style="${g(an("whip", payAt, 0.45))}"><div class=sc style="background:linear-gradient(170deg,#0b1324,#1b365d)"></div>${head(meta.payoff?.title || "נסו את זה [[בחברותא]]", { top: 240, h: 180, max: 92, min: 52, at: payAt + 0.12, fx: "rise", css: "color:#fff;" })}${phone({ clip }, payAt + 0.05, dur + 0.3, skin, { top: 450 })}</div>`);
     sfx.push([payAt - 0.05, "whoosh"], [payAt + 1.2, "chime"]);
   }
-  const brandAt = r2(Math.max(0.5, pay ? payAt + 0.6 : tl.seconds - 3));
+  const brandAt = r2(Math.max(0.5, pay ? payAt + 0.6 : own === last ? tl.chapters[last].start + 0.6 : tl.seconds - 3));
   const brand = `<div class=vh style="${g(an("pop", brandAt, 0.35))}"><b data-t>@havrutaapp</b></div>`;
   const subs = tl.subtitles.map((s, i) => {
     const next = tl.subtitles[i + 1]?.start ?? dur, to = r2(Math.min(next, s.end + 0.35, dur - loop));

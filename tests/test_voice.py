@@ -48,6 +48,12 @@ class Align(unittest.TestCase):
         t = audio.timeline(m, heard(["שלום לכולם קודם כל בודקים ואז מגיע הממוצע"], per=0.6), 6.0); s.assertFalse(t["script"]); s.assertEqual(t["subtitles"][0]["words"][0][0], "שלום")
 
 
+class Spelling(unittest.TestCase):
+    def test_heard_words_are_written_our_way(s):
+        s.assertEqual([w for w, _, _ in audio.spelled([("המודן", 0, 1), ("במוודל", 1, 2), ("ב", 2, 3), ("-2009?", 3, 4), ("מודלים", 4, 5)])], ["המודל", "במודל", "ב-2009?", "מודלים"])
+        s.assertIsNone(audio.spelled(None))
+
+
 class Priority(unittest.TestCase):
     AUTO = "2027-01-03T12:37:00+02:00"
     def q(s, *items): return {"status": "active", "items": list(items)}

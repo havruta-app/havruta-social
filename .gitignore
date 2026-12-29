@@ -6,3 +6,4 @@ generators/shared/shots/
 media/
 node_modules/
 .drop/
+inbox/

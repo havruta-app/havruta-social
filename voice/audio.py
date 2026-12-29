@@ -163,7 +163,20 @@ def chunks(words, cuts):
     return out
 
 
+def spelled(words):
+    """What was heard, written the way we write: מודל, and "ב-2009" as one word."""
+    out = []
+    for w, a, b in words or []:
+        w = re.sub(r"מוו?ד[לן](?![א-ת])", "מודל", w)
+        if out and re.match(r"^-\d", w):
+            out[-1] = (out[-1][0] + w, out[-1][1], b)
+        else:
+            out.append((w, a, b))
+    return out if words is not None else None
+
+
 def timeline(meta, heard, dur):
+    heard = spelled(heard)
     script = [w for c in meta["chapters"] for w in words_of(c.get("text"))]
     every = all(c.get("text") for c in meta["chapters"])
     words = timed_script(script, heard, dur) if every else [tuple(w) for w in (heard or [])]
