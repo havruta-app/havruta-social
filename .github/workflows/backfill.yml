@@ -1,0 +1,22 @@
+name: Backfill (reads only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: insights
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GIT_PUSH: "1"
+        run: |
+          git config user.name "havruta-social bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python bot/backfill.py
