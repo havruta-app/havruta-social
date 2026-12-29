@@ -1,7 +1,7 @@
 # What works
 
 <!-- scores:start -->
-Updated 2026-12-29T19:05 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
+Updated 2026-12-29T19:08 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
 Next batch: 80% explore, 20% crossover.
 
 Cold start: **on**, every track gets the same share until it has 3 reels measured at +72h. Share of the next slots: grades 20%, moodle_chaos 20%, study_tools 20%, israeli_student 20%, community_privacy 20%.

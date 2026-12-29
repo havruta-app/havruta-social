@@ -1,11 +1,9 @@
 PLATEAU_SHOCK: off
 GENERATION: 3
-SLOTS reel: 2027-01-02 20:37 moodle_chaos/explore; 2027-01-04 12:37 study_tools/explore; 2027-01-05 12:37 israeli_student/crossover, 19:37 community_privacy/explore; 2027-01-06 19:37 study_tools/explore; 2027-01-07 19:37 israeli_student/explore; 2027-01-08 11:07 community_privacy/explore
-SLOTS carousel: 2027-01-06 16:07 community_privacy/explore; 2027-01-07 16:07 grades/explore
-SLOTS story: 2027-01-04 21:07 community_privacy/explore; 2027-01-06 21:07 moodle_chaos/explore; 2027-01-07 21:07 study_tools/explore
+SLOTS: none, the queue is full. Do nothing.
 TRACKS (cold start: even split until each has 3 measured reels): grades 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; moodle_chaos 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; study_tools 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; israeli_student 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; community_privacy 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet
 TOPICS of each track: grades: exam_grade, moed_b, gpa_credits, magen, drop_lowest; moodle_chaos: moodle_pain, grade_posted, deadlines, submission_quota, inline_pdf; study_tools: cram_cards, exam_night_panic, cheat_sheet, notion_import, pdf_notes; israeli_student: miluim, student_humor, appeal, partner, recording_chapters, timetable, free_windows; community_privacy: zero_server, study_room, starter_pack
-LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-03, battery 12-30, four_hours 01-01, friday 01-08, recall 01-02, zero_server 01-03, miluim 01-03, changes 01-03, grade_traps 01-04, download_all 01-04, find 01-04, what_if 01-05, gpa_credits 01-06, grade_posted 01-07
+LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-03, battery 12-30, cheat_sheet 12-31, room_timer 12-31, four_hours 01-01, skip_assignments 01-01, friday 01-08, free_windows 01-02, recall 01-02, zero_server 01-03, miluim 01-07, changes 01-03, cram_mode 01-04, grade_traps 01-04, download_all 01-04, find 01-04, open_code 01-04, appeal_letter 01-05, study_room 01-05, what_if 01-05, gpa_credits 01-06, group_protocol 01-06, notion_import 01-06, quota_screen 01-06, grade_posted 01-07, sheet_guide 01-07, magen_takef 01-07, starter_pack 01-08
 WINNERS (parent_id for exploit and crossover):
   old-272503 reel score 61, 153 views: exam_grade / question_debate
   old-525606 reel score 59, 142 views: zero_server / question_debate
