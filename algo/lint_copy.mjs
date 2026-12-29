@@ -40,7 +40,7 @@ export function lint(x) {
     if (!cap.includes("בביו")) bad.push("the caption needs a call to action with ״בביו״");
     if ((cap.match(EMOJI) || []).length > 1) bad.push("more than one emoji");
     // Whoever says what the app does with Moodle also says where the connection was checked.
-    if (/(?:מהמודל|במודל|למודל)/.test(all) && !(/טכניון/.test(cap) && /חיפה/.test(cap))) bad.push("mentions Moodle: the caption must say the connection was checked at the Technion and the University of Haifa");
+    if ((/(?:מהמודל|במודל|למודל)/.test(all) || /"screen":"(?:tasks|changes|course|zip)"/.test(JSON.stringify(x.p))) && !(/טכניון/.test(cap) && /חיפה/.test(cap))) bad.push("mentions Moodle or shows a screen that needs it: the caption must say the connection was checked at the Technion and the University of Haifa");
   }
   if (pic.join("").match(EMOJI)) bad.push("emoji inside a picture");
   if (HIDDEN.test(all)) bad.push("invisible character");

@@ -6,32 +6,475 @@
   "Untried chaos_vs_calm template, before_after formula and short duration are tested once."
  ],
  "items": [
-  {"id":"g2-homework-100","type":"reel","at":"2027-01-06T12:37","template":"debate_math_shock","topic":"exam_grade","concept":"homework_full_marks","hook_type":"question_debate","hook_formula":"contrarian_flip","cta_trigger":"comment_number","source":"mutation","parent_id":"old-272503",
-   "caption":"גם עם 100 בתרגילים, ה-92 לא בכיס\nתרגילים 20%, מבחן 80%. כדי לסיים עם 92 צריך 90 במבחן.\nכתבו בתגובות לאיזה ציון אתם מכוונים. המחשבון בביו.\n#סטודנטים #תקופתמבחנים #ציונים",
-   "p":{"palette":1,"beats":[{"big":"100 בתרגילים. וה-92?","small":"תרגילים 20%, מבחן 80%","tag":"חישוב","for":2},{"big":"כמה צריך במבחן?","small":"נחשו לפני שממשיכים","for":1.8}],"bars":{"title":"100 בתרגילים, 90 במבחן","note":"המשקלים משתנים בין קורסים","items":[["מהתרגילים","0.2*100","plain"],["מהמבחן","0.8*90","plain"],["ציון סופי","0.2*100+0.8*90","good"]]},"end":{"big":"צריך 90 במבחן","small":"מחשבון ציון, קישור בביו"}}},
-  {"id":"g2-grade-posted-group","type":"reel","at":"2027-01-06T19:37","template":"whatsapp_drama","topic":"grade_posted","concept":"grade_posted","hook_type":"panic_alert","hook_formula":"cold_open_demo","cta_trigger":"share_to_group","source":"mutation","parent_id":"old-499445",
-   "caption":"״עלה משהו במודל״ ואף אחד לא יודע מה\nבמקום לעבור קורס אחרי קורס, רואים במקום אחד מה השתנה.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשלחו לקבוצה של הקורס. הקישור בביו.\n#סטודנטים #מודל #ציונים",
-   "p":{"group":"קורס חדו״א 2","members":"נועם, מאיה ועוד 114","time":"23:14","msgs":[{"who":"נועם","text":"23:14, עלה ציון בחדו״א 2. מי עבר 60?"},{"who":"מאיה","text":"רגע, ציון של מה?? המבחן?"},{"who":"יובל","text":"אני לא מוצא כלום"},{"me":true,"text":"רגע, איפה מסתכלים בכלל"},{"who":"נועם","text":"באחד הקורסים. לא זוכר איזה"}],"payoff":{"screen":"changes","title":"מה השתנה, במקום אחד","line":"בלי לפתוח קורס קורס"}}},
-  {"id":"g2-downloads-to-zip","type":"reel","at":"2027-01-07T12:37","template":"chaos_vs_calm","topic":"moodle_pain","concept":"download_all","hook_type":"before_after","hook_formula":"before_after","cta_trigger":"save_for_finals","source":"wildcard","parent_id":null,
-   "caption":"תיקיית ההורדות שלכם בסוף סמסטר, בלי לשפוט\nמורידים את כל קבצי הקורס ב-ZIP אחד.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשמרו לתקופת המבחנים. הקישור בביו.\n#סטודנטים #מודל #תקופתמבחנים",
-   "p":{"hook":"18 קבצים, אחד אחד?","every":0.8,"shift":2,"cta":"שמרו לתקופת המבחנים","cuts":[{"kind":"files","label":"תיקיית ההורדות","items":["הרצאה3.pdf","הרצאה3 (1).pdf","תרגול_סופי.pdf","מסמך ללא שם.pdf"]},{"kind":"chat","label":"בקבוצה","items":["למישהו יש את שבוע 5?","איזה קובץ זה הנכון?","יש את זה בתיקייה","איזו תיקייה"]},{"kind":"old","label":"עוד הורדה","head":"תרגול 7","text":"קובץ 7 מתוך 18. ועוד אחד, ועוד אחד.","btn":"הורדה"}],"calm":[{"screen":"zip","title":"18 קבצים, ZIP אחד"}]}},
-  {"id":"g2-aim-75","type":"reel","at":"2027-01-07T19:37","template":"notification_panic","topic":"exam_grade","concept":"exam_aim_75","hook_type":"question_debate","hook_formula":"verbatim_question","cta_trigger":"comment_number","source":"mutation","parent_id":"old-425630",
-   "caption":"72 בתרגילים ורוצים לסיים עם 75?\nכשהתרגילים 25% מהציון, צריך 76 במבחן.\nכתבו בתגובות כמה יש לכם בתרגילים. המחשבון בביו.\n#סטודנטים #ציונים #תקופתמבחנים",
-   "p":{"clock":"22:41","date":"יום חמישי, 7 בינואר","theme":1,"hook":"כמה צריך בשביל 75?","alerts":[{"app":"grades","title":"ציון תרגילים: 72","text":"25% מהציון הסופי"},{"app":"group","title":"כמה צריך בשביל 75?","text":"מישהו חישב?"},{"app":"mom","title":"נו, איך הולך?","text":"רק שואלת"}],"turn":"מחשבים במקום לנחש","payoff":{"screen":"exam:25:72:75","title":"76 במבחן, והסופי 75"},"cta":"כמה יש לכם בתרגילים?"}},
-  {"id":"g2-moed-b-78","type":"reel","at":"2027-01-08T11:07","template":"whatsapp_drama","topic":"moed_b","concept":"moed_b","hook_type":"question_debate","hook_formula":"head_to_head","cta_trigger":"share_to_group","source":"mutation","parent_id":"old-272503",
-   "caption":"70 בסופי. מועד ב׳ או שמשחררים?\nתרגילים 20% עם 90: בשביל 78 צריך 75 במבחן.\nבהרבה מקומות ציון מועד ב׳ מחליף את הקודם, תבדקו בתקנון.\nשלחו למי שמתלבט. המחשבון בביו.\n#סטודנטים #מועדב #ציונים",
-   "p":{"group":"מתלבטים על מועד ב׳","members":"תומר, שירה ועוד 63","time":"10:52","msgs":[{"who":"תומר","text":"יצא לי 70 סופי. ללכת למועד ב׳?"},{"who":"שירה","text":"כמה היה במבחן?"},{"who":"תומר","text":"65. ותרגילים 90, שווים 20%"},{"who":"עידו","text":"וכמה אתה רוצה לסיים?"},{"who":"תומר","text":"78"},{"me":true,"text":"אז בוא נחשב ולא ננחש"}],"payoff":{"screen":"exam:20:90:78","title":"צריך 75 במבחן","line":"תבדקו בתקנון"}}},
-  {"id":"g2-gpa-credits-guide","type":"carousel","at":"2027-01-06T16:07","template":"editorial_guide","topic":"gpa_credits","concept":"gpa_credits","hook_type":"myth_bust","hook_formula":"wrong_right","cta_trigger":"save_for_finals","source":"mutation","parent_id":"old-921811",
-   "caption":"חיברתם ציונים וחילקתם במספר הקורסים?\nכשנקודות הזכות שונות, זה יוצא אחרת. 90 ו-60 הם לא בהכרח 75.\nשמרו לסוף הסמסטר. המחשבון בביו.\n#סטודנטים #ממוצע #ציונים",
-   "p":{"series":"ממוצע, בלי טעויות","slides":[{"kind":"cover","title":"90 ו-60. הממוצע [[לא 75]]","sub":"כשקורס אחד שווה 4 נ״ז והשני 1"},{"kind":"table","title":"שני קורסים, [[משקל שונה]]","rows":[["קורס","נ״ז","ציון"],["קורס א׳","4","90"],["קורס ב׳","1","60"]],"foot":"ממוצע פשוט: 75. ממוצע לפי נ״ז: 84."},{"kind":"list","title":"ככה [[מחשבים]]","items":[["כופלים","ציון כפול נ״ז: 360 ו-60"],["מחברים","360 ועוד 60 זה 420"],["מחלקים","420 חלקי 5 נ״ז: 84"]]},{"kind":"text","title":"ולפני שסוגרים [[ממוצע]]","body":["יש מוסדות שבהם קורס עובר לא נכנס לממוצע.","גם קורס חוזר ופטור נספרים אחרת. תבדקו בתקנון."]},{"kind":"shot","title":"ממוצע לפי [[נ״ז]]","sub":"מזינים ציון ונקודות זכות","screen":"gpa"}]}},
-  {"id":"g2-miluim-checklist","type":"carousel","at":"2027-01-07T16:07","template":"editorial_guide","topic":"miluim","concept":"miluim","hook_type":"relatable_pov","hook_formula":"callout","cta_trigger":"share_to_group","source":"mutation","parent_id":"old-959543",
-   "caption":"למי שחזר ממילואים וכל הקורסים המשיכו בלעדיו\nרשימה קצרה לשבוע הראשון: מה בודקים ואת מי שואלים.\nהזכויות משתנות בין מוסדות, תבדקו בתקנון.\nשלחו למי שחזר. הקישור בביו.\n#סטודנטים #מילואים #תקופתמבחנים",
-   "p":{"series":"חזרה ממילואים","slides":[{"kind":"cover","title":"חזרתם באמצע סמסטר. [[מאיפה מתחילים?]]","sub":"סדר פעולות לשבוע הראשון"},{"kind":"list","title":"קודם [[בודקים זכויות]]","items":[["תקנון המילואים","מה מגיע לכם אצלכם במוסד"],["מועדים","אם יש מועד מיוחד ואיך נרשמים"],["הגשות","אם אפשר לקבל הארכה"]]},{"kind":"list","title":"אחר כך [[ממפים]]","items":[["לכל קורס","איזה שבוע החמצתם"],["מה נספר","אילו הגשות נכנסות לציון"],["מה קרוב","התאריך הראשון שמגיע"]]},{"kind":"text","title":"ואז [[כותבים למרצה]]","body":["מייל קצר: מתי שירתם, מה החמצתם ומה אתם מבקשים.","מצרפים את האישור. תשובה בכתב שומרים."]},{"kind":"shot","title":"החומר [[לפי שבועות]]","sub":"רואים מה עלה בכל שבוע בקורס","screen":"course"}]}},
-  {"id":"g2-story-recall","type":"story","at":"2027-01-06T21:07","template":"story","topic":"cram_cards","concept":"recall","hook_type":"myth_bust","hook_formula":"negative_command","cta_trigger":"none","source":"wildcard","parent_id":null,
-   "p":{"palette":2,"kicker":"לפני שהולכים לישון","title":"אל תקראו שוב את הסיכום","body":["סגרו אותו וכתבו מה אתם זוכרים.","מה שלא יצא, על זה חוזרים מחר."],"foot":"נסו על נושא אחד"}},
-  {"id":"g2-story-formula-sheet","type":"story","at":"2027-01-07T21:07","template":"story","topic":"exam_night_panic","concept":"formula_sheet","hook_type":"relatable_pov","hook_formula":"if_this","cta_trigger":"none","source":"wildcard","parent_id":null,
-   "p":{"palette":4,"kicker":"דף נוסחאות","title":"הכנסתם הכל ולא מוצאים כלום?","body":["סדרו לפי סוג שאלה ולא לפי שבוע.","ליד כל נוסחה: מתי משתמשים בה."],"foot":"ותבדקו מה מותר להכניס למבחן"}},
-  {"id":"g2-story-friday","type":"story","at":"2027-01-08T12:37","template":"story","topic":"student_humor","concept":"friday","hook_type":"relatable_pov","hook_formula":"permission","cta_trigger":"none","source":"wildcard","parent_id":null,
-   "p":{"palette":5,"kicker":"יום שישי","title":"מותר לא ללמוד עד ראשון","body":["רק תרשמו עכשיו את הדבר הראשון של ראשון.","ואז סוגרים את המחשב."],"foot":"שבת שלום"}}
+  {
+   "id": "g2-homework-100",
+   "type": "reel",
+   "at": "2027-01-06T12:37",
+   "template": "debate_math_shock",
+   "topic": "exam_grade",
+   "concept": "homework_full_marks",
+   "hook_type": "question_debate",
+   "hook_formula": "contrarian_flip",
+   "cta_trigger": "comment_number",
+   "source": "mutation",
+   "parent_id": "old-272503",
+   "caption": "גם עם 100 בתרגילים, ה-92 לא בכיס\nתרגילים 20%, מבחן 80%. כדי לסיים עם 92 צריך 90 במבחן.\nכתבו בתגובות לאיזה ציון אתם מכוונים. המחשבון בביו.\n#סטודנטים #תקופתמבחנים #ציונים",
+   "p": {
+    "palette": 1,
+    "beats": [
+     {
+      "big": "100 בתרגילים. וה-92?",
+      "small": "תרגילים 20%, מבחן 80%",
+      "tag": "חישוב",
+      "for": 2
+     },
+     {
+      "big": "כמה צריך במבחן?",
+      "small": "נחשו לפני שממשיכים",
+      "for": 1.8
+     }
+    ],
+    "bars": {
+     "title": "100 בתרגילים, 90 במבחן",
+     "note": "המשקלים משתנים בין קורסים",
+     "items": [
+      [
+       "מהתרגילים",
+       "0.2*100",
+       "plain"
+      ],
+      [
+       "מהמבחן",
+       "0.8*90",
+       "plain"
+      ],
+      [
+       "ציון סופי",
+       "0.2*100+0.8*90",
+       "good"
+      ]
+     ]
+    },
+    "end": {
+     "big": "צריך 90 במבחן",
+     "small": "מחשבון ציון, קישור בביו"
+    }
+   }
+  },
+  {
+   "id": "g2-grade-posted-group",
+   "type": "reel",
+   "at": "2027-01-06T19:37",
+   "template": "whatsapp_drama",
+   "topic": "grade_posted",
+   "concept": "grade_posted",
+   "hook_type": "panic_alert",
+   "hook_formula": "cold_open_demo",
+   "cta_trigger": "share_to_group",
+   "source": "mutation",
+   "parent_id": "old-499445",
+   "caption": "״עלה משהו במודל״ ואף אחד לא יודע מה\nבמקום לעבור קורס אחרי קורס, רואים במקום אחד מה השתנה.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשלחו לקבוצה של הקורס. הקישור בביו.\n#סטודנטים #מודל #ציונים",
+   "p": {
+    "group": "קורס חדו״א 2",
+    "members": "נועם, מאיה ועוד 114",
+    "time": "23:14",
+    "msgs": [
+     {
+      "who": "נועם",
+      "text": "23:14, עלה ציון בחדו״א 2. מי עבר 60?"
+     },
+     {
+      "who": "מאיה",
+      "text": "רגע, ציון של מה?? המבחן?"
+     },
+     {
+      "who": "יובל",
+      "text": "אני לא מוצא כלום"
+     },
+     {
+      "me": true,
+      "text": "רגע, איפה מסתכלים בכלל"
+     },
+     {
+      "who": "נועם",
+      "text": "באחד הקורסים. לא זוכר איזה"
+     }
+    ],
+    "payoff": {
+     "screen": "changes",
+     "title": "מה השתנה, במקום אחד",
+     "line": "בלי לפתוח קורס קורס"
+    }
+   }
+  },
+  {
+   "id": "g2-downloads-to-zip",
+   "type": "reel",
+   "at": "2027-01-07T12:37",
+   "template": "chaos_vs_calm",
+   "topic": "moodle_pain",
+   "concept": "download_all",
+   "hook_type": "before_after",
+   "hook_formula": "before_after",
+   "cta_trigger": "save_for_finals",
+   "source": "wildcard",
+   "parent_id": null,
+   "caption": "תיקיית ההורדות שלכם בסוף סמסטר, בלי לשפוט\nמורידים את כל קבצי הקורס ב-ZIP אחד.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשמרו לתקופת המבחנים. הקישור בביו.\n#סטודנטים #מודל #תקופתמבחנים",
+   "p": {
+    "hook": "18 קבצים, אחד אחד?",
+    "every": 0.8,
+    "shift": 2,
+    "cta": "שמרו לתקופת המבחנים",
+    "cuts": [
+     {
+      "kind": "files",
+      "label": "תיקיית ההורדות",
+      "items": [
+       "הרצאה3.pdf",
+       "הרצאה3 (1).pdf",
+       "תרגול_סופי.pdf",
+       "מסמך ללא שם.pdf"
+      ]
+     },
+     {
+      "kind": "chat",
+      "label": "בקבוצה",
+      "items": [
+       "למישהו יש את שבוע 5?",
+       "איזה קובץ זה הנכון?",
+       "יש את זה בתיקייה",
+       "איזו תיקייה"
+      ]
+     },
+     {
+      "kind": "old",
+      "label": "עוד הורדה",
+      "head": "תרגול 7",
+      "text": "קובץ 7 מתוך 18. ועוד אחד, ועוד אחד.",
+      "btn": "הורדה"
+     }
+    ],
+    "calm": [
+     {
+      "screen": "zip",
+      "title": "18 קבצים, ZIP אחד"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-aim-75",
+   "type": "reel",
+   "at": "2027-01-07T19:37",
+   "template": "notification_panic",
+   "topic": "exam_grade",
+   "concept": "exam_aim_75",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "comment_number",
+   "source": "mutation",
+   "parent_id": "old-425630",
+   "caption": "72 בתרגילים ורוצים לסיים עם 75?\nכשהתרגילים 25% מהציון, צריך 76 במבחן.\nכתבו בתגובות כמה יש לכם בתרגילים. המחשבון בביו.\n#סטודנטים #ציונים #תקופתמבחנים",
+   "p": {
+    "clock": "22:41",
+    "date": "יום חמישי, 7 בינואר",
+    "theme": 1,
+    "hook": "כמה צריך בשביל 75?",
+    "alerts": [
+     {
+      "app": "grades",
+      "title": "ציון תרגילים: 72",
+      "text": "25% מהציון הסופי"
+     },
+     {
+      "app": "group",
+      "title": "כמה צריך בשביל 75?",
+      "text": "מישהו חישב?"
+     },
+     {
+      "app": "mom",
+      "title": "נו, איך הולך?",
+      "text": "רק שואלת"
+     }
+    ],
+    "turn": "מחשבים במקום לנחש",
+    "payoff": {
+     "screen": "exam:25:72:75",
+     "title": "76 במבחן, והסופי 75"
+    },
+    "cta": "כמה יש לכם בתרגילים?"
+   }
+  },
+  {
+   "id": "g2-moed-b-78",
+   "type": "reel",
+   "at": "2027-01-08T11:07",
+   "template": "whatsapp_drama",
+   "topic": "moed_b",
+   "concept": "moed_b",
+   "hook_type": "question_debate",
+   "hook_formula": "head_to_head",
+   "cta_trigger": "share_to_group",
+   "source": "mutation",
+   "parent_id": "old-272503",
+   "caption": "70 בסופי. מועד ב׳ או שמשחררים?\nתרגילים 20% עם 90: בשביל 78 צריך 75 במבחן.\nבהרבה מקומות ציון מועד ב׳ מחליף את הקודם, תבדקו בתקנון.\nשלחו למי שמתלבט. המחשבון בביו.\n#סטודנטים #מועדב #ציונים",
+   "p": {
+    "group": "מתלבטים על מועד ב׳",
+    "members": "תומר, שירה ועוד 63",
+    "time": "10:52",
+    "msgs": [
+     {
+      "who": "תומר",
+      "text": "יצא לי 70 סופי. ללכת למועד ב׳?"
+     },
+     {
+      "who": "שירה",
+      "text": "כמה היה במבחן?"
+     },
+     {
+      "who": "תומר",
+      "text": "65. ותרגילים 90, שווים 20%"
+     },
+     {
+      "who": "עידו",
+      "text": "וכמה אתה רוצה לסיים?"
+     },
+     {
+      "who": "תומר",
+      "text": "78"
+     },
+     {
+      "me": true,
+      "text": "אז בוא נחשב ולא ננחש"
+     }
+    ],
+    "payoff": {
+     "screen": "exam:20:90:78",
+     "title": "צריך 75 במבחן",
+     "line": "תבדקו בתקנון"
+    }
+   }
+  },
+  {
+   "id": "g2-gpa-credits-guide",
+   "type": "carousel",
+   "at": "2027-01-06T16:07",
+   "template": "editorial_guide",
+   "topic": "gpa_credits",
+   "concept": "gpa_credits",
+   "hook_type": "myth_bust",
+   "hook_formula": "wrong_right",
+   "cta_trigger": "save_for_finals",
+   "source": "mutation",
+   "parent_id": "old-921811",
+   "caption": "חיברתם ציונים וחילקתם במספר הקורסים?\nכשנקודות הזכות שונות, זה יוצא אחרת. 90 ו-60 הם לא בהכרח 75.\nשמרו לסוף הסמסטר. המחשבון בביו.\n#סטודנטים #ממוצע #ציונים",
+   "p": {
+    "series": "ממוצע, בלי טעויות",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "90 ו-60. הממוצע [[לא 75]]",
+      "sub": "כשקורס אחד שווה 4 נ״ז והשני 1"
+     },
+     {
+      "kind": "table",
+      "title": "שני קורסים, [[משקל שונה]]",
+      "rows": [
+       [
+        "קורס",
+        "נ״ז",
+        "ציון"
+       ],
+       [
+        "קורס א׳",
+        "4",
+        "90"
+       ],
+       [
+        "קורס ב׳",
+        "1",
+        "60"
+       ]
+      ],
+      "foot": "ממוצע פשוט: 75. ממוצע לפי נ״ז: 84."
+     },
+     {
+      "kind": "list",
+      "title": "ככה [[מחשבים]]",
+      "items": [
+       [
+        "כופלים",
+        "ציון כפול נ״ז: 360 ו-60"
+       ],
+       [
+        "מחברים",
+        "360 ועוד 60 זה 420"
+       ],
+       [
+        "מחלקים",
+        "420 חלקי 5 נ״ז: 84"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "title": "ולפני שסוגרים [[ממוצע]]",
+      "body": [
+       "יש מוסדות שבהם קורס עובר לא נכנס לממוצע.",
+       "גם קורס חוזר ופטור נספרים אחרת. תבדקו בתקנון."
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "ממוצע לפי [[נ״ז]]",
+      "sub": "מזינים ציון ונקודות זכות",
+      "screen": "gpa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-miluim-checklist",
+   "type": "carousel",
+   "at": "2027-01-07T16:07",
+   "template": "editorial_guide",
+   "topic": "miluim",
+   "concept": "miluim",
+   "hook_type": "relatable_pov",
+   "hook_formula": "callout",
+   "cta_trigger": "share_to_group",
+   "source": "mutation",
+   "parent_id": "old-959543",
+   "caption": "למי שחזר ממילואים וכל הקורסים המשיכו בלעדיו\nרשימה קצרה לשבוע הראשון: מה בודקים ואת מי שואלים.\nהזכויות משתנות בין מוסדות, תבדקו בתקנון.\nהחיבור למודל נבדק בטכניון ובאוניברסיטת חיפה.\nשלחו למי שחזר. הקישור בביו.\n#סטודנטים #מילואים #תקופתמבחנים",
+   "p": {
+    "series": "חזרה ממילואים",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "חזרתם באמצע סמסטר. [[מאיפה מתחילים?]]",
+      "sub": "סדר פעולות לשבוע הראשון"
+     },
+     {
+      "kind": "list",
+      "title": "קודם [[בודקים זכויות]]",
+      "items": [
+       [
+        "תקנון המילואים",
+        "מה מגיע לכם אצלכם במוסד"
+       ],
+       [
+        "מועדים",
+        "אם יש מועד מיוחד ואיך נרשמים"
+       ],
+       [
+        "הגשות",
+        "אם אפשר לקבל הארכה"
+       ]
+      ]
+     },
+     {
+      "kind": "list",
+      "title": "אחר כך [[ממפים]]",
+      "items": [
+       [
+        "לכל קורס",
+        "איזה שבוע החמצתם"
+       ],
+       [
+        "מה נספר",
+        "אילו הגשות נכנסות לציון"
+       ],
+       [
+        "מה קרוב",
+        "התאריך הראשון שמגיע"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "title": "ואז [[כותבים למרצה]]",
+      "body": [
+       "מייל קצר: מתי שירתם, מה החמצתם ומה אתם מבקשים.",
+       "מצרפים את האישור. תשובה בכתב שומרים."
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "החומר [[לפי שבועות]]",
+      "sub": "רואים מה עלה בכל שבוע בקורס",
+      "screen": "course"
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-story-recall",
+   "type": "story",
+   "at": "2027-01-06T21:07",
+   "template": "story",
+   "topic": "cram_cards",
+   "concept": "recall",
+   "hook_type": "myth_bust",
+   "hook_formula": "negative_command",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "p": {
+    "palette": 2,
+    "kicker": "לפני שהולכים לישון",
+    "title": "אל תקראו שוב את הסיכום",
+    "body": [
+     "סגרו אותו וכתבו מה אתם זוכרים.",
+     "מה שלא יצא, על זה חוזרים מחר."
+    ],
+    "foot": "נסו על נושא אחד"
+   }
+  },
+  {
+   "id": "g2-story-formula-sheet",
+   "type": "story",
+   "at": "2027-01-07T21:07",
+   "template": "story",
+   "topic": "exam_night_panic",
+   "concept": "formula_sheet",
+   "hook_type": "relatable_pov",
+   "hook_formula": "if_this",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "p": {
+    "palette": 4,
+    "kicker": "דף נוסחאות",
+    "title": "הכנסתם הכל ולא מוצאים כלום?",
+    "body": [
+     "סדרו לפי סוג שאלה ולא לפי שבוע.",
+     "ליד כל נוסחה: מתי משתמשים בה."
+    ],
+    "foot": "ותבדקו מה מותר להכניס למבחן"
+   }
+  },
+  {
+   "id": "g2-story-friday",
+   "type": "story",
+   "at": "2027-01-08T12:37",
+   "template": "story",
+   "topic": "student_humor",
+   "concept": "friday",
+   "hook_type": "relatable_pov",
+   "hook_formula": "permission",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "p": {
+    "palette": 5,
+    "kicker": "יום שישי",
+    "title": "מותר לא ללמוד עד ראשון",
+    "body": [
+     "רק תרשמו עכשיו את הדבר הראשון של ראשון.",
+     "ואז סוגרים את המחשב."
+    ],
+    "foot": "שבת שלום"
+   }
+  }
  ]
 }
