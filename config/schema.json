@@ -1102,6 +1102,10 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 44
+     },
+     "badge": {
+      "type": "string",
+      "maxLength": 40
      }
     },
     "additionalProperties": false
@@ -1128,7 +1132,7 @@
       "text": {
        "type": "string",
        "minLength": 1,
-       "maxLength": 700
+       "maxLength": 900
       },
       "visual": {
        "enum": [
@@ -1186,6 +1190,17 @@
          "minItems": 2,
          "maxItems": 4
         }
+       }
+      },
+      "kb": {
+       "type": "string",
+       "pattern": "^[0-9.,-]+$"
+      },
+      "fx": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^(shake|sparks|glow|pulse)(@.+)?$"
        }
       }
      },

@@ -1,0 +1,16 @@
+{
+ "_": "Trial renders shown on the preview page. The publisher reads queue.json only, never this file.",
+ "items": [
+  {
+   "id": "draft-reel-01-lamborghini",
+   "type": "reel",
+   "title": "הנקמה של למבורגיני",
+   "seconds": 40.5,
+   "media": [
+    "media/draft-reel-01-lamborghini.mp4"
+   ],
+   "cover": "media/draft-reel-01-lamborghini.jpg",
+   "caption": "למבורגיני נולדה מעצבים טהורים על פרארי — חברותא נולדה מעצבים על מודל.\n\nפתיחת PDF בטאב, הורדת כל הקורס ב-ZIP וחישוב ציונים ישר בדפדפן. בחינם בקישור בביו.\n\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה."
+  }
+ ]
+}

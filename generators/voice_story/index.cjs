@@ -6,6 +6,19 @@ const { g, an, scene, head, phone, esc, r2 } = K, V = () => read("config/voice.j
 const sc = (from, to, html, extra = "") => `<div class=sc ${from ? "" : "data-open"} style="--s:${r2(from)} ${to ? r2(to) : 0};${extra}">${html}</div>`;
 const KB = ["1.04,1.16,0,-1.5", "1.18,1.05,1.5,0", "1.05,1.17,-1.5,1", "1.16,1.06,0,1.5"];
 
+/** Extra movement over a picture: "shake", "sparks", "glow", "pulse", each with "@word" to start when that word is said. */
+function effects(list, a, b, tl, len) {
+  const at = (w) => (w ? tl.subtitles.flatMap((s) => s.words).find(([x, t]) => t >= a - 0.05 && x.includes(w))?.[1] ?? a : a), out = { shake: "", over: "" };
+  let n = 0; const rnd = () => ((n = (n * 9301 + 49297) % 233280) / 233280);
+  for (const f of list || []) {
+    const [name, word] = f.split("@"), t = r2(Math.max(0.02, at(word))), rest = r2(Math.max(0.5, a + len - t));
+    if (name === "shake") out.shake = an("shake", t, 0.55);
+    if (name === "sparks") out.over += Array.from({ length: 28 }, () => `<i class=vspark data-fly="${Math.round(-260 + rnd() * 300)},${Math.round(60 + rnd() * 340)},${r2(0.55 + rnd() * 0.6)}" data-wait="${r2(rnd() * 0.8)}" style="left:${Math.round(800 + rnd() * 150)}px;top:${Math.round(860 + rnd() * 140)}px;opacity:0;${g(an("fly", t, rest))}"></i>`).join("");
+    if (name === "glow") out.over += `<i class=vglow style="${g(an("throb", t, rest))}"></i>`;
+    if (name === "pulse") out.over += `<i class=vpulse style="opacity:0;${g(an("throb", t, rest))}"></i>`;
+  }
+  return out;
+}
 function chart(c, at) {
   const top = Math.max(...c.items.map((i) => +i[1]), 1), color = { good: "#34d399", bad: "#fb7185", plain: "#94a3b8" };
   return `<div class=vct style="top:520px"><span data-t>${esc(c.title)}</span></div>` + c.items.map((it, k) => `<div class=vrow style="top:${640 + k * 170}px"><div class=vrl data-t>${esc(it[0])}</div><div class=vbar><i style="width:${r2((it[1] / top) * 100)}%;background:${color[it[2] || "plain"]};${g(an("wide", at + 0.25 + k * 0.45, 0.6))}"></i></div><b class=num data-t>${esc(it[1])}${esc(c.unit || "")}</b></div>`).join("");
@@ -25,15 +38,15 @@ module.exports = (meta, tl, { skin, bed }, files) => {
       return `<div class=sc style="background:linear-gradient(170deg,#0b1324,#1b365d)">${phones}${closing ? head(meta.payoff?.title || "נסו את זה [[בחברותא]]", { top: 344, h: 170, max: 88, min: 50, at: a + 0.15, fx: "rise", css: "color:#fff;" }) : ""}</div>`;
     }
     if (c.visual === "chart") return `<div class=sc style="background:linear-gradient(160deg,#111a33,#090b10)">${chart(c.chart_data, a)}</div>`;
-    const img = `<div class=sc style="${i === last && last ? g(an("shake", a + 0.25, 0.5)) : ""}"><img class=vimg src="a/img/${c.visual}.jpg" data-kb="${KB[i % KB.length]}" style="${g(an("kb", a, len))}"></div>`;
-    return img;
+    const x = effects(c.fx, a, b, tl, len), shake = x.shake || (!c.fx && i === last && last ? an("shake", a + 0.25, 0.5) : "");
+    return `<div class=sc style="${shake ? g(shake) : ""}"><img class=vimg src="a/img/${c.visual}.jpg" data-kb="${c.kb || KB[i % KB.length]}" style="${g(an("kb", a, len))}">${x.over}</div>`;
   };
   const scenes = ch.map((c, i) => {
     const a = tl.chapters[i].start, b = i === last ? 0 : tl.chapters[i].end;
     if (i) sfx.push([Math.max(0, a - 0.12), "whoosh"]);
     const title = i ? "" : head(meta.title, { top: 330, h: 300, max: 108, min: 56, inset: 76, css: "color:#fff;text-shadow:0 6px 30px #000c;" });
-    const pill = `<div class=vpill><span data-t>${esc(c.label)}</span></div>`;
-    const bar = `<div class=vprog>${ch.map((_, k) => `<i>${k < i ? "<b></b>" : k === i ? `<b style="${g(an("wide", a, Math.max(0.5, tl.chapters[i].end - a)))}"></b>` : ""}</i>`).join("")}</div>`;
+    const pill = `<div class=vpill><span data-t>${esc(c.label)}${/\d/.test(c.label) ? "" : ` · <bdi dir=ltr>${i + 1}/${ch.length}</bdi>`}</span></div>`;
+    const bar = `<div class=vprog>${ch.map((_, k) => `<i>${k < i ? "<b></b>" : k === i ? `<b style="${g(an("fill", Math.max(0.02, a), Math.max(0.5, tl.chapters[i].end - a)))}"></b>` : ""}</i>`).join("")}</div>`;
     const body = picture(c, i) + (c.visual === "clip" ? "" : `<div class=vshade></div>`) + title + bar + pill;
     return sc(a, b, i ? `<div class=sc style="${g(an("zoomin", a, 0.35))}">${body}</div>` : body);
   }).join("");
@@ -44,20 +57,22 @@ module.exports = (meta, tl, { skin, bed }, files) => {
     sfx.push([payAt - 0.05, "whoosh"], [payAt + 1.2, "chime"]);
   }
   const brandAt = r2(Math.max(0.5, pay ? payAt + 0.6 : own === last ? tl.chapters[last].start + 0.6 : tl.seconds - 3));
-  const brand = `<div class=vh style="${g(an("pop", brandAt, 0.35))}"><b data-t>@havrutaapp</b></div>`;
+  const badge = meta.payoff?.badge, brand = `<div class="vh${badge ? " big" : ""}" style="${g(an("pop", brandAt, 0.35))}"><b data-t>${badge ? `${esc(badge)} · <bdi dir=ltr>@havrutaapp</bdi>` : "@havrutaapp"}</b></div>`;
   const subs = tl.subtitles.map((s, i) => {
     const next = tl.subtitles[i + 1]?.start ?? dur, to = r2(Math.min(next, s.end + 0.35, dur - loop));
-    return to <= s.start ? "" : `<div class=vsub style="--s:${r2(s.start)} ${to}"><p data-fit="70,44,210">${s.words.map(([w, a, b], k) => `<span data-t data-behind class=vw1 style="${g(an("lit", Math.max(0, a), Math.max(0.12, (s.words[k + 1]?.[1] ?? b) - a)))}">${esc(w)}</span>`).join(" ")}</p></div>`;
+    return to <= s.start ? "" : `<div class=vsub style="--s:${r2(s.start)} ${to}"><p data-fit="70,44,210">${s.words.map(([w, a, b], k) => `<span data-t data-behind class=vw1 style="${g(an("lit", Math.max(0, a), Math.max(0.12, (s.words[k + 1]?.[1] ?? b) - a)))}"><bdi>${esc(w)}</bdi></span>`).join(" ")}</p></div>`;
   }).join("");
   const mix = { dur, voice: files.voice, sfx, bed, mix: { ...studio.audio, bed_db: cfg.bed_db, sfx_db: cfg.sfx_db } };
   return {
-    dur, sfx, cover: 0.6, coverHide: ".vsub,.vprog", files: files.images, body: scenes + end + brand + subs,
+    dur, sfx, cover: 0.6, coverHide: ".vsub,.vprog,.vpill", files: files.images, body: scenes + end + brand + subs,
     audio: async (out) => { fs.writeFileSync(out + ".json", JSON.stringify(mix)); execFileSync("python3", [path.join(ROOT, "voice/mix.py"), out + ".json", out]); },
     css: `.h mark,.h mark .w{text-shadow:none}.vimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.vshade{position:absolute;inset:0;background:linear-gradient(#000b 0,#0007 22%,#0000 40%,#0000 55%,#000a 70%,#0006 100%)}
     .vprog{position:absolute;top:224px;inset-inline:60px;display:flex;gap:12px;z-index:25}.vprog i{flex:1;height:10px;border-radius:6px;background:#ffffff4d;overflow:hidden;display:block}.vprog b{display:block;width:100%;height:100%;background:#F6C84C}
     .vpill{position:absolute;top:254px;inset-inline:0;text-align:center;z-index:25}.vpill span{display:inline-block;background:#000a;color:#fff;border-radius:40px;padding:8px 30px 10px;font-size:36px;font-weight:700}
-    .vsub{position:absolute;top:1262px;height:270px;inset-inline:150px;display:flex;align-items:center;justify-content:center;z-index:40}.vsub p{width:100%;text-align:center;font-family:Rubik;font-weight:800;line-height:1.32;text-wrap:balance;color:#fff;background:#05070de0;border-radius:32px;padding:14px 18px 18px}.vw1{display:inline-block;border-radius:14px;padding:0 8px;color:#fff}
+    .vsub{position:absolute;top:1262px;height:270px;inset-inline:150px;display:flex;align-items:center;justify-content:center;z-index:40}.vsub p{width:100%;text-align:center;font-family:Rubik;font-weight:800;line-height:1.32;text-wrap:balance;color:#fff;background:#05070df7;border-radius:32px;padding:14px 18px 18px}.vw1{display:inline-block;border-radius:14px;padding:0 8px;color:#fff}
     .vh{position:absolute;top:1196px;inset-inline:0;text-align:center;z-index:35}.vh b{display:inline-block;direction:ltr;font-size:34px;color:#fff;background:#0b1324e0;border-radius:30px;padding:4px 24px 8px}
+    .vh.big{top:1168px}.vh.big b{direction:rtl;font-family:Rubik;font-weight:800;font-size:44px;color:#0b0d12;background:#F6C84C;padding:10px 34px 14px}
+    .vspark{position:absolute;width:12px;height:12px;border-radius:6px;background:#ffd45e;box-shadow:0 0 18px 6px #ff9d2ecc}.vglow{position:absolute;left:640px;top:1020px;width:520px;height:420px;border-radius:50%;background:radial-gradient(closest-side,#fff3c2cc,#ffb32e55,#0000)}.vpulse{position:absolute;inset:0;box-shadow:inset 0 0 260px 90px #c62839}
     .vct{position:absolute;inset-inline:80px;text-align:center;font-family:Rubik;font-size:64px;font-weight:900;color:#fff}.vrow{position:absolute;inset-inline:80px 80px;display:grid;grid-template-columns:260px 1fr 170px;align-items:center;gap:24px;color:#fff;font-size:42px;font-weight:700}.vbar{height:74px;border-radius:20px;background:#ffffff1f;overflow:hidden}.vbar i{display:block;height:100%;border-radius:20px}.vrow b{font-family:Rubik;font-size:56px;text-align:end}`,
   };
 };
