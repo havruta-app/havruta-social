@@ -315,6 +315,11 @@ def main(now=None):
             item["status"] = "ready"
             keep(queue, ledger, f"{item['id']} never went out, back to the queue", item)
         item = None
+        # Also a few minutes ahead: Instagram takes time to prepare a video, and it must not come out after the hour.
+        why = settings.blackout(now) or settings.blackout(now + dt.timedelta(minutes=15))
+        if why:
+            print(f"Nothing goes out now: {why}.")
+            return 0
         if test:
             done = {p["id"] for p in ledger["items"]}
             item = next((i for i in queue["items"] if i["id"] == test and i["status"] == "ready" and test not in done), None)
@@ -322,10 +327,6 @@ def main(now=None):
             if not item:
                 raise Stop(f"No unpublished item called {test}")
         else:
-            why = settings.blackout(now)
-            if why:
-                print(f"Nothing goes out now: {why}.")
-                return 0
             # A feature that was taken back in product_truth.json: its pieces wait for a person, the rest goes on.
             held = [i for i in queue["items"] if i["status"] == "ready" and when(i) <= now and settings.untrue(i)]
             for i in held:

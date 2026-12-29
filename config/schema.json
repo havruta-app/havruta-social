@@ -4,18 +4,17 @@
   "share": {"type": "number", "minimum": 0, "maximum": 1}, "count": {"type": "integer", "minimum": 0}, "words": {"type": "array", "items": {"type": "string", "minLength": 1}},
   "hours": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"}},
   "week": {"type": "object", "additionalProperties": false, "required": ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], "properties": {"sun": {"$ref": "#/$defs/hours"}, "mon": {"$ref": "#/$defs/hours"}, "tue": {"$ref": "#/$defs/hours"}, "wed": {"$ref": "#/$defs/hours"}, "thu": {"$ref": "#/$defs/hours"}, "fri": {"$ref": "#/$defs/hours"}, "sat": {"$ref": "#/$defs/hours"}}},
+  "day": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
   "moment": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\dT\\d\\d:\\d\\d$"}, "dayhour": {"type": "string", "pattern": "^(sun|mon|tue|wed|thu|fri|sat) \\d\\d:\\d\\d$"},
   "color": {"type": "string", "pattern": "^(#[0-9A-Fa-f]{3,8}|(linear|radial)-gradient\\(.+\\))$"},
   "mix": {"type": "object", "additionalProperties": false, "required": ["explore"], "properties": {"exploit": {"$ref": "#/$defs/share"}, "crossover": {"$ref": "#/$defs/share"}, "explore": {"$ref": "#/$defs/share"}}}
  },
  "studio": {
-  "type": "object", "additionalProperties": false, "required": ["username", "media_base", "graph_api", "timezone", "trial_reels_enabled", "slots", "warm_up", "weekly_blackout", "blackouts", "publishing", "refill", "spacing", "storage", "audio", "safe_zone", "video"],
+  "type": "object", "additionalProperties": false, "required": ["username", "media_base", "graph_api", "timezone", "trial_reels_enabled", "slots", "warm_up", "publishing", "refill", "spacing", "storage", "audio", "safe_zone", "video"],
   "properties": {
    "username": {"const": "havrutaapp"}, "media_base": {"type": "string", "pattern": "^https://.+/$"}, "graph_api": {"type": "string", "pattern": "^https://graph\\.facebook\\.com/v\\d+\\.0$"}, "timezone": {"const": "Asia/Jerusalem"}, "trial_reels_enabled": {"type": "boolean"},
    "slots": {"type": "object", "additionalProperties": false, "required": ["reel", "carousel", "story"], "properties": {"reel": {"$ref": "#/$defs/week"}, "carousel": {"$ref": "#/$defs/week"}, "story": {"$ref": "#/$defs/week"}}},
    "warm_up": {"type": "object", "required": ["until", "extra"], "properties": {"until": {"type": "string"}, "extra": {"type": "array"}}},
-   "weekly_blackout": {"type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/$defs/dayhour"}, "to": {"$ref": "#/$defs/dayhour"}}},
-   "blackouts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["from", "to", "why"], "properties": {"from": {"$ref": "#/$defs/moment"}, "to": {"$ref": "#/$defs/moment"}, "why": {"type": "string"}}}},
    "publishing": {"type": "object", "additionalProperties": false, "required": ["max_late_hours", "max_tries", "poll_seconds", "poll_times"], "properties": {"max_late_hours": {"type": "number", "minimum": 1, "maximum": 24}, "max_tries": {"type": "integer", "minimum": 1, "maximum": 10}, "poll_seconds": {"type": "integer", "minimum": 5, "maximum": 120}, "poll_times": {"type": "integer", "minimum": 1, "maximum": 20}}},
    "refill": {"type": "object", "additionalProperties": false, "required": ["days_ahead", "lead_hours", "low_queue_days"], "properties": {"days_ahead": {"type": "integer", "minimum": 4, "maximum": 21}, "lead_hours": {"type": "integer", "minimum": 1}, "low_queue_days": {"type": "number", "minimum": 0}}},
    "spacing": {"type": "object", "additionalProperties": false, "required": ["reels_hours", "same_concept_days", "same_file_days"], "properties": {"reels_hours": {"type": "number", "minimum": 0}, "same_concept_days": {"type": "number", "minimum": 1}, "same_file_days": {"type": "number", "minimum": 1}}},
@@ -54,5 +53,22 @@
    "mix": {"type": "object", "additionalProperties": false, "required": ["normal", "cold_start", "shock"], "properties": {"normal": {"$ref": "#/$defs/mix"}, "cold_start": {"$ref": "#/$defs/mix"}, "shock": {"$ref": "#/$defs/mix"}}},
    "generation_1": {"type": "object", "required": ["min_reels", "views_bar", "reels_above_bar", "leader_ratio", "force_after_days"], "additionalProperties": {"type": "number", "minimum": 0}}
   }
- }
+ },
+ "calendar_moments": {
+  "type": "object", "additionalProperties": false, "required": ["_", "hard_blackout_windows", "cultural_and_academic_moments", "manual_trends"],
+  "properties": {
+   "_": {"type": "string"},
+   "hard_blackout_windows": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["from", "to", "why"], "properties": {"from": {"anyOf": [{"$ref": "#/$defs/moment"}, {"$ref": "#/$defs/dayhour"}]}, "to": {"anyOf": [{"$ref": "#/$defs/moment"}, {"$ref": "#/$defs/dayhour"}]}, "why": {"type": "string"}, "hebrew": {"type": "string"}}}},
+   "cultural_and_academic_moments": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "from", "ideas"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "name": {"type": "string"}, "from": {"$ref": "#/$defs/day"}, "to": {"$ref": "#/$defs/day"}, "hebrew": {"type": "string"}, "ideas": {"$ref": "#/$defs/words"}, "care": {"type": "string"}}}},
+   "manual_trends": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 3, "maxLength": 160}}
+  }
+ },
+ "radar": {
+  "type": "object", "additionalProperties": false, "required": ["_", "enabled", "accounts", "hours", "lookback_hours", "max_digest_items", "topic_keywords", "sensitive_blocklist", "sensitive_words"],
+  "properties": {
+   "_": {"type": "string"}, "enabled": {"type": "boolean"}, "accounts": {"type": "array", "maxItems": 30, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_.]{1,30}$"}}, "hours": {"allOf": [{"$ref": "#/$defs/hours"}, {"minItems": 1}]}, "lookback_hours": {"type": "integer", "minimum": 6, "maximum": 168}, "max_digest_items": {"type": "integer", "minimum": 1, "maximum": 10},
+   "topic_keywords": {"type": "object", "additionalProperties": {"$ref": "#/$defs/words"}}, "sensitive_blocklist": {"allOf": [{"$ref": "#/$defs/words"}, {"minItems": 12}]}, "sensitive_words": {"$ref": "#/$defs/words"}
+  }
+ },
+ "radar_replies": {"type": "object", "required": ["general"], "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["topics", "replies"], "properties": {"topics": {"$ref": "#/$defs/words"}, "replies": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 3, "maxLength": 90}}}}}
 }

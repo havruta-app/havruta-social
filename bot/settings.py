@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OWN = os.environ.get("HAVRUTA_CONFIG")  # the tests bring their own settings, so changing ours never breaks them
 load = lambda f: json.loads((Path(OWN if OWN and f.startswith("config/") else ROOT) / f).read_text(encoding="utf-8"))
-STUDIO, TRACKS, ALGO, TRUTH = (load(f"config/{n}.json") for n in ("studio", "tracks", "algo", "product_truth"))
+STUDIO, TRACKS, ALGO, TRUTH, CALENDAR = (load(f"config/{n}.json") for n in ("studio", "tracks", "algo", "product_truth", "calendar_moments"))
 TZ = zoneinfo.ZoneInfo(STUDIO["timezone"])
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]  # Python counts from Monday
 
@@ -33,7 +33,6 @@ def untrue(item):
     return ", ".join(gone + words) or None
 
 
-
 def usable(piece):
     """Can this piece of the backlog be offered with the settings as they are now?"""
     text = json.dumps(piece, ensure_ascii=False)
@@ -44,10 +43,22 @@ def usable(piece):
 def blackout(t):
     """Why nothing may be published at this moment, or None. t = a time with a zone."""
     t = t.astimezone(TZ)
-    w = STUDIO["weekly_blackout"]
+    now, here = t.strftime("%Y-%m-%dT%H:%M"), (t.weekday(), t.strftime("%H:%M"))
     at = lambda s: (DAYS.index(s.split()[0]), s.split()[1])
-    here, a, b = (t.weekday(), t.strftime("%H:%M")), at(w["from"]), at(w["to"])
-    if (a <= here < b) if a <= b else (here >= a or here < b):
-        return "weekly blackout"
-    now = t.replace(tzinfo=None)
-    return next((x["why"] for x in STUDIO["blackouts"] if dt.datetime.fromisoformat(x["from"]) <= now < dt.datetime.fromisoformat(x["to"])), None)
+    for w in CALENDAR["hard_blackout_windows"]:
+        if w["from"][0].isdigit():
+            if w["from"] <= now < w["to"]:
+                return w["why"]
+        else:  # every week, such as "fri 14:00"
+            a, b = at(w["from"]), at(w["to"])
+            if (a <= here < b) if a <= b else (here >= a or here < b):
+                return w["why"]
+    return None
+
+
+def moments(now, days=10):
+    """What is coming in the next days, or running now. The short ones first: a season is there every day."""
+    a = now.astimezone(TZ).date()
+    b, day = a + dt.timedelta(days=days), dt.date.fromisoformat
+    near = [m for m in CALENDAR["cultural_and_academic_moments"] if day(m["from"]) <= b and day(m.get("to", m["from"])) >= a]
+    return sorted(near, key=lambda m: (day(m.get("to", m["from"])) - day(m["from"]) > dt.timedelta(days=7), m["from"]))

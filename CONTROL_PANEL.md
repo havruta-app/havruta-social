@@ -7,7 +7,12 @@
 | רוצה | קובץ | מה משנים |
 |---|---|---|
 | **פחות או יותר פרסומים** | [studio.json](config/studio.json) | `slots`: מוחקים או מוסיפים שעה. למשל `"mon": ["12:37"]` הוא ריל אחד ביום שני |
-| **יום בלי פרסום** | [studio.json](config/studio.json) | שורה ב-`blackouts`: `{"from": "2027-06-01T00:00", "to": "2027-06-02T00:00", "why": "..."}` |
+| **יום או שעות בלי פרסום** | [calendar_moments.json](config/calendar_moments.json) | שורה ב-`hard_blackout_windows`: `{"from": "2027-06-01T00:00", "to": "2027-06-02T00:00", "why": "..."}` |
+| **להוסיף טרנד או מם חם** | [calendar_moments.json](config/calendar_moments.json) | `"manual_trends": ["המם של ... בגרסת תקופת מבחנים"]`. נכנס בריצה הבאה, פעם אחת |
+| **להוסיף חג או מועד** | [calendar_moments.json](config/calendar_moments.json) | שורה ב-`cultural_and_academic_moments`: `{"id": "שם_באנגלית", "name": "...", "from": "2027-09-01", "ideas": ["..."]}` |
+| **עמוד חדש למכ״ם התגובות** | [radar.json](config/radar.json) | מוסיפים או מוחקים שם ב-`accounts` (בלי @). רק עמוד עסקי או יוצר; אחר פשוט ידולג |
+| **ניסוחי התגובות** | [radar_replies.json](config/radar_replies.json) | מוסיפים או מוחקים שורה. בלי קישורים ובלי להזכיר את חברותא |
+| **לכבות את המכ״ם** | [radar.json](config/radar.json) | `"enabled": false` |
 | **לעצור הכול עכשיו** | [Variables](https://github.com/havruta-app/havruta-social/settings/variables/actions) | `PUBLISH_ENABLED` ל-`false` |
 | **פיצ׳ר עלה לאתר** (מיזוג ל-main) | [product_truth.json](config/product_truth.json) | `"status": "dev"` ל-`"status": "live"`, ומעדכנים `app_version` |
 | **פיצ׳ר ירד מהאתר** | [product_truth.json](config/product_truth.json) | `"status": "off"`. גם מה שכבר בתור ומראה אותו לא יעלה |
@@ -24,5 +29,7 @@
 **תבנית חדשה:** תיקייה `generators/<שם>/` עם `index.cjs` (איך זה נראה) ו-`spec.json` (אילו טקסטים צריך), ושורה ב-`generators/registry.json`. זה הכול, השאר מתעדכן לבד. הכי פשוט: לכתוב ל-Claude "תוסיף תבנית שנראית ככה".
 
 **קליפ חדש מהאתר:** `node tools/record_clips.cjs <שם>`. אחרי עיצוב מחדש באתר, בלי שם, זה מצלם את כולם מחדש.
+
+**מכ״ם תגובות (60 שניות ביום):** [הטאב בדף התצוגה](https://havruta-app.github.io/havruta-social/#radar). מעתיקים תגובה, פותחים את הפוסט, מדביקים. אתם כותבים בעצמכם; המערכת אף פעם לא מגיבה, לא עושה לייק ולא עוקבת.
 
 [מה בתור](https://havruta-app.github.io/havruta-social/) · [מה עבד ומה לא](learnings.md) · [תקלות פתוחות](https://github.com/havruta-app/havruta-social/issues)

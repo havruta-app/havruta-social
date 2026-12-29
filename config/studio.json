@@ -11,12 +11,6 @@
   "story":    {"sun": ["21:07"], "mon": ["21:07"], "tue": ["21:07"], "wed": ["21:07"], "thu": ["21:07"], "fri": ["12:37"], "sat": ["21:37"]}
  },
  "warm_up": {"until": "2027-01-02", "extra": [["carousel", "2027-01-01T09:07"]]},
- "weekly_blackout": {"from": "fri 14:00", "to": "sat 20:00"},
- "blackouts": [
-  {"from": "2027-05-03T19:00", "to": "2027-05-04T21:00", "why": "Yom HaShoah"},
-  {"from": "2027-05-10T19:00", "to": "2027-05-11T21:00", "why": "Yom HaZikaron"},
-  {"from": "2027-10-10T14:00", "to": "2027-10-11T21:00", "why": "Yom Kippur"}
- ],
 
  "publishing": {"max_late_hours": 12, "max_tries": 4, "poll_seconds": 60, "poll_times": 10},
  "refill": {"days_ahead": 10, "lead_hours": 12, "low_queue_days": 2},

@@ -1,0 +1,11 @@
+{
+ "_": "Public business pages, read through Meta's official business_discovery. Nothing is ever written to Instagram. A page that stops answering is skipped.",
+ "enabled": true,
+ "accounts": ["asat_live", "haifa_aguda", "aguda_tau", "bgu4u", "huji_aguda", "agudabiu", "netanya_aguda", "aguda.jce", "agudasapir", "aguda_hit", "aguda_braude", "studentslogic", "openuniversity.il", "ariel_university", "afeka_college", "university_of_haifa", "telavivuni", "bengurionuniversity", "hebrewuniversity", "technion.israel"],
+ "hours": ["10:15", "18:15"],
+ "lookback_hours": 36,
+ "max_digest_items": 5,
+ "topic_keywords": {"מבחנים": ["מבחן", "בחינה", "בחינות", "בוחן"], "מועד ב": ["מועד ב", "מועדי ב"], "מודל": ["מודל", "moodle"], "מילואים": ["מילואים", "מילואימניק"], "ציונים": ["ציונים", "הציון ", "ציון במ"], "ממוצע": ["ממוצע"], "ספרייה": ["ספרייה", "ספריה", "ספריית", "ספריות"], "סמסטר": ["סמסטר"], "תרגיל": ["תרגיל", "עבודות הגשה", "הגשה"], "הרצאה": ["הרצאה", "הרצאות"], "קמפוס": ["קפה", "קמפוס", "מסיבה", "הפנינג"]},
+ "sensitive_blocklist": ["נפטר", "הלוויה", "לוויה", "לווית", "ז״ל", "פיגוע", "נרצח", "רצח", "נהרג", "חטופ", "אזעק", "זיכרון", "זכרון", "לזכר", "שכול", "טרגדיה", "אסון", "מותו", "מותה", "הלך לעולמו", "הלכה לעולמה", "תנחומ", "ניחומ", "בצער", "חלל", "פצוע", "פצועי", "שואה", "נופלים", "מלחמה", "מטח", "התאבד", "אונס", "תקיפה", "הטרדה", "אובדן", "אבלים"],
+ "sensitive_words": ["נפל", "נפלה", "נפלו", "אבל כבד", "באבל", "האבל", "אבל וצער", "אבל ויגון"]
+}

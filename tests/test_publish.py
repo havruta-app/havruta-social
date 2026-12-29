@@ -160,8 +160,8 @@ class Score(unittest.TestCase):
         q = json.loads((check_queue.ROOT / "queue.json").read_text()); taken = {(i["type"], i["publish_at"][:16]) for i in q["items"]}
         free = analyze.slots(q, T); s.assertFalse(taken & set(free)); s.assertTrue(all(at > "2027-01-04T07:10" for _, at in free))
         s.assertFalse([at for k, at in analyze.slots({"items": []}, dt.datetime(2027, 5, 8, tzinfo=dt.timezone.utc)) if "2027-05-10T19" <= at < "2027-05-11T21:00"])
-        st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 30)
-        s.assertLessEqual(len(analyze.brief(st, {"items": []}, T).splitlines()), 30); s.assertIn("theme_skin", st["genes"]); s.assertIn("has_live_clip", st["genes"])
+        st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 35)
+        s.assertLessEqual(len(analyze.brief(st, {"items": []}, T).splitlines()), 35); s.assertIn("theme_skin", st["genes"]); s.assertIn("has_live_clip", st["genes"])
         mode = list(analyze.plan([("reel", f"{n:02}") for n in range(10)], {"exploit": .5, "crossover": .3, "explore": .2}).values()); s.assertEqual([mode.count(k) for k in ("exploit", "crossover", "explore")], [5, 3, 2])
     def test_kill_needs_three_low_and_no_high(s):
         lane = list(check_queue.TRACKS); rows = [s.row(k, dict(views=5), topic="bad", track=lane[k]) for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good", track=lane[k % 5]) for k in range(3, 18)]

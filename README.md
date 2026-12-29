@@ -11,6 +11,8 @@ Makes and publishes the posts of [@havrutaapp](https://www.instagram.com/havruta
 | `scripts/render_batch.mjs` | checks the texts, films, checks the files, uploads, queues, pushes |
 | `generators/<template>/` | one folder for each template (`index.cjs`, `spec.json`), listed in `generators/registry.json`. Shared motion, phone, sound and checks are in `generators/shared/` |
 | `assets/clips`, `assets/audio` | recordings of the live site (`tools/record_clips.cjs`) and our own music and sounds (`tools/make_audio.py`) |
+| `config/calendar_moments.json` | when nothing may go out, holidays and student moments, trends written by hand |
+| `config/radar.json`, `radar_replies.json`, `scripts/radar.mjs` | campus pages read through `business_discovery` into `radar_feed.json`, twice a day; comment ideas for a person to post. Nothing is written to Instagram |
 | `queue.json`, `published.json` | what goes out and when, what went out |
 | `metrics.json`, `algo/`, `learnings.md` | numbers from Instagram, the score, what to try next |
 | `bot/` | the publisher and the collector that GitHub Actions runs |

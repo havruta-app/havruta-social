@@ -180,8 +180,23 @@ def S_OFFSET(at):
     z = dt.datetime.fromisoformat(at).replace(tzinfo=C.S.TZ).strftime("%z"); return z[:3] + ":" + z[3:]
 
 
+def pulse(queue, now):
+    """What is in the air: at most 5 lines, from config/calendar_moments.json and radar_feed.json. Of other people's posts only our own topic names get here, never their words."""
+    used = {(i.get("dna") or {}).get("moment") for i in queue["items"] if i["status"] not in C.S.DEAD}
+    near = [m for m in C.S.moments(now) if m["id"] not in used or m.get("to")]
+    trends = [t for t in C.S.CALENDAR["manual_trends"] if t not in used]
+    f = ROOT / "radar_feed.json"; seen = list(load("radar_feed.json")["pulse"].items())[:3] if f.is_file() and load("config/radar.json")["enabled"] else []
+    out = []
+    if near: out.append("  moments (moment = the id): " + " | ".join(f"{m['id']} {m['from'][5:]}{'..' + m['to'][5:] if m.get('to') else ''}: {' / '.join(m['ideas'][:2])}" + (f" ({m['care']})" if m.get("care") else "") for m in near[:4]))
+    if trends: out.append("  trends from Dor, use each once (moment = the exact words): " + " | ".join(trends))
+    if seen: out.append("  campus pages talk about: " + ", ".join(f"{k} ({n})" for k, n in seen))
+    last = max((w["to"] for w in C.S.CALENDAR["hard_blackout_windows"] if w["from"][0].isdigit()), default="")
+    if last < (now + dt.timedelta(days=45)).strftime("%Y-%m-%d"): out.append("  THE CALENDAR ENDS SOON: tell Dor that config/calendar_moments.json needs the dates of the next year")
+    return ["TIMELY MOMENTS & CAMPUS PULSE (1 or 2 slots of the batch, where the track fits; the facts stay the same):"] + out if out else []
+
+
 def brief(st, queue, now):
-    """All that a refill reads: at most 30 lines."""
+    """All that a refill reads: at most 35 lines."""
     free = slots(queue, now); mode, g, lane = plan(free, st["mix"]), st["genes"], lanes(free, queue, st["track_weights"])
     busy = {}
     for i in queue["items"]:
@@ -205,7 +220,8 @@ def brief(st, queue, now):
         out.append(f"  {k}: " + ", ".join(f"{v} {x['mean']:.0f}/{x['n']}" for v, x in t[:7]))
     out.append("DEPRECATED (never use): " + (", ".join(st["deprecated"]) or "none"))
     if (ROOT / "algo/backlog.json").is_file(): out.append("BACKLOG, ready pieces in algo/backlog.json (copy one into batch_spec.json with `at`): " + ", ".join(f"{x['id']} ({x['track']}, {x['type']})" for x in load("algo/backlog.json")["items"] if x["id"] not in {i["id"] for i in queue["items"]} and C.S.usable(x)))
-    assert len(out) <= 30; return "\n".join(out) + "\n"
+    out[-1:-1] = pulse(queue, now)
+    assert len(out) <= 35; return "\n".join(out) + "\n"
 
 
 def report(st):

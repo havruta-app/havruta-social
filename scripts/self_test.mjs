@@ -7,7 +7,7 @@ const run = (cmd, ...a) => { const r = spawnSync(cmd, a, { cwd: ROOT, encoding: 
 
 await test("config files are valid", () => {
   const Ajv = need("ajv"), S = read("config/schema.json"), out = [];
-  for (const n of ["studio", "tracks", "product_truth", "themes", "algo"]) for (const d of ["", "tests/"]) { const ok = new Ajv({ allErrors: true, strict: false }).compile({ $defs: S.$defs, ...S[n] }); if (!ok(read(`${d}config/${n}.json`))) out.push(...ok.errors.map((e) => `${d}config/${n}.json ${e.instancePath} ${e.message}`)); }
+  for (const n of ["studio", "tracks", "product_truth", "themes", "algo", "calendar_moments", "radar", "radar_replies"]) for (const d of n.startsWith("radar") ? [""] : ["", "tests/"]) { const ok = new Ajv({ allErrors: true, strict: false }).compile({ $defs: S.$defs, ...S[n] }); if (!ok(read(`${d}config/${n}.json`))) out.push(...ok.errors.map((e) => `${d}config/${n}.json ${e.instancePath} ${e.message}`)); }
   return out;
 });
 const C = need("../generators/shared/config.cjs"), { build } = await import("./build_schema.mjs"), { lint, hookOf } = await import("../algo/lint_copy.mjs");
@@ -33,7 +33,18 @@ await test("the batch schema can be built, and the backlog fits it", () => {
 });
 await test("the copy gate", () => run("node", "--test", "tests/test_lint.mjs"));
 await test("publisher, metrics, score, plan", () => run("python3", "tests/test_publish.py"));
-await test("the brief of a refill is short", () => { const n = fs.readFileSync(path.join(ROOT, "algo/next_batch_brief.txt"), "utf8").trim().split("\n").length; return n > 30 ? [`${n} lines`] : []; });
+await test("the brief of a refill is short", () => { const n = fs.readFileSync(path.join(ROOT, "algo/next_batch_brief.txt"), "utf8").trim().split("\n").length; return n > 35 ? [`${n} lines`] : []; });
+await test("the Hebrew dates of the calendar are the real ones", () => {
+  const cal = read("config/calendar_moments.json"), heb = new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const say = (d) => { const p = Object.fromEntries(heb.formatToParts(new Date(d.slice(0, 10) + "T12:00Z")).map((x) => [x.type, x.value])); return `${p.day} ${p.month} ${p.year}`; };
+  return [...cal.hard_blackout_windows, ...cal.cultural_and_academic_moments].filter((x) => x.hebrew && say(x.to || x.from) !== x.hebrew).map((x) => `${x.why || x.id}: ${x.to || x.from} is ${say(x.to || x.from)}, not ${x.hebrew}`).concat(cal.hard_blackout_windows.filter((x) => /^\d/.test(x.from) && !(x.from < x.to)).map((x) => `${x.why}: ends before it starts`));
+});
+await test("nothing goes out on Shabbat, holidays and memorial days", () => run("python3", "tests/test_calendar.py"));
+await test("the radar never suggests a comment on a sensitive post", async () => {
+  const out = run("node", "--test", "tests/test_radar.mjs"), f = path.join(ROOT, "radar_feed.json"); if (out.length || !fs.existsSync(f)) return out;
+  const { sensitive } = await import("./radar.mjs"), feed = read("radar_feed.json"), by = new Map(feed.posts.map((p) => [p.id, p])); // today's list against the lists as they are now
+  return feed.digest.filter((d) => !by.has(d.id) || by.get(d.id).sensitive || (by.get(d.id).snippet && sensitive(by.get(d.id).snippet))).map((d) => `radar_feed.json suggests ${d.id}`);
+});
 await test("the queue", () => run("python3", "bot/check_queue.py"));
 await test("no secrets, no media in main", () => {
   const files = spawnSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).stdout.trim().split("\n").filter((f) => fs.existsSync(path.join(ROOT, f))), out = [];

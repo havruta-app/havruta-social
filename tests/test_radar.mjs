@@ -1,0 +1,17 @@
+import test from "node:test"; import assert from "node:assert"; import fs from "node:fs";
+import { cfg, sensitive, topics, digest, keep, merge, due, quiet } from "../scripts/radar.mjs"; // our own lists, not a copy
+const now = Date.parse("2027-01-05T10:20:00Z"), post = (id, caption, h = 2, account = "a" + id) => keep(account, account, { id: String(id), caption, permalink: "https://www.instagram.com/p/" + id, timestamp: new Date(now - h * 36e5).toISOString() });
+test("every word of the lists is found, with the letters that stick to it", () => { for (const w of [...cfg.sensitive_blocklist, ...cfg.sensitive_words]) for (const t of [w, `היום ${w}`, `הודעה: ״${w}״.`, `ש${w} אתמול`]) assert.ok(sensitive(t), t); });
+test("the words Dor asked for are there", () => { for (const t of ["על אחד מהחטופים", "חטוף", 'סבא ז"ל', "סבא ז''ל", "משה ז״ל", "האגודה באבל כבד", "אבל כבד על מותו", "סטודנט שלנו נפל בקרב", "נרצחה", "פיגוע ירי", "אזעקות בצפון", "טקס יום הזיכרון", "לזיכרון", "המשפחה השכולה", "משפחות השכול", "הלוויתו של", "הטרגדיה", "נִפְטַר"]) assert.ok(sensitive(t), t); });
+test("ordinary posts pass", () => { for (const t of ["קשה, אבל שווה את זה", "איזה יום נפלא בקמפוס", "בהצלחה במבחנים!", "הספרייה פתוחה עד 22:00", "מזלזלים בנו? לא בסמסטר הזה"]) assert.ok(!sensitive(t), t); });
+test("no words at all means no comment", () => { for (const t of ["", undefined, "  "]) assert.ok(sensitive(t)); });
+test("a sensitive post is never suggested and keeps no words", () => { const bad = post(1, "בהצלחה במבחנים, ולזכר חברנו שנפל"), list = [bad, post(2, "בהצלחה במועד ב׳")]; assert.equal(bad.snippet, ""); assert.deepEqual(bad.topics, []); assert.deepEqual(digest(list, now).map((d) => d.id), ["2"]); });
+test("fresh, one of each page, a few, on topic first, no reply twice", () => {
+  const list = [post(1, "שלום לכולם", 1), post(2, "מבחנים", 3, "x"), post(3, "מבחנים וציונים", 4, "x"), post(4, "מבחן", 40), ...[5, 6, 7, 8, 9].map((n) => post(n, "ספרייה", n))], d = digest(list, now), all = d.flatMap((x) => x.replies);
+  assert.equal(d.length, cfg.max_digest_items); assert.equal(d[0].id, "3"); assert.ok(!d.some((x) => ["2", "4", "1"].includes(x.id))); assert.ok(d.every((x) => x.replies.length === 2)); assert.equal(new Set(all).size, all.length);
+});
+test("replies sell nothing", () => { const b = JSON.parse(fs.readFileSync(new URL("../config/radar_replies.json", import.meta.url))); for (const r of Object.values(b).flatMap((x) => x.replies)) assert.ok(!/חברותא|havruta|@|http|ביו|קישור|לינק|אפליקציה|כלי|נסו|חינם|#/i.test(r), r); for (const t of Object.values(b).flatMap((x) => x.topics)) assert.ok(cfg.topic_keywords[t], t); });
+test("topics", () => { assert.deepEqual(topics("הארכת שעות בספריה לקראת מועדי ב׳"), ["מועד ב", "ספרייה"]); assert.deepEqual(topics("שיחה על ציונות"), []); });
+test("seven days, no doubles", () => { const m = merge([post(1, "א", 200), post(2, "ב", 5)], [post(2, "ב חדש", 5)], now); assert.equal(m.length, 1); assert.equal(m[0].snippet, "ב חדש"); });
+test("twice a day, in winter and in summer", () => { for (const day of ["2027-01-05", "2027-07-06"]) { let last = null; const at = []; for (const h of ["07:15", "08:15", "15:15", "16:15"]) { const t = Date.parse(`${day}T${h}:00Z`); if (due(last, t)) { at.push(h); last = new Date(t).toISOString(); } } assert.equal(at.length, 2, day + at); } });
+test("quiet on memorial days", () => { assert.ok(quiet(Date.parse("2027-05-11T09:00:00Z"))); assert.equal(quiet(now), undefined); });

@@ -18,6 +18,7 @@ export function build() {
       topic: { type: "string", pattern: "^[a-z_]+$", description: "a topic of the track" }, concept: { type: "string", pattern: "^[a-z0-9_]+$", description: "the idea itself" },
       hook_type: { enum: ["question_debate", "panic_alert", "number_shock", "relatable_pov", "before_after", "myth_bust"] }, hook_formula: { enum: FORMULAS.filter((f) => !FORBIDDEN[f]) },
       cta_trigger: { enum: ["share_to_group", "comment_number", "save_for_finals", "tag_friend", "link_in_bio", "none"] }, source: { enum: ["mutation", "wildcard"] }, parent_id: { type: ["string", "null"], description: "a mutation names the winner it comes from" },
+      moment: { type: "string", maxLength: 160, description: "only for a piece about a moment or a trend of the brief: its id, or the exact words of the trend" },
       caption: { type: "string", maxLength: 1000, description: "not for stories" }, p: { type: "object" },
     },
     allOf: [...T.map(([k, t]) => ({ if: { properties: { template: { const: k } } }, then: { properties: { type: { const: t.type }, theme_skin: { enum: t.skins }, ...(t.beds[0] === "none" ? { audio_bed: false } : { audio_bed: { enum: t.beds } }), p: { $ref: `#/$defs/${k}` } } } })), { if: { properties: { type: { enum: ["reel", "carousel"] } } }, then: { required: ["caption"] } }],
