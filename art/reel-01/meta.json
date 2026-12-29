@@ -20,7 +20,8 @@
       "cue_phrase": "למבורגיני קיימת היום",
       "visual": "scene_1",
       "text": "למבורגיני קיימת היום רק בגלל שאנזו פרארי העליב בעל מפעל טרקטורים ואמר לו: \"אחי, תחזור לנהוג בטרקטור.\"",
-      "kb": "1.02,1.2,3,-1"
+      "kb": "1.02,1.2,3,-1",
+      "scene_prompt": "A 1960s Italian sports car showroom in golden afternoon light. On the left an arrogant older man with slicked silver hair, black sunglasses and a sharp black suit waves his hand dismissively beside a sleek crimson sports car. On the right a furious sturdy mechanic with a dark moustache in a blue work jacket grips a wrench. A vintage tractor is visible through the big window behind them"
     },
     {
       "cue_phrase": "הבחור התעצבן כל כך",
@@ -31,7 +32,8 @@
         "shake@התעצבן",
         "sparks",
         "glow"
-      ]
+      ],
+      "scene_prompt": "A dark midnight industrial garage full of golden welding sparks and glowing steam. The furious moustached mechanic in a blue work jacket yanks a dark tarp off a gleaming golden yellow low 1960s supercar with blazing headlights"
     },
     {
       "cue_phrase": "עכשיו אני לא למבורגיני",
@@ -41,7 +43,8 @@
       "fx": [
         "pulse@שמונה",
         "shake@נשבר"
-      ]
+      ],
+      "scene_prompt": "A dark bedroom at 2 AM. An exhausted university student in a hoodie clutches his head in a comic meltdown at a laptop, while a chaotic glowing red whirlwind of identical blank red document icons and red error windows with X marks bursts out of the screen. Coffee mugs and textbooks on the desk"
     },
     {
       "cue_phrase": "אז במקום לבכות",
