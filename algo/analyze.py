@@ -185,7 +185,7 @@ def pulse(queue, now):
     used = {(i.get("dna") or {}).get("moment") for i in queue["items"] if i["status"] not in C.S.DEAD}
     near = [m for m in C.S.moments(now) if m["id"] not in used or m.get("to")]
     trends = [t for t in C.S.CALENDAR["manual_trends"] if t not in used]
-    f = ROOT / "radar_feed.json"; seen = list(load("radar_feed.json")["pulse"].items())[:3] if f.is_file() and load("config/radar.json")["enabled"] else []
+    f = ROOT / "radar_feed.json"; feed = load("radar_feed.json") if f.is_file() else None; seen = list(feed["pulse"].items())[:3] if feed and now - dt.datetime.fromisoformat(feed["updated"].replace("Z", "+00:00")) < dt.timedelta(days=3) else []  # an old feed is not news
     out = []
     if near: out.append("  moments (moment = the id): " + " | ".join(f"{m['id']} {m['from'][5:]}{'..' + m['to'][5:] if m.get('to') else ''}: {' / '.join(m['ideas'][:2])}" + (f" ({m['care']})" if m.get("care") else "") for m in near[:4]))
     if trends: out.append("  trends from Dor, use each once (moment = the exact words): " + " | ".join(trends))

@@ -32,7 +32,7 @@ const tab=n=>{for(const [b,s,on] of [["t1","q",n===1],["t2","m",n===2]]){documen
 document.getElementById("t1").onclick=()=>tab(1);document.getElementById("t2").onclick=()=>tab(2);
 function radar(){const info=document.getElementById("mi"),list=document.getElementById("ml");
  fetch(RAW+"radar_feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{
-  const by=new Map(f.posts.map(p=>[p.id,p])),top=f.digest.map(d=>({...by.get(d.id),replies:d.replies})).filter(p=>!p.sensitive&&/^https:\/\/www\.instagram\.com\//.test(p.permalink));
+  const by=new Map(f.posts.map(p=>[p.id,p])),top=f.digest.map(d=>({...by.get(d.id),replies:d.replies})).filter(p=>!p.sensitive&&Date.now()-new Date(p.at)<48*36e5&&/^https:\/\/www\.instagram\.com\//.test(p.permalink));
   const when=t=>new Date(t).toLocaleString("he-IL",{timeZone:"Asia/Jerusalem",weekday:"long",hour:"2-digit",minute:"2-digit"});
   info.textContent=f.quiet?"היום לא מגיבים: יום זיכרון או חג.":top.length?`עודכן ${when(f.updated)}. מעתיקים, פותחים באינסטגרם, מדביקים. לקרוא את הפוסט לפני.`:`עודכן ${when(f.updated)}. אין כרגע פוסט שכדאי להגיב עליו.`;
   if(f.quiet)return;
