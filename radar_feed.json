@@ -1,0 +1,725 @@
+{
+ "updated": "2026-12-29T21:09:42.053Z",
+ "read": 20,
+ "skipped": [],
+ "pulse": {
+  "קמפוס": 11,
+  "סמסטר": 2,
+  "מבחנים": 2,
+  "ספרייה": 2,
+  "הרצאה": 1,
+  "תרגיל": 1
+ },
+ "digest": [
+  {
+   "id": "18410503441205615",
+   "replies": [
+    "שורה ראשונה או שורה אחרונה? זאת השאלה",
+    "המקום ליד השקע הוא נדל״ן לכל דבר"
+   ]
+  },
+  {
+   "id": "17974696212210784",
+   "replies": [
+    "ההפסקה הכי מוצדקת של השבוע",
+    "קפה בקמפוס פותר חצי מהבעיות"
+   ]
+  },
+  {
+   "id": "17924512401538256",
+   "replies": [
+    "נראה מעולה, מי בא?",
+    "זה בדיוק מה שהיה חסר השבוע"
+   ]
+  },
+  {
+   "id": "18424229611092718",
+   "replies": [
+    "איזה כיף, תשמרו לנו קפה",
+    "סוף סוף סיבה טובה לצאת מהספרייה"
+   ]
+  },
+  {
+   "id": "18104331893414124",
+   "replies": [
+    "אהבנו, תודה שאתם עושים את זה",
+    "שולחים לקבוצה של הקורס"
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "id": "18160078639529624",
+   "account": "openuniversity.il",
+   "name": "האוניברסיטה הפתוחה",
+   "at": "2026-12-29T18:41:31.000Z",
+   "permalink": "https://www.instagram.com/p/DhivjHMRFjS/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "שתישרף האהבה, אבל את הממ״ן יש להגיש עד יום חמישי ב־23:59.",
+   "likes": 190,
+   "comments": 16
+  },
+  {
+   "id": "17974696212210784",
+   "account": "huji_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות בעברית",
+   "at": "2026-12-29T18:12:08.000Z",
+   "permalink": "https://www.instagram.com/p/Dhiq23GROmv/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "תייגו את החברה הזאת🫶🏼 הגב שלנו בקמפוס 🐊💚",
+   "likes": 93,
+   "comments": 5
+  },
+  {
+   "id": "18104331893414124",
+   "account": "agudasapir",
+   "name": "אגודת הסטודנטים והסטודנטיות מכללת ספיר",
+   "at": "2026-12-29T16:39:14.000Z",
+   "permalink": "https://www.instagram.com/reel/DhihU_7MTVJ/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "ממשיכים להרחיב את האפשרויות בשבילכם/ן 💪 אחרי ההידרו, הספורט קלאב, קרוספיט שדרות ואמזונה-שמחים לצרף גם את אייקון פיטנס שדרות לשיתופי הפעולה ",
+   "likes": 24,
+   "comments": 3
+  },
+  {
+   "id": "18135268903696438",
+   "account": "agudabiu",
+   "name": "אגודת הסטודנטים בר-אילן",
+   "at": "2026-12-29T16:06:34.000Z",
+   "permalink": "https://www.instagram.com/p/DhidS8ysUiV/",
+   "sensitive": false,
+   "topics": [
+    "הרצאה"
+   ],
+   "snippet": "מרגישים שקניית דירה היא עדיין חלום רחוק? אנחנו כאן כדי לעשות לכם סדר, לפשט את התהליך ולהנות מבירה על הדרך! 🍻 על מה נדבר: 1. איך קונים יחד מ",
+   "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "18121912670164722",
+   "account": "bgu4u",
+   "name": "האגודה הסטודנטיאלית בן גוריון",
+   "at": "2026-12-29T15:34:42.000Z",
+   "permalink": "https://www.instagram.com/reel/DhiZoL1Ow45/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "הבקבוקים הצהובים ותיקי המחשב שלנו כבר כבשו את הקמפוס! פספסת את המועד לאיסוף מתנת פתיחת שנה? דאגנו להזדמנות נוספת שתהיו חלק ותוכלו לקחת את מת",
+   "likes": 37,
+   "comments": 1
+  },
+  {
+   "id": "18220965835360750",
+   "account": "ariel_university",
+   "name": "אוניברסיטת אריאל",
+   "at": "2026-12-29T15:23:34.000Z",
+   "permalink": "https://www.instagram.com/p/DhiY7kpqFoB/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "בשביל שתוכלו להכנס לרשימת המועמדים, שילחו אלינו בפרטי סרטון שלכם באורך של כ-10 שניות בו אתם מציגים את עצמיכם. אנו ניצור איתכם קשר ונעדכן במי",
+   "likes": 3,
+   "comments": 4
+  },
+  {
+   "id": "18134223493909264",
+   "account": "huji_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות בעברית",
+   "at": "2026-12-29T15:10:11.000Z",
+   "permalink": "https://www.instagram.com/p/DhiXfWFxhFB/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "סקר הערכת הוראה תשפ״ז📝 בימים אלה האוניברסיטה מפיצה את סקר הערכת ההוראה, וזו ההזדמנות שלנו להשמיע קול ולהשפיע על חוויית הלימודים בקמפוס. 🔗 ",
+   "likes": 5,
+   "comments": 3
+  },
+  {
+   "id": "17902278207417414",
+   "account": "hebrewuniversity",
+   "name": "האוניברסיטה העברית בירושלים",
+   "at": "2026-12-29T15:00:12.000Z",
+   "permalink": "https://www.instagram.com/reel/DhiWIa7gZ5d/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "תייגו חבר שמשקר לעצמו שמ2027 הוא לא דוחה הכל לרגע האחרון 👍",
+   "likes": 62,
+   "comments": 3
+  },
+  {
+   "id": "18424229611092718",
+   "account": "telavivuni",
+   "name": "אוניברסיטת תל אביב",
+   "at": "2026-12-29T14:32:59.000Z",
+   "permalink": "https://www.instagram.com/reel/DhiTKXlk-Nz/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "מאי מורנו לא מחכה לסיים את התואר כדי להציל את הנשר המקראי מהכחדה. כבר במהלך התואר השני באוניברסיטת תל אביב, היא עוזרת לשמור על אוכלוסיית הנש",
+   "likes": 75,
+   "comments": 11
+  },
+  {
+   "id": "18119025740623439",
+   "account": "aguda.jce",
+   "name": "אגודת הסטודנטים בעזריאלי",
+   "at": "2026-12-29T14:16:57.000Z",
+   "permalink": "https://www.instagram.com/p/DhiRP_2gPmc/",
+   "sensitive": false,
+   "topics": [
+    "סמסטר"
+   ],
+   "snippet": "מערכת משובי ההוראה של האקדמיה לשנה”ל תשפ”ז סמסטר א’ נפתחה היום! אתם משפיעים! המשוב שלכם חשוב בהערכת הקורסים, לשיפור מתמיד של איכות ההוראה. כ",
+   "likes": 4,
+   "comments": 1
+  },
+  {
+   "id": "18133091366301637",
+   "account": "asat_live",
+   "name": "Technion Student Association || אס''ט - אגודת הסטודנטים בטכניון",
+   "at": "2026-12-29T13:52:41.000Z",
+   "permalink": "https://www.instagram.com/p/DhiOPVRg2f7/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "אס”ט ולשכת דיקן הסטודנטים בשיתוף עם עמותת “פעמונים” מזמינים אתכם למפגש התנהלות כלכלית נבונה לסטודנטים נמאס לכם לתהות לאן נעלם הכסף בסוף החוד",
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "17924512401538256",
+   "account": "agudabiu",
+   "name": "אגודת הסטודנטים בר-אילן",
+   "at": "2026-12-29T12:28:13.000Z",
+   "permalink": "https://www.instagram.com/p/DhiE9aZGrlv/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "טהר רוטשילד, יו״ר אגודת הסטודנטים בר-אילן, השתתפה במשלחת מנהיגות והסברה בניו יורק ובוושינגטון, מטעם התאחדות הסטודנטים והסטודנטיות הארצית ובש",
+   "likes": 219,
+   "comments": 14
+  },
+  {
+   "id": "18149505115677113",
+   "account": "afeka_college",
+   "name": "מכללת אפקה להנדסה",
+   "at": "2026-12-29T12:01:34.000Z",
+   "permalink": "https://www.instagram.com/p/DhiB6LyILE4/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "בוגרי אפקה בחזית ההצלחות בתעשייה הביטחונית חוזה בהיקף של כ־60 מיליון דולר לחברת BIRD Aerosystems הישראלית, שתספק למדינה אירופית החברה בברית ",
+   "likes": 5,
+   "comments": 1
+  },
+  {
+   "id": "17899480824432740",
+   "account": "openuniversity.il",
+   "name": "האוניברסיטה הפתוחה",
+   "at": "2026-12-29T11:13:59.000Z",
+   "permalink": "https://www.instagram.com/p/Dhh8dcJuckW/",
+   "sensitive": false,
+   "topics": [
+    "סמסטר"
+   ],
+   "snippet": "יש דברים שכדאי לדחות למחר. את זה דווקא לא 😉 סטודנטיות וסטודנטים, חדשים וותיקים- ההרשמה לסמסטר אביב (2027ב) ללא תוספת תשלום בגין הרשמה מאוחר",
+   "likes": 13,
+   "comments": 2
+  },
+  {
+   "id": "17947498914402092",
+   "account": "aguda_tau",
+   "name": "אגודת הסטודנטים והסטודנטיות אוניברסיטת תל אביב",
+   "at": "2026-12-29T10:21:21.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhh2WNEJ7aB/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "אתמול נבחרות הכדורעף שלנו התחרו בטורניר אס״א מול מוסדות אקדמיים מרחבי הארץ וחזרו עם הישגים מטורפים! 🥇 נבחרת הגברים - מקום ראשון 🥈 נבחרת הנ",
+   "likes": 72,
+   "comments": 16
+  },
+  {
+   "id": "17985621815921023",
+   "account": "technion.israel",
+   "name": "הטכניון - מכון טכנולוגי לישראל",
+   "at": "2026-12-29T10:07:40.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhh0zSSHAM6/",
+   "sensitive": true,
+   "topics": [],
+   "snippet": "",
+   "likes": 186,
+   "comments": 13
+  },
+  {
+   "id": "18085563659567305",
+   "account": "agudabiu",
+   "name": "אגודת הסטודנטים בר-אילן",
+   "at": "2026-12-29T10:02:17.000Z",
+   "permalink": "https://www.instagram.com/p/Dhh0QoIjAvP/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "🍔רעבים? יש לנו הטבה עסיסית בשבילכם! אגודת הסטודנטים דאגה לכם להטבות שוות בבורגרים בר! 🍟 ארוחת המבורגר כולל תוספת ושתייה ב־59 ₪ בלבד! 20% ה",
+   "likes": 27,
+   "comments": 0
+  },
+  {
+   "id": "18142245919712081",
+   "account": "bengurionuniversity",
+   "name": "אוניברסיטת בן-גוריון בנגב",
+   "at": "2026-12-29T10:00:31.000Z",
+   "permalink": "https://www.instagram.com/p/Dhh0DL-DEgL/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "🌍 משבר האקלים לא מחכה. גם אנחנו לא צריכים אוניברסיטת בן־גוריון בנגב, בשיתוף עיתון \"הארץ\" ופורום האקלים הישראלי, מזמינה אתכם ואתכן לקחת חלק ",
+   "likes": 7,
+   "comments": 1
+  },
+  {
+   "id": "17983901541150605",
+   "account": "haifa_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות באוניברסיטת חיפה",
+   "at": "2026-12-29T10:00:05.000Z",
+   "permalink": "https://www.instagram.com/p/Dhh0AVQDajL/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "פותחים שנה עם פלוס ענק!💙💜 השנה הזאת תחסכו יותר! ✨ 🎁 Wolt+ במתנה לכל שנת הלימודים כן, כן, קראתם נכון! נהנים מ-Wolt+ במתנה לכל שנת הלימודים",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "18657794917018711",
+   "account": "haifa_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות באוניברסיטת חיפה",
+   "at": "2026-12-29T07:47:38.000Z",
+   "permalink": "https://www.instagram.com/p/DhhkprAqYEr/",
+   "sensitive": false,
+   "topics": [
+    "מבחנים"
+   ],
+   "snippet": "תקופת המבחנים מתקרבת, המטלות מצטברות והלחץ עולה? אתם ואתן ממש לא לבד! אגודת הסטודנטים והסטודנטיות באוניברסיטת חיפה מזמינה אתכם ואתכן לסדנה מ",
+   "likes": 7,
+   "comments": 0
+  },
+  {
+   "id": "18410503441205615",
+   "account": "haifa_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות באוניברסיטת חיפה",
+   "at": "2026-12-29T07:43:41.000Z",
+   "permalink": "https://www.instagram.com/reel/DhhkUzcKnrA/",
+   "sensitive": false,
+   "topics": [
+    "ספרייה",
+    "קמפוס"
+   ],
+   "snippet": "🎅 ALL I WANT FOR CHRISTMAS IS… A PARTY! 🎄 כי את 2026 לא מסיימים בספרייה! 😉 חוגגים כריסמס ושנה חדשה במסיבה אחת עם כל מה שצריך בשביל ערב בל",
+   "likes": 5,
+   "comments": 1
+  },
+  {
+   "id": "18112101691979863",
+   "account": "university_of_haifa",
+   "name": "אוניברסיטת חיפה",
+   "at": "2026-12-29T07:15:41.000Z",
+   "permalink": "https://www.instagram.com/reel/DhhhIpiN645/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "בלאגן מסודר 🫟",
+   "likes": 54,
+   "comments": 8
+  },
+  {
+   "id": "18218247130366369",
+   "account": "telavivuni",
+   "name": "אוניברסיטת תל אביב",
+   "at": "2026-12-29T06:32:18.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhhb6LYM4-d/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "השלימו: גשם זה...",
+   "likes": 69,
+   "comments": 3
+  },
+  {
+   "id": "18037459379680950",
+   "account": "agudasapir",
+   "name": "אגודת הסטודנטים והסטודנטיות מכללת ספיר",
+   "at": "2026-12-28T19:21:04.000Z",
+   "permalink": "https://www.instagram.com/p/DhgPRuTM3A-/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "חוזרים לרקוד בכיכר מסיימים שנה ומסיימים קדנציה! חוגגים את הקריסמס, מקבלים את שנת 2027 וחונכים את הכיכר המחודשת בקמפוס! 🎄🥳 וזו גם ההזדמנות ",
+   "likes": 16,
+   "comments": 1
+  },
+  {
+   "id": "17894045961486809",
+   "account": "huji_aguda",
+   "name": "אגודת הסטודנטים והסטודנטיות בעברית",
+   "at": "2026-12-28T17:31:45.000Z",
+   "permalink": "https://www.instagram.com/p/DhgC5VkxVl0/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "בא לכם לשבור שגרה? 👀 אנחנו מרימים את האירוע החברתי הבא של הקמפוס - ורוצים שתגידו איזה וייב מתאים לכם עכשיו: טורניר פוקר, סרט, החלקה על הקרח",
+   "likes": 20,
+   "comments": 2
+  },
+  {
+   "id": "18616466905066199",
+   "account": "aguda_tau",
+   "name": "אגודת הסטודנטים והסטודנטיות אוניברסיטת תל אביב",
+   "at": "2026-12-28T16:46:44.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhf9pSEA7tK/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "סוגרים את 2026 במסיבה הכי גדולה של השנה🕺🪩 כרטיסים אחרונים בביו",
+   "likes": 33,
+   "comments": 2
+  },
+  {
+   "id": "18082540502457579",
+   "account": "aguda_hit",
+   "name": "Aguda Hit",
+   "at": "2026-12-28T16:00:01.000Z",
+   "permalink": "https://www.instagram.com/p/Dhf4aNSjpmE/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "#איפהמחניםבזול",
+   "likes": 30,
+   "comments": 18
+  },
+  {
+   "id": "18125033860786514",
+   "account": "afeka_college",
+   "name": "מכללת אפקה להנדסה",
+   "at": "2026-12-28T15:26:08.000Z",
+   "permalink": "https://www.instagram.com/p/Dhf0hl3DMFy/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "אתר \"אנשים ומחשבים\" מסקר את מינויו של ד\"ר הישאם עבד אלחלים לראש היחידה למדעי החברה, הרוח והבינה המלאכותית באפקה 💚 ד\"ר עבד אלחלים, חבר סגל ב",
+   "likes": 35,
+   "comments": 0
+  },
+  {
+   "id": "18023055480000191",
+   "account": "studentslogic",
+   "name": "היגיון של סטודנט",
+   "at": "2026-12-28T14:26:26.000Z",
+   "permalink": "https://www.instagram.com/p/DhftqvzxLDZ/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "תנו כותרת לתמונה",
+   "likes": 87,
+   "comments": 13
+  },
+  {
+   "id": "18137945590754975",
+   "account": "technion.israel",
+   "name": "הטכניון - מכון טכנולוגי לישראל",
+   "at": "2026-12-28T13:28:10.000Z",
+   "permalink": "https://www.instagram.com/p/DhfnBpgPffN/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "למי קראת פסולת? ♻️ גבעולי ברוקולי, שאריות פלסטיק, פסולת מתעשיית התרופות ואפילו חום שנפלט ממערכות מחשוב של בינה מלאכותית. 132 סטודנטים וסטודנ",
+   "likes": 196,
+   "comments": 2
+  },
+  {
+   "id": "18122276645608438",
+   "account": "hebrewuniversity",
+   "name": "האוניברסיטה העברית בירושלים",
+   "at": "2026-12-28T13:11:45.000Z",
+   "permalink": "https://www.instagram.com/p/DhflJUDh3Qp/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "גילויי הגזענות, ההסתה והאלימות כלפי ערבים ברחבי הארץ ובירושלים בשבועות האחרונים מעוררים דאגה לשלומם ולתחושת הביטחון של חברות וחברי קהילת האו",
+   "likes": 101,
+   "comments": 10
+  },
+  {
+   "id": "18131774734809979",
+   "account": "hebrewuniversity",
+   "name": "האוניברסיטה העברית בירושלים",
+   "at": "2026-12-28T13:00:09.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhfj5wHBVlX/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "הדרך שלי בעברית💫 הכירו את נאוה חזן, סטודנטית לתקשורת ומנהל עסקים. החולצה שעיצבה נבחרה על ידי המותג הבינלאומי Off-White להיות מוצגת ביריד או",
+   "likes": 110,
+   "comments": 32
+  },
+  {
+   "id": "18142288270802243",
+   "account": "afeka_college",
+   "name": "מכללת אפקה להנדסה",
+   "at": "2026-12-28T10:04:43.000Z",
+   "permalink": "https://www.instagram.com/p/DhfPvftDKrr/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "אפקה (שוב!) על הפודיום הבינלאומי מקום שלישי בעולם ופרס של 10,000 אירו לנבחרת אפקה בתחרות הבינלאומית של ענקית הרכב הגרמנית Volkswagen! כולנו ",
+   "likes": 79,
+   "comments": 10
+  },
+  {
+   "id": "18096335465305718",
+   "account": "bengurionuniversity",
+   "name": "אוניברסיטת בן-גוריון בנגב",
+   "at": "2026-12-28T08:26:05.000Z",
+   "permalink": "https://www.instagram.com/reel/DhfEbiKg1Z-/",
+   "sensitive": false,
+   "topics": [
+    "ספרייה"
+   ],
+   "snippet": "הספריה היא הבית השני, אנחנו פשוט מעדיפים את הראשון 🧡",
+   "likes": 355,
+   "comments": 3
+  },
+  {
+   "id": "18097064198650969",
+   "account": "university_of_haifa",
+   "name": "אוניברסיטת חיפה",
+   "at": "2026-12-28T07:01:52.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhe6iOxN_8g/",
+   "sensitive": true,
+   "topics": [],
+   "snippet": "",
+   "likes": 8,
+   "comments": 1
+  },
+  {
+   "id": "17901886920416663",
+   "account": "technion.israel",
+   "name": "הטכניון - מכון טכנולוגי לישראל",
+   "at": "2026-12-28T06:54:34.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhe58PLEo87/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "הרגע הזה.... 🧪",
+   "likes": 93,
+   "comments": 9
+  },
+  {
+   "id": "18175430956482840",
+   "account": "aguda_hit",
+   "name": "Aguda Hit",
+   "at": "2026-12-27T16:32:44.000Z",
+   "permalink": "https://www.instagram.com/p/DhdXWhvDlKL/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "#איפהמחניםבזול",
+   "likes": 175,
+   "comments": 4
+  },
+  {
+   "id": "18340070401263272",
+   "account": "studentslogic",
+   "name": "היגיון של סטודנט",
+   "at": "2026-12-27T15:37:11.000Z",
+   "permalink": "https://www.instagram.com/p/DhdQ-zQxiZd/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "חשוב",
+   "likes": 98,
+   "comments": 2
+  },
+  {
+   "id": "18187177906437330",
+   "account": "ariel_university",
+   "name": "אוניברסיטת אריאל",
+   "at": "2026-12-27T12:01:25.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhc3jKjKA1T/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "אלפא באוניברסיטת אריאל- לפרטים ורישום ניתן להרשם דרך אתר האוניברסיטה או דרך הקישור בביו של מדעני העתיד🤗",
+   "likes": 25,
+   "comments": 0
+  },
+  {
+   "id": "18089912264360833",
+   "account": "telavivuni",
+   "name": "אוניברסיטת תל אביב",
+   "at": "2026-12-27T11:13:24.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhcyu_eOj9F/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "זום אין דחוף תתחילו לחשוב בגדול ותנעצו כבר עכשיו ביומן - 4.2.27 - יום פתוח באוניברסיטת תל אביב. רוצים.ות לינק להרשמה לאירוע? כתבו לנו בתגובו",
+   "likes": 35,
+   "comments": 4
+  },
+  {
+   "id": "17939803212145505",
+   "account": "openuniversity.il",
+   "name": "האוניברסיטה הפתוחה",
+   "at": "2026-12-27T10:34:09.000Z",
+   "permalink": "https://www.instagram.com/p/DhcuTSvxP0y/",
+   "sensitive": false,
+   "topics": [
+    "מבחנים"
+   ],
+   "snippet": "שיטת הפסיכומטרי השתנתה. תנאי הקבלה שלנו לא. מה זה אומר למי שרוצה ללמוד באוניברסיטה הפתוחה? כמו תמיד, אפשר להתחיל ללמוד לתואר ראשון בלי פסיכו",
+   "likes": 30,
+   "comments": 1
+  },
+  {
+   "id": "18124797392051187",
+   "account": "asat_live",
+   "name": "Technion Student Association || אס''ט - אגודת הסטודנטים בטכניון",
+   "at": "2026-12-27T10:22:40.000Z",
+   "permalink": "https://www.instagram.com/p/Dhcs0MpAMFn/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "ב-31.12.2026 יתקיים מכרז לשופטים מטעם אס”ט. מועמדות ניתן להגיש דרך הלינק בביו. אופי המשפטים באס”ט מתחלקים לשניים: שופט לענייני מעונות - בהם ",
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "17993476712878871",
+   "account": "bengurionuniversity",
+   "name": "אוניברסיטת בן-גוריון בנגב",
+   "at": "2026-12-27T10:00:17.000Z",
+   "permalink": "https://www.instagram.com/reel/Dhcp4vTA8pX/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "מה באמת קורה עם סקר ההוראה שלכם אחרי שאתם לוחצים על ״שליחה״? 🤔 נתנו לפרופ׳ עידית כ״ץ, סגנית הרקטור לענייני הוראה ולמידה, 60 שניות לענות על ",
+   "likes": 75,
+   "comments": 2
+  },
+  {
+   "id": "18034242812873028",
+   "account": "asat_live",
+   "name": "Technion Student Association || אס''ט - אגודת הסטודנטים בטכניון",
+   "at": "2026-12-27T09:56:24.000Z",
+   "permalink": "https://www.instagram.com/p/Dhcp_uogJPJ/",
+   "sensitive": false,
+   "topics": [
+    "קמפוס"
+   ],
+   "snippet": "הספירה לאחור החלה.. רק עוד 3 ימים נפגשים במסיבה הכי חמה שיש 🔥❄️ mob_clique מגיעים כדי להקפיץ אתכם עד השעות הקטנות, יחד עם האומנים amitdjwin",
+   "likes": 15,
+   "comments": 3
+  },
+  {
+   "id": "18002171886108133",
+   "account": "aguda_hit",
+   "name": "Aguda Hit",
+   "at": "2026-12-26T18:43:28.000Z",
+   "permalink": "https://www.instagram.com/p/DhbBgGcOVDg/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "#איפהמחניםבזול מחכים לכם שם 💪",
+   "likes": 14,
+   "comments": 1
+  },
+  {
+   "id": "18148416535614437",
+   "account": "netanya_aguda",
+   "name": "אגודת הסטודנטים של המכללה האקדמית נתניה",
+   "at": "2026-12-25T07:19:50.000Z",
+   "permalink": "https://www.instagram.com/reel/DhXOEfqqIGe/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "איך עושים טלוויזיה? 🎬📺 ארגנו לסטודנטים של בית הספר למנהל עסקים ותקשורת סיור לאולפנים של ארץ נהדרת! 🤩 הצטרפנו לקהל, קיבלנו הצצנו למאחורי ה",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "17971132775982721",
+   "account": "netanya_aguda",
+   "name": "אגודת הסטודנטים של המכללה האקדמית נתניה",
+   "at": "2026-12-25T07:13:00.000Z",
+   "permalink": "https://www.instagram.com/reel/DhXM2PeKHw9/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "איך עושים טלוויזיה? 🎬📺 ארגנו לסטודנטים של בית הספר למנהל עסקים ותקשורת סיור לאולפנים של ארץ נהדרת! 🤩 הצטרפנו לקהל, קיבלנו הצצנו למאחורי ה",
+   "likes": 17,
+   "comments": 7
+  },
+  {
+   "id": "18111088400367643",
+   "account": "netanya_aguda",
+   "name": "אגודת הסטודנטים של המכללה האקדמית נתניה",
+   "at": "2026-12-24T21:32:31.000Z",
+   "permalink": "https://www.instagram.com/p/DhWLRj0iiIy/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "איך עושים טלוויזיה? 🎬📺 ארגנו לסטודנטים של בית הספר למנהל עסקים ותקשורת סיור לאולפנים של ארץ נהדרת! 🤩 הצטרפנו לקהל, קיבלנו הצצנו למאחורי ה",
+   "likes": 30,
+   "comments": 6
+  },
+  {
+   "id": "17970489990232818",
+   "account": "studentslogic",
+   "name": "היגיון של סטודנט",
+   "at": "2026-12-24T18:34:17.000Z",
+   "permalink": "https://www.instagram.com/reel/DhV21__R2yV/",
+   "sensitive": false,
+   "topics": [
+    "תרגיל"
+   ],
+   "snippet": "3 מטלות להגשה התחלנו",
+   "likes": 239,
+   "comments": 3
+  },
+  {
+   "id": "17995713591020010",
+   "account": "agudasapir",
+   "name": "אגודת הסטודנטים והסטודנטיות מכללת ספיר",
+   "at": "2026-12-24T16:16:16.000Z",
+   "permalink": "https://www.instagram.com/p/DhVnFUGpU7k/",
+   "sensitive": true,
+   "topics": [],
+   "snippet": "",
+   "likes": 61,
+   "comments": 10
+  },
+  {
+   "id": "18138446311665453",
+   "account": "ariel_university",
+   "name": "אוניברסיטת אריאל",
+   "at": "2026-12-24T14:37:53.000Z",
+   "permalink": "https://www.instagram.com/reel/DhVbir0oVfU/",
+   "sensitive": true,
+   "topics": [],
+   "snippet": "",
+   "likes": 28,
+   "comments": 0
+  },
+  {
+   "id": "18121125128124388",
+   "account": "aguda_tau",
+   "name": "אגודת הסטודנטים והסטודנטיות אוניברסיטת תל אביב",
+   "at": "2026-12-24T10:21:47.000Z",
+   "permalink": "https://www.instagram.com/reel/DhU-WDrAWj3/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "ניצלנו את היריד לשאול את הסטודנטים את השאלות הכי מעניינות😉🌟 ואם תישארו עד הסוף תשמעו לאן הכי שווה לצאת בסילבסטר הקרוב! לינק בביו כמובן",
+   "likes": 92,
+   "comments": 3
+  },
+  {
+   "id": "18127423490074222",
+   "account": "university_of_haifa",
+   "name": "אוניברסיטת חיפה",
+   "at": "2026-12-23T13:20:03.000Z",
+   "permalink": "https://www.instagram.com/reel/DhSuDQVtLe0/",
+   "sensitive": false,
+   "topics": [],
+   "snippet": "יחד נמשיך לבנות עתיד משותף 🤍 כמו שבנינו ביחד את ההווה, כך נמשיך לבנות את העתיד המשותף שלנו. באוניברסיטת חיפה לא יהיה מקום לאלימות, גזענות א",
+   "likes": 181,
+   "comments": 1
+  }
+ ]
+}
