@@ -77,9 +77,9 @@ class Run(unittest.TestCase):
         it.update(cover="c.jpg", dna={"is_trial_reel": True}); f = p.api = Fake(); p.prepare("1", it, "u/")
         s.assertEqual(f.calls[0][2]["cover_url"], "u/c.jpg"); s.assertIn("MANUAL", f.calls[0][2]["trial_params"])
     def test_same_concept_on_neighbouring_days_is_refused(s):
-        q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel" and i["status"] == "ready"][:2]
+        q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel" and i.get("dna")][:2]
         b["dna"]["concept"] = a["dna"]["concept"]; b["publish_at"] = a["publish_at"]
-        s.assertTrue(any("same concept" in x for x in check_queue.problems(q)))
+        s.assertTrue(any("same concept" in x for x in check_queue.problems(q, plan=True)))
 
 
 class Insights(unittest.TestCase):
@@ -116,6 +116,12 @@ class Score(unittest.TestCase):
     def test_gen1_rule(s):
         g = lambda views, days=0: analyze.gen1(score.score(*s.data(*[s.row(k, dict(views=v), generation=0) for k, v in enumerate(views)])), T + dt.timedelta(days=days))[0]
         s.assertFalse(g([500] * 5)); s.assertTrue(g([101, 101, 90, 90, 90, 90])); s.assertTrue(g([60, 30, 30, 20, 20, 20])); s.assertFalse(g([30] * 6)); s.assertTrue(g([30] * 6, 14))
+    def test_brief_is_short_and_offers_only_free_slots(s):
+        q = json.loads((check_queue.ROOT / "queue.json").read_text()); taken = {(i["type"], i["publish_at"][:16]) for i in q["items"]}
+        free = analyze.slots(q, T); s.assertFalse(taken & set(free)); s.assertTrue(all(at > "2027-01-04T07:10" for _, at in free))
+        s.assertFalse([at for k, at in analyze.slots({"items": []}, dt.datetime(2027, 5, 8, tzinfo=dt.timezone.utc)) if at[:10] in check_queue.BLOCKED_DAYS])
+        st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 25)
+        mode = list(analyze.plan([("reel", f"{n:02}") for n in range(10)], {"exploit": .5, "crossover": .3, "explore": .2}).values()); s.assertEqual([mode.count(k) for k in ("exploit", "crossover", "explore")], [5, 3, 2])
     def test_kill_needs_three_low_and_no_high(s):
         rows = [s.row(k, dict(views=5), topic="bad") for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good") for k in range(3, 12)]
         _, st = analyze.analyze(*s.data(*rows), {}, T); s.assertEqual(list(st["deprecated"]), ["topic:bad"])

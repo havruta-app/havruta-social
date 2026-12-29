@@ -1,22 +1,20 @@
 # Refill: Sunday and Wednesday, 09:07 Israel time
 
-Dor approves nothing in advance: render, check, queue, publish. Work only in this repository; the app repository is read-only. Stop only for a dead token, an API failure or rejected media.
+Dor approves nothing in advance. The model only writes texts; code does the rest.
 
-1. `git pull`. If `queue.json` is `paused` or an issue is open: change nothing, say what happened in plain Hebrew, stop.
-2. Check that the last scheduled Publish and Insights runs are green, and look for `skipped_late` items.
-3. `python algo/analyze.py --cycle`. It scores everything, updates `algo/state.json` and the tables in `learnings.md`.
-4. Choose the next items so that the queue covers **7 to 10 days** (about 25 a week; make only what is missing). Follow `mix` in `state.json`:
-   - **exploit**: new versions of `winners` (another script, other numbers, a sharper first 1.5 s). `source: mutation`, `parent_id` = the winner.
-   - **crossover**: a winning topic in another template or with another call to action. Also `mutation`.
-   - **explore**: values with the highest `ucb`, new angles, 7 to 9 second loops. `source: wildcard`.
-   - Nothing `deprecated`. When `mutation_shock` is true: write at least one new template in `generators/templates/`, use 7 to 10 second pieces, and log the turn in `learnings.md`.
-5. Write a batch file in `generators/batches/` (copy the shape of the last one), with the sums in comments. `node generators/capture.cjs` first, so that every screen is today's live site; look at the pictures it made.
-6. `node generators/build.cjs BATCH OUT`, then `python generators/qa.py OUT SHEETS`. **Look at every sheet**, cover crop included. Two tries to fix a piece, then replace it.
-7. `node generators/build.cjs BATCH OUT --queue GENERATION`, `python tools/publish_media.py OUT`, wait for 200 on Pages, `python bot/check_queue.py && python tests/test_publish.py`, commit, push to `main`. Never commit media to `main`.
-8. Write the hand-written part of `learnings.md`: what won and why, what was dropped, what is tested next, and on how many items each claim rests.
-9. Tell Dor in 4 or 5 short Hebrew lines: views in the last 7 days (total, median, top reel, shares, saves) with ↑ or ↓, the winner and what was killed, what the next generation tests.
+1. `bash scripts/refill_start.sh`. If HEALTH says `paused`, shows an open issue, or a run that failed: change nothing, tell Dor in plain Hebrew what happened and the one thing to do, stop. If SLOTS says none: go to step 5.
+2. Read **only** `algo/next_batch_brief.txt`, `algo/hook_cheatsheet.md` and `batch_spec.schema.json`. Never media, screenshots, the full `metrics.json`, templates or git logs. (`algo/format_swipefile.md` only for an `explore` slot with no idea.)
+3. Write `batch_spec.json` from scratch: `generation` from the brief, one item for every free slot, in the mode the slot says:
+   - **exploit**: a winner with another script, other numbers, a sharper opening. `mutation`, `parent_id` = the winner.
+   - **crossover**: a winner's topic in another template or with another call to action. `mutation`.
+   - **explore**: a gene with 0 tries, or a new angle. `wildcard`, `parent_id` null.
+   - `learned`: up to 4 lines, each with the number of items it rests on.
+4. `node scripts/render_batch.mjs`. It checks, films, uploads, queues and pushes. If it stops, fix only the lines it names in `batch_spec.json` and run it again. After two failed fixes of one item, write another item in its place. Run it in the background and look at its log every minute or so; a full batch takes several minutes.
+5. Commit and push `algo/` and `learnings.md` if step 4 did not. Then 4 or 5 short Hebrew lines to Dor from REPORT NUMBERS: views of the last 7 days (total, median, top reel, shares, saves) with ↑ or ↓, the winner, what was killed, what is tested next.
 
-Never touch PUBLISH_ENABLED, the token, comments, messages, the app repository or the site.
+**Only when PLATEAU_SHOCK is ON**: also write one new template in `generators/templates/` (a pure function of `p`, using `engine.cjs`), add it to `batch_spec.schema.json`, `KNOWN` in `algo/analyze.py` and `hookOf` in `algo/lint_copy.mjs`, then run with `--no-publish --sheets DIR` and look at its sheet once.
+
+Never touch PUBLISH_ENABLED, the token, comments, messages, the app repository or the site. Never commit media to `main`.
 
 ## Slots (Israel time)
 | | Reels | Carousel | Story |

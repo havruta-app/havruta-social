@@ -1,0 +1,21 @@
+PLATEAU_SHOCK: off
+GENERATION: 2
+SLOTS reel: 2026-12-30 12:37 exploit; 2026-12-31 12:37 crossover; 2027-01-06 12:37 explore, 19:37 exploit; 2027-01-07 12:37 exploit, 19:37 crossover; 2027-01-08 11:07 exploit
+SLOTS carousel: 2026-12-31 16:07 exploit; 2027-01-06 16:07 crossover; 2027-01-07 16:07 explore
+SLOTS story: 2027-01-06 21:07 explore; 2027-01-07 21:07 explore; 2027-01-08 12:37 explore
+LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-05, battery 12-30, moed_b 12-31, formula_sheet 12-31, four_hours 01-01, grade_posted 01-01, friday 01-01, download_all 01-02, recall 01-02, gpa_credits 01-03, grade_traps 01-03, exam_night 01-03, changes 01-03, deadlines 01-04, miluim 01-04, student_types 01-04, find 01-04, pomodoro 01-04, zero_server 01-05, what_if 01-05
+WINNERS (parent_id for exploit and crossover):
+  old-272503 reel score 61, 153 views: exam_grade / question_debate
+  old-525606 reel score 59, 142 views: zero_server / question_debate
+  old-499445 reel score 59, 135 views: grade_posted / question_debate
+  old-425630 reel score 56, 106 views: exam_grade / question_debate
+  old-959543 carousel score 54, 52 views: miluim / question_debate
+  old-921811 carousel score 54, 48 views: zero_server / question_debate
+GENES, best first (value, mean score, times tried; 0 = never tried):
+  template: chaos_vs_calm 50/0, debate_math_shock 50/0, editorial_guide 50/0, notification_panic 50/0, whatsapp_drama 50/0
+  topic: gpa_credits 50/0, student_humor 50/0, moed_b 50/1, course_choice 50/1, deadlines 50/1, grade_posted 52/2, syllabus 49/1
+  hook_type: myth_bust 50/2, panic_alert 50/4, before_after 49/3, number_shock 48/4, question_debate 52/18, relatable_pov 49/12
+  hook_formula: before_after 50/0, callout 50/0, cold_open_demo 50/0, contrarian_flip 50/0, deadline 50/0, flop_record 50/0, head_to_head 50/0
+  cta_trigger: comment_number 50/0, save_for_finals 50/0, share_to_group 50/0, tag_friend 50/0, link_in_bio 50/43
+  duration_bucket: short_11_15s 50/0, ultra_short_7_10s 50/0, mid_16_22s 49/5, long_over_22s 51/13
+DEPRECATED (never use): none

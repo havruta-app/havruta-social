@@ -7,6 +7,10 @@ on:
       test_item:
         description: "Publish this one item for real, now (id from queue.json). Empty = a dry run."
         default: ""
+      run_due:
+        description: "Do exactly what a scheduled run does: publish what is due, only if PUBLISH_ENABLED is true."
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -26,7 +30,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           TEST_ITEM: ${{ inputs.test_item }}
           # Real only when Dor turned publishing on, or asked for one named item by hand.
-          DRY_RUN: ${{ ((github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
+          DRY_RUN: ${{ (((github.event_name == 'schedule' || inputs.run_due) && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
           GIT_PUSH: "1"
         run: |
           git config user.name "havruta-social bot"
@@ -37,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FAILED: ${{ steps.run.outputs.failed }}
           LATE: ${{ steps.run.outputs.late }}
-          DRY: ${{ ((github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
+          DRY: ${{ (((github.event_name == 'schedule' || inputs.run_due) && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
         run: |
           [ "$DRY" = 0 ] || exit 0
           if [ -n "$FAILED" ]; then

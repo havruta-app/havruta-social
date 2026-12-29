@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:45:50+00:00",
+  "updated": "2026-12-29T17:56:09+00:00",
   "generation_1": {
     "open": true,
     "why": "4 reels above 100 views, leader 4.8x the median"
@@ -16,6 +16,7 @@
       "template": "old_reel",
       "topic": "exam_grade",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-272503",
       "type": "reel",
       "score": 60.6,
@@ -25,6 +26,7 @@
       "template": "old_reel",
       "topic": "zero_server",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-525606",
       "type": "reel",
       "score": 59.1,
@@ -34,6 +36,7 @@
       "template": "old_reel",
       "topic": "grade_posted",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-499445",
       "type": "reel",
       "score": 58.9,
@@ -43,6 +46,7 @@
       "template": "old_reel",
       "topic": "exam_grade",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-425630",
       "type": "reel",
       "score": 56.3,
@@ -52,6 +56,7 @@
       "template": "old_carousel",
       "topic": "miluim",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-959543",
       "type": "carousel",
       "score": 54.4,
@@ -61,6 +66,7 @@
       "template": "old_carousel",
       "topic": "zero_server",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-921811",
       "type": "carousel",
       "score": 54.0,
@@ -70,6 +76,7 @@
       "template": "old_carousel",
       "topic": "moodle_pain",
       "hook_type": "question_debate",
+      "hook_formula": null,
       "id": "old-728488",
       "type": "carousel",
       "score": 53.3,
@@ -79,6 +86,7 @@
       "template": "old_carousel",
       "topic": "app_tour",
       "hook_type": "relatable_pov",
+      "hook_formula": null,
       "id": "old-119431",
       "type": "carousel",
       "score": 53.1,
@@ -252,6 +260,113 @@
         "ucb": 55.5
       }
     },
+    "hook_formula": {
+      "before_after": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "callout": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "cold_open_demo": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "contrarian_flip": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "deadline": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "flop_record": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "head_to_head": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "if_this": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "mid_sentence": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "negative_command": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "nobody_tells_you": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "numbered_favourite": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "objection": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "permission": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "receipt": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "replacement": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "reveal": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "steal": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "time_collapse": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "verbatim_question": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      },
+      "wrong_right": {
+        "n": 0,
+        "mean": 50.0,
+        "ucb": 50.0
+      }
+    },
     "cta_trigger": {
       "comment_number": {
         "n": 0,
@@ -320,20 +435,20 @@
     }
   },
   "week": {
-    "reels": 18,
-    "views": 930,
-    "median": 34.0,
+    "reels": 10,
+    "views": 679,
+    "median": 41.5,
     "max": 153,
     "top": "old-272503",
     "shares": 0,
     "saved": 0
   },
   "week_before": {
-    "reels": 2,
-    "views": 42,
-    "median": 21.0,
-    "max": 23,
-    "top": "old-153851",
+    "reels": 10,
+    "views": 293,
+    "median": 21.5,
+    "max": 106,
+    "top": "old-425630",
     "shares": 0,
     "saved": 0
   },

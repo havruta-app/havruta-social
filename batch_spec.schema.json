@@ -1,0 +1,57 @@
+{
+ "$comment": "The only thing a refill writes: batch_spec.json. Texts are plain Hebrew, no HTML. Sums may be written as a sum (\"0.2*90+0.8*74\"), the code works them out. Screens: exam:WEIGHT:GRADE:TARGET (public calculator, homework WEIGHT% with GRADE; the answer of the live site must appear in your text) | examform | whatif:GRADE (demo average, a 4-credit course goes from 82 to GRADE) | tasks (all submissions) | changes (what changed) | course (material by week) | zip (18 files, one ZIP) | study (needs AI key for the automatic quiz) | miluim | gpa",
+ "type": "object", "required": ["generation", "items"], "additionalProperties": false,
+ "properties": {
+  "generation": {"type": "integer", "minimum": 1},
+  "learned": {"type": "array", "maxItems": 4, "items": {"type": "string"}, "description": "English, up to 4 lines for learnings.md: what won, what was dropped, what this batch tests"},
+  "items": {"type": "array", "minItems": 1, "items": {
+   "type": "object", "additionalProperties": false,
+   "required": ["id", "type", "at", "template", "topic", "concept", "hook_type", "hook_formula", "cta_trigger", "source", "parent_id", "p"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^g\\d+-[a-z0-9-]+$"},
+    "type": {"enum": ["reel", "carousel", "story"]},
+    "at": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\dT\\d\\d:\\d\\d$", "description": "a slot from next_batch_brief.txt, Israel time"},
+    "template": {"type": "string", "description": "a file in generators/templates"},
+    "topic": {"type": "string", "pattern": "^[a-z_]+$", "description": "exam_grade, moed_b, grade_posted, exam_night_panic, gpa_credits, moodle_pain, miluim, zero_server, cram_cards, deadlines, student_humor, or a new one"},
+    "concept": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "the idea itself; the same one returns after 3 days at the earliest"},
+    "hook_type": {"enum": ["question_debate", "panic_alert", "number_shock", "relatable_pov", "before_after", "myth_bust"]},
+    "hook_formula": {"type": "string", "description": "a name from algo/hook_cheatsheet.md"},
+    "cta_trigger": {"enum": ["share_to_group", "comment_number", "save_for_finals", "tag_friend", "link_in_bio", "none"]},
+    "source": {"enum": ["mutation", "wildcard"]},
+    "parent_id": {"type": ["string", "null"], "description": "mutation: the winner it comes from. wildcard: null"},
+    "caption": {"type": "string", "description": "reel and carousel: hook line, 1 to 3 short lines, one action, ״בביו״, up to 5 hashtags"},
+    "p": {"type": "object"}
+   },
+   "allOf": [
+    {"if": {"properties": {"template": {"const": "whatsapp_drama"}}}, "then": {"properties": {"type": {"const": "reel"}, "p": {"$ref": "#/$defs/whatsapp_drama"}}}},
+    {"if": {"properties": {"template": {"const": "notification_panic"}}}, "then": {"properties": {"type": {"const": "reel"}, "p": {"$ref": "#/$defs/notification_panic"}}}},
+    {"if": {"properties": {"template": {"const": "debate_math_shock"}}}, "then": {"properties": {"type": {"const": "reel"}, "p": {"$ref": "#/$defs/debate_math_shock"}}}},
+    {"if": {"properties": {"template": {"const": "chaos_vs_calm"}}}, "then": {"properties": {"type": {"const": "reel"}, "p": {"$ref": "#/$defs/chaos_vs_calm"}}}},
+    {"if": {"properties": {"template": {"const": "editorial_guide"}}}, "then": {"properties": {"type": {"const": "carousel"}, "p": {"$ref": "#/$defs/editorial_guide"}}}},
+    {"if": {"properties": {"template": {"const": "story"}}}, "then": {"properties": {"type": {"const": "story"}, "p": {"$ref": "#/$defs/story"}}}}
+   ]
+  }}
+ },
+ "$defs": {
+  "t": {"type": "string", "minLength": 1},
+  "whatsapp_drama": {"type": "object", "additionalProperties": false, "required": ["group", "members", "time", "msgs", "payoff"], "properties": {
+   "group": {"type": "string", "maxLength": 24}, "members": {"type": "string", "maxLength": 34, "description": "נועם, מאיה ועוד 114"}, "time": {"type": "string"}, "size": {"type": "integer"},
+   "msgs": {"type": "array", "minItems": 4, "maxItems": 7, "items": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"who": {"$ref": "#/$defs/t"}, "me": {"type": "boolean"}, "text": {"type": "string", "maxLength": 48}, "wait": {"type": "number"}}}},
+   "payoff": {"type": "object", "additionalProperties": false, "required": ["screen", "title"], "properties": {"screen": {"type": "string"}, "title": {"type": "string", "maxLength": 34}, "line": {"type": "string", "maxLength": 26}}}}},
+  "notification_panic": {"type": "object", "additionalProperties": false, "required": ["clock", "date", "hook", "alerts", "turn", "payoff", "cta"], "properties": {
+   "clock": {"type": "string"}, "date": {"type": "string"}, "theme": {"type": "integer", "minimum": 0, "maximum": 3, "description": "0 red, 1 blue, 2 green, 3 purple"}, "hook": {"type": "string", "maxLength": 26}, "turn": {"type": "string", "maxLength": 34}, "cta": {"type": "string", "maxLength": 40},
+   "alerts": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["app", "title"], "properties": {"app": {"enum": ["group", "grades", "mom", "moodle", "clock"]}, "title": {"type": "string", "maxLength": 30}, "text": {"type": "string", "maxLength": 34}}}},
+   "payoff": {"type": "object", "additionalProperties": false, "required": ["screen", "title"], "properties": {"screen": {"type": "string"}, "title": {"type": "string", "maxLength": 34}}}}},
+  "debate_math_shock": {"type": "object", "additionalProperties": false, "required": ["beats", "end"], "properties": {
+   "palette": {"type": "integer", "minimum": 0, "maximum": 4, "description": "0 black/lime, 1 white/orange, 2 purple/yellow, 3 green/mint, 4 cream/red"},
+   "beats": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "object", "additionalProperties": false, "required": ["big"], "properties": {"big": {"type": "string", "maxLength": 34}, "small": {"type": "string", "maxLength": 50}, "tag": {"type": "string", "maxLength": 14}, "for": {"type": "number", "minimum": 0.9, "maximum": 3}}}},
+   "bars": {"type": "object", "additionalProperties": false, "required": ["title", "items"], "properties": {"title": {"type": "string", "maxLength": 36}, "unit": {"type": "integer", "description": "decimals shown"}, "note": {"type": "string", "maxLength": 36}, "items": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "array", "minItems": 3, "maxItems": 3, "description": "[label, number or sum, good|bad|plain]"}}}},
+   "end": {"type": "object", "additionalProperties": false, "required": ["big", "small"], "properties": {"big": {"type": "string", "maxLength": 32}, "small": {"type": "string", "maxLength": 34}}}}},
+  "chaos_vs_calm": {"type": "object", "additionalProperties": false, "required": ["hook", "cuts", "calm", "cta"], "properties": {
+   "hook": {"type": "string", "maxLength": 30}, "every": {"type": "number", "minimum": 0.6, "maximum": 1.2}, "shift": {"type": "integer", "description": "0 to 5, first colour"}, "cta": {"type": "string", "maxLength": 40},
+   "cuts": {"type": "array", "minItems": 3, "maxItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["kind", "label"], "properties": {"kind": {"enum": ["files", "chat", "sheet", "old"], "description": "files/chat: items (4). sheet: rows of 3 cells (4). old: head, text, btn"}, "label": {"type": "string", "maxLength": 22}, "items": {"type": "array", "maxItems": 4, "items": {"type": "string", "maxLength": 28}}, "rows": {"type": "array", "maxItems": 4}, "head": {"type": "string"}, "text": {"type": "string", "maxLength": 60}, "btn": {"type": "string"}}}},
+   "calm": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["screen", "title"], "properties": {"screen": {"type": "string"}, "title": {"type": "string", "maxLength": 34}}}}}},
+  "editorial_guide": {"type": "object", "additionalProperties": false, "required": ["series", "slides"], "properties": {"series": {"type": "string", "maxLength": 34}, "slides": {"type": "array", "minItems": 5, "maxItems": 6, "description": "[[words]] get the yellow marker. Slides 1 to 4 are useful without the app; only 5 and 6 may show it", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "title"], "properties": {"kind": {"enum": ["cover", "list", "text", "table", "shot"], "description": "cover: sub. list: items [[bold, text] x3], marks?. text: body (2). table: rows of 2 or 3 cells, foot?. shot: screen, sub"}, "title": {"type": "string", "maxLength": 52}, "sub": {"type": "string", "maxLength": 120}, "body": {"type": "array", "maxItems": 3}, "items": {"type": "array", "maxItems": 4}, "marks": {"type": "array"}, "rows": {"type": "array", "maxItems": 7}, "foot": {"type": "string"}, "screen": {"type": "string"}, "y": {"type": "integer"}}}}}},
+  "story": {"type": "object", "additionalProperties": false, "required": ["kicker", "title", "foot"], "properties": {"palette": {"type": "integer", "minimum": 0, "maximum": 6}, "kicker": {"type": "string", "maxLength": 32}, "title": {"type": "string", "maxLength": 40}, "body": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 70}}, "battery": {"type": "integer"}, "screen": {"type": "string"}, "foot": {"type": "string", "maxLength": 50}}}
+ }
+}

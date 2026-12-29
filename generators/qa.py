@@ -1,8 +1,9 @@
-"""Technical gate and contact sheets. python generators/qa.py OUT SHEETS_DIR   Look at every sheet before queuing."""
+"""Technical gate. python generators/qa.py OUT [SHEETS_DIR]    With SHEETS_DIR: contact sheets too, for looking at a new template."""
 import json, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
-out, sheets = Path(sys.argv[1]), Path(sys.argv[2]); sheets.mkdir(parents=True, exist_ok=True); bad = 0
+import tempfile
+out, look = Path(sys.argv[1]), len(sys.argv) > 2; sheets = Path(sys.argv[2] if look else tempfile.mkdtemp()); sheets.mkdir(parents=True, exist_ok=True); bad = 0
 def run(*a): return subprocess.run(a, capture_output=True, text=True)
 rows = []
 for f in sorted(out.glob("*.mp4")):

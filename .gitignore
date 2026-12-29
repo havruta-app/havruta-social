@@ -1,2 +1,5 @@
 media/
 __pycache__/
+node_modules/
+generators/shots/
+.out/

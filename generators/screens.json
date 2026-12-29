@@ -1,0 +1,13 @@
+{
+ "_": "Real screens of the live site, captured fresh for every batch. look = percent of the picture where the camera starts and stops. close = also a close-up of the key element.",
+ "exam": {"about": "exam:WEIGHT:GRADE:TARGET, the public calculator: homework WEIGHT% with GRADE, aiming at TARGET. The needed grade must appear in the item's text", "look": [22, 32], "close": true, "closeTop": 880, "cropY": 330},
+ "examform": {"about": "the calculator's form with homework 20% / 90", "look": [25, 48], "cropY": 300},
+ "whatif": {"about": "whatif:GRADE, average simulator in the demo: a 4-credit course goes from 82 to GRADE", "look": [30, 49], "zoom": 1.2, "x": 100, "close": true, "cropY": 560, "story": {"y": 700, "z": 120}},
+ "tasks": {"about": "all coming submissions in one list", "look": [25, 30], "close": true, "cropY": 90},
+ "changes": {"about": "what changed in the courses", "look": [15, 24], "cropY": 30},
+ "course": {"about": "course material by weeks", "look": [30, 58], "close": true, "cropY": 300},
+ "zip": {"about": "all files of a course in one ZIP (18 files in the demo)", "look": [62, 72], "close": true, "cropY": 1000},
+ "study": {"about": "study tab of a course (quiz needs an AI key)", "look": [30, 50], "cropY": 390},
+ "miluim": {"about": "reserve duty: missed lessons and affected tasks", "look": [22, 40], "cropY": 60},
+ "gpa": {"about": "grades and weighted average 82.23 in the demo", "look": [30, 45], "cropY": 280}
+}

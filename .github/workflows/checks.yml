@@ -10,3 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python bot/check_queue.py && python tests/test_publish.py
+      - run: node --test tests/test_lint.mjs

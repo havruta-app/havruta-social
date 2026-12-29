@@ -2,21 +2,23 @@
 import datetime as dt
 import re
 import sys
+from pathlib import Path
 from publish import ROOT, Stop, check_media, load, when
 
 # (type, weekday, time) with Monday = 0. Reels: 2 a day Sunday to Thursday, 1 on Friday morning, 1 on Saturday night.
 WEEK = [6, 0, 1, 2, 3]
 SLOTS = {("reel", d, h) for d in WEEK for h in ("12:37", "19:37")} | {("reel", 4, "11:07"), ("reel", 5, "20:37")} \
     | {("carousel", d, "16:07") for d in (6, 0, 2, 3)} | {("story", d, "21:07") for d in WEEK} | {("story", 4, "12:37"), ("story", 5, "21:37")}
-WARM_UP = {("carousel", "2027-01-01T09:07")}  # the first three days had a carousel every other day
-DNA = {"generation", "parent_id", "source", "template", "topic", "concept", "hook_type", "cta_trigger", "duration_sec", "duration_bucket", "post_hour", "is_trial_reel"}
+WARM_UP = {("carousel", "2027-01-01T09:07")}  # the first three days had fewer posts
+FULL_FROM = "2027-01-02"
+DNA = {"generation", "parent_id", "source", "template", "topic", "concept", "hook_type", "hook_formula", "cta_trigger", "duration_sec", "duration_bucket", "post_hour", "is_trial_reel"}
 BANNED = ["Google Calendar", "יומן Google", "יומן גוגל", "בקרוב", "דקות ואתם", "אוניברסיטת תל אביב", "בן-גוריון", "בן גוריון",
           "האוניברסיטה העברית", "מוודל", "הכי טוב"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]")
 BLOCKED_DAYS = {"2027-05-04", "2027-05-11", "2027-05-12"}  # Holocaust day, Memorial day eve and day (check yearly)
 
 
-def problems(queue, root=ROOT, cfg=None):
+def problems(queue, root=ROOT, cfg=None, plan=False):
     cfg = cfg or load(ROOT / "config.json")
     out, ids, last, hooks = [], set(), {}, set()
     state = load(ROOT / "algo/state.json") if (ROOT / "algo/state.json").is_file() else {}
@@ -28,11 +30,12 @@ def problems(queue, root=ROOT, cfg=None):
         t, cap = when(i), i["caption"]
         if i["id"] in ids: bad("id used twice")
         ids.add(i["id"])
+        if plan and i["status"] == "ready" and any(o is not i and o["status"] == "ready" and o["publish_at"] == i["publish_at"] for o in live): bad(f"the slot {t:%Y-%m-%d %H:%M} is taken twice")
         if (i["type"], t.weekday(), t.strftime("%H:%M")) not in SLOTS and (i["type"], t.strftime("%Y-%m-%dT%H:%M")) not in WARM_UP: bad(f"not a planned slot: {t}")
         if t.strftime("%Y-%m-%d") in BLOCKED_DAYS: bad("memorial day")
         files = i["media"] + ([i["cover"]] if i.get("cover") else [])
         for f in files:
-            if not (root / f).is_file() and i["status"] == "ready":  # main holds no media: look at the public address
+            if not plan and not (root / f).is_file() and i["status"] == "ready":  # main holds no media: look at the public address
                 try: check_media(cfg["media_base"] + f, "video/mp4" if f.endswith(".mp4") else "image/jpeg")
                 except Stop as e: bad(str(e))
         if i["type"] == "carousel":
@@ -70,6 +73,7 @@ def problems(queue, root=ROOT, cfg=None):
 
 
 if __name__ == "__main__":
-    found = problems(load(ROOT / "queue.json"))
+    plan = "--plan" in sys.argv  # a queue that is not made yet: check everything but the files
+    found = problems(load(Path(sys.argv[-1]) if plan else ROOT / "queue.json"), plan=plan)
     print("\n".join(found) or "Queue: ok")
     sys.exit(bool(found))

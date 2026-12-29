@@ -1,4 +1,4 @@
-"""Gene bandit: python algo/analyze.py [--cycle]     Writes algo/state.json and the tables of learnings.md.
+"""Gene bandit: python algo/analyze.py [--cycle]     Writes algo/state.json, the tables of learnings.md and algo/next_batch_brief.txt.
 
 --cycle  counts this run as a refill (Sunday, Wednesday); only those count for the plateau rule.
 For each gene value:  mean = (sum of scores + 2*50) / (n + 2);  ucb = mean + 12*sqrt(ln(N + 1) / (n + 1)).
@@ -12,14 +12,15 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "bot")]
 import score as S
 
 ROOT = Path(__file__).resolve().parent.parent
-GENES = ("template", "topic", "hook_type", "cta_trigger", "duration_bucket", "post_hour")
+GENES = ("template", "topic", "hook_type", "hook_formula", "cta_trigger", "duration_bucket", "post_hour")
 KNOWN = {"template": ["whatsapp_drama", "notification_panic", "debate_math_shock", "chaos_vs_calm", "editorial_guide"],
          "topic": ["exam_grade", "moed_b", "grade_posted", "exam_night_panic", "gpa_credits", "moodle_pain", "miluim", "zero_server", "cram_cards", "deadlines", "student_humor"],
          "hook_type": ["question_debate", "panic_alert", "number_shock", "relatable_pov", "before_after", "myth_bust"],
+         "hook_formula": ["negative_command", "nobody_tells_you", "replacement", "time_collapse", "receipt", "wrong_right", "steal", "if_this", "numbered_favourite", "objection", "before_after", "callout", "flop_record", "verbatim_question", "head_to_head", "cold_open_demo", "deadline", "permission", "mid_sentence", "contrarian_flip", "reveal"],
          "cta_trigger": ["share_to_group", "comment_number", "save_for_finals", "tag_friend", "link_in_bio"],
          "duration_bucket": ["ultra_short_7_10s", "short_11_15s", "mid_16_22s"], "post_hour": ["morning_11_12", "afternoon_16", "evening_19_20"]}
 A, B = "<!-- scores:start -->", "<!-- scores:end -->"
@@ -92,8 +93,60 @@ def analyze(ledger, store, old, now, cycle=False):
     for k in dead:
         a, b = k.split(":", 1)
         if b in g[a]: g[a][b]["deprecated"] = True
-    winners = [{k: r["dna"].get(k) for k in ("template", "topic", "hook_type")} | {"id": r["id"], "type": r["type"], "score": r["score"], "views": r["m"]["views"]} for kind in ("reel", "carousel") for r in [r for r in rows if r["type"] == kind and not r["early"]][:4]]
+    winners = [{k: r["dna"].get(k) for k in ("template", "topic", "hook_type", "hook_formula")} | {"id": r["id"], "type": r["type"], "score": r["score"], "views": r["m"]["views"]} for kind in ("reel", "carousel") for r in [r for r in rows if r["type"] == kind and not r["early"]][:4]]
     return rows, {"updated": now.isoformat(timespec="seconds"), "generation_1": {"open": ok, "why": why}, "mutation_shock": flat, "mix": mix, "deprecated": dead, "winners": winners, "genes": g, "week": week(rows, now), "week_before": week(rows, now, 1), "cycles": hist[-20:]}
+
+
+def slots(queue, now, days=10):
+    """Free places of the calendar from 12 hours ahead, up to `days` days ahead."""
+    import check_queue as C
+    taken = {(i["type"], C.when(i).strftime("%Y-%m-%dT%H:%M")) for i in queue["items"] if i["status"] != "skipped_late"}
+    import zoneinfo; out, local = [], now.astimezone(zoneinfo.ZoneInfo("Asia/Jerusalem"))
+    for n in range(days + 1):
+        d = (local + dt.timedelta(days=n)).date()
+        for kind, wd, h in C.SLOTS:
+            at = f"{d}T{h}"
+            if wd == d.weekday() and str(d) >= C.FULL_FROM and str(d) not in C.BLOCKED_DAYS and (kind, at) not in taken and dt.datetime.fromisoformat(at) > local.replace(tzinfo=None) + dt.timedelta(hours=12): out.append((kind, at))
+    return sorted(out, key=lambda x: x[1])
+
+
+def plan(free, mix):
+    """Says which slot exploits, crosses or explores, spread evenly and always the same way."""
+    share, got, out = {k: v for k, v in mix.items() if v}, defaultdict(int), {}
+    for kind in ("reel", "carousel", "story"):
+        for n, (_, at) in enumerate([f for f in free if f[0] == kind], 1):
+            k = "explore" if kind == "story" else max(share, key=lambda m: share[m] * n - got[kind, m]); got[kind, k] += 1; out[kind, at] = k
+    return out
+
+
+def brief(st, queue, now):
+    """All that a refill reads: at most 25 lines."""
+    free = slots(queue, now); mode, g = plan(free, st["mix"]), st["genes"]
+    busy = {}
+    for i in queue["items"]:
+        if i["status"] != "skipped_late" and dt.datetime.fromisoformat(i["publish_at"]) > now - dt.timedelta(days=3): busy[i["dna"]["concept"]] = i["publish_at"][:10]
+    out = [f"PLATEAU_SHOCK: {'ON: 60% explore, one new template (look at it once), 7 to 10 second pieces' if st['mutation_shock'] else 'off'}", f"GENERATION: {max([i['dna'].get('generation', 0) for i in queue['items'] if i.get('dna')] + [0]) + 1}"]
+    if not free: out.append("SLOTS: none, the queue is full. Do nothing.")
+    for kind in ("reel", "carousel", "story"):
+        days = defaultdict(list)
+        for k, at in free:
+            if k == kind: days[at[:10]].append(f"{at[11:]} {mode[k, at]}")
+        if days: out.append(f"SLOTS {kind}: " + "; ".join(f"{d} {', '.join(v)}" for d, v in days.items()))
+    out.append("LAST USE of an idea (again only 3 days later): " + ", ".join(f"{k} {v[5:]}" for k, v in busy.items()))
+    out.append("WINNERS (parent_id for exploit and crossover):")
+    for w in sorted(st["winners"], key=lambda w: -w["score"])[:6]:
+        if not any(f"{k}:{w[k]}" in st["deprecated"] for k in ("template", "topic")): out.append(f"  {w['id']} {w['type']} score {w['score']:.0f}, {w['views']} views: {w['topic']} / {w['hook_type']}" + (f" / {w['template']}" if w["template"] in KNOWN["template"] else "") + (f" / {w['hook_formula']}" if w["hook_formula"] else ""))
+    out.append("GENES, best first (value, mean score, times tried; 0 = never tried):")
+    for k in ("template", "topic", "hook_type", "hook_formula", "cta_trigger", "duration_bucket"):
+        t = [(v, x) for v, x in g[k].items() if not x.get("deprecated") and (k != "template" or v in KNOWN["template"])]
+        out.append(f"  {k}: " + ", ".join(f"{v} {x['mean']:.0f}/{x['n']}" for v, x in t[:7]))
+    out.append("DEPRECATED (never use): " + (", ".join(st["deprecated"]) or "none"))
+    assert len(out) <= 25; return "\n".join(out) + "\n"
+
+
+def report(st):
+    a, b = st["week"], st["week_before"]; arrow = "↑" if a["views"] > b["views"] else "↓" if a["views"] < b["views"] else "="
+    return f"REPORT NUMBERS, reels of the last 7 days: {a['reels']} reels, {a['views']} views {arrow} (week before {b['views']}), median {a['median']:g}, top {a['top']} {a['max']}, shares {a['shares']}, saves {a['saved']}. Killed: {', '.join(st['deprecated']) or 'nothing'}."
 
 
 def table(rows, st):
@@ -119,4 +172,5 @@ if __name__ == "__main__":
     F.write_text(json.dumps(st, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     L = ROOT / "learnings.md"; text = L.read_text(encoding="utf-8")
     L.write_text(text[:text.index(A)] + table(rows, st) + text[text.index(B) + len(B):], encoding="utf-8")
-    print(table(rows, st))
+    (ROOT / "algo/next_batch_brief.txt").write_text(brief(st, load("queue.json"), dt.datetime.now(dt.timezone.utc)), encoding="utf-8")
+    print(report(st))
