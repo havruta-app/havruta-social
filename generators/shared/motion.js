@@ -29,6 +29,10 @@
   }
   const tl = gsap.timeline({ paused: true });
   const M = {
+    // A still picture that is never still (voice_story): data-kb says which way the camera goes.
+    kb: (e, a, d) => { const [s0, s1, x, y] = e.dataset.kb.split(",").map(Number); tl.fromTo(e, { scale: s0, xPercent: 0, yPercent: 0 }, { scale: s1, xPercent: x, yPercent: y, duration: d, ease: "sine.inOut" }, a); },
+    // The word that is being said right now.
+    lit: (e, a, d) => tl.set(e, { color: "#0B0D12", backgroundColor: "#F6C84C" }, a).set(e, { color: "#FFFFFF", backgroundColor: "rgba(246,200,76,0)" }, a + d),
     pop: (e, a, d) => tl.fromTo(e, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: d, ease: "back.out(1.8)" }, a),
     up: (e, a, d) => tl.fromTo(e, { opacity: 0, y: 110 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, a),
     fade: (e, a, d) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: d }, a),
@@ -60,7 +64,7 @@
   function shift(h, rows, i, typing) { const [y, k] = rows[i]; return h - (y + (typing ? Math.min(k, 92) : k)); }
   function place(c, hs, t) { const kids = [...c.children]; kids.forEach((r, i) => { let y = 0; kids.forEach((o, j) => { if (j > i && +o.dataset.at <= t) y += hs[j] + 18; }); r.style.transform = `translateY(${y}px)`; }); }
   all("--s").forEach((e) => { const [a, b] = mark(e, "--s").split(" ").map(Number); e.style.visibility = a > 0 ? "hidden" : "visible"; if (a > 0) tl.set(e, { visibility: "visible" }, a); if (b) tl.set(e, { visibility: "hidden" }, b); });
-  all("--g").forEach((e) => { for (const g of mark(e, "--g").split("/")) { const [n, a, d] = g.trim().split(" "); if (+a > 0 || ["drift", "sway", "flow", "film", "blink", "dots", "swipe"].includes(n)) M[n](e, Math.max(0, +a), +d); } });
+  all("--g").forEach((e) => { for (const g of mark(e, "--g").split("/")) { const [n, a, d] = g.trim().split(" "); if (+a > 0 || ["drift", "sway", "flow", "film", "blink", "dots", "swipe", "kb", "lit"].includes(n)) M[n](e, Math.max(0, +a), +d); } });
   all("--z").forEach((e) => { const m = JSON.parse(mark(e, "--z")), v = (k) => ({ scale: k[1], x: k[2], y: k[3], rotationX: k[4], rotationY: k[5] }); m.slice(1).forEach((k, i) => tl.fromTo(e, v(m[i]), { ...v(k), duration: k[0] - m[i][0], ease: i ? "power3.inOut" : "expo.out", immediateRender: i === 0 }, m[i][0])); });
   // A chat keeps its last line at the bottom; a new line first shows three dots, then its text.
   chats.forEach((c, n) => { const h = +c.dataset.chat, rows = F.chat[n], kids = [...c.children]; tl.set(c, { y: shift(h, rows, last0(c)) }, 0); kids.forEach((r, i) => { const at = +r.dataset.at, ty = +(r.dataset.typing || 0), b = r.querySelector(".b"), dots = r.querySelector(".dots"); if (at <= 0) { if (dots) dots.style.display = "none"; return; }

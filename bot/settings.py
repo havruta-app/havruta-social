@@ -23,7 +23,7 @@ ON = [k for k, v in TRACKS["tracks"].items() if v["enabled"]]
 share = lambda name: max(track(name)["max_weekly_share"], 1.5 / max(1, len(ON)) if len(ON) < 5 else 0)
 reels = lambda name: max(track(name)["max_weekly_reels"], round(share(name) * sum(map(len, STUDIO["slots"]["reel"].values()))))
 BANNED = [w for c in TRUTH["banned_claims"] for w in c["words"]] + TRUTH["banned_ai_cliches"]
-DEAD = ("skipped_late", "held")
+DEAD = ("skipped_late", "held", "reserve")  # reserve: an automatic reel that made room for a Voice Story
 
 
 def untrue(item):

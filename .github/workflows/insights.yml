@@ -26,6 +26,14 @@ jobs:
           git config user.name "havruta-social bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python bot/insights.py
+      - name: The Voice Story report
+        run: |
+          git pull -q --rebase origin main
+          python3 algo/voice_report.py
+          git add algo/weekly_reels_report.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Voice Story report"
+          git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; } || echo "::warning::the report is saved by the next run"
       - if: always() && steps.run.outputs.failed != ''
         env:
           GH_TOKEN: ${{ github.token }}

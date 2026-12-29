@@ -1,0 +1,111 @@
+name: Voice reels
+# Dor uploads folders into inbox/ on the branch "inbox". That branch holds only a few lines that call this file.
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      COMMIT_NAME: havruta-social bot
+      COMMIT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: inbox
+          path: .drop
+      - name: Anything new?
+        id: new
+        run: ls .drop/inbox/*/meta.json >/dev/null 2>&1 && echo "n=1" >> "$GITHUB_OUTPUT" || echo "Nothing new in inbox/."
+      - if: steps.new.outputs.n
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.new.outputs.n
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ hashFiles('config/voice.json') }}
+      - if: steps.new.outputs.n
+        name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          pip install -q numpy pillow
+          pip install -q faster-whisper || echo "::warning::faster-whisper did not install, times will be estimated"
+          git config user.name "$COMMIT_NAME"; git config user.email "$COMMIT_EMAIL"
+      - if: steps.new.outputs.n
+        name: Make the reels
+        run: node scripts/ingest_voice_reels.mjs --inbox .drop/inbox
+      - if: steps.new.outputs.n
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels
+          path: |
+            .out-voice/*.mp4
+            .out-voice/*.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+      - if: steps.new.outputs.n
+        name: Give them slots
+        run: |
+          for n in 1 2 3 4 5; do
+            cp voice_ready.json /tmp/pool.json
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            python3 - <<'P'
+          import json
+          mine, theirs = json.load(open("/tmp/pool.json")), json.load(open("voice_ready.json"))
+          have = {i["id"] for i in theirs["items"] + json.load(open("queue.json"))["items"] + json.load(open("published.json"))["items"]}
+          theirs["items"] += [i for i in mine["items"] if i["id"] not in have]
+          open("voice_ready.json", "w").write(json.dumps(theirs, ensure_ascii=False, indent=2) + "\n")
+          P
+            python3 voice/schedule.py
+            python3 algo/voice_report.py
+            git add queue.json voice_ready.json algo/weekly_reels_report.md
+            git diff --cached --quiet && break
+            git commit -qm "Voice reels: new pieces and their slots"
+            git push -q origin HEAD:main && break
+            [ $n = 5 ] && exit 1
+            sleep $((n * 5))
+          done
+          node scripts/self_test.mjs --fast
+      - if: steps.new.outputs.n
+        name: Put the handled folders aside
+        run: |
+          [ -f .voice-report.json ] || exit 0
+          cd .drop
+          git config user.name "$COMMIT_NAME"; git config user.email "$COMMIT_EMAIL"
+          python3 - <<'P'
+          import json, shutil, os, time, glob
+          r = json.load(open("../.voice-report.json"))
+          os.makedirs("inbox/_processed", exist_ok=True)
+          tests = [os.path.basename(os.path.dirname(p)) for p in glob.glob("inbox/_test*/meta.json")]
+          for n in r["done"] + [t for t in tests if t not in r["failed"]]:
+              shutil.move(f"inbox/{n}", f"inbox/_processed/{n}-{int(time.time())}")
+          for n, why in r["failed"].items():
+              open(f"inbox/{n}/ERROR.txt", "w").write(why + "\n")
+          P
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Handled"; git pull -q --rebase origin inbox; git push -q origin HEAD:inbox; }
+      - if: steps.new.outputs.n
+        name: Say what was not accepted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f .voice-report.json ] || exit 0
+          python3 -c 'import json; r = json.load(open(".voice-report.json"))["failed"]; print("\n".join(f"- **{k}**: {v}" for k, v in r.items()), end="")' > /tmp/f.md
+          [ -s /tmp/f.md ] || exit 0
+          printf 'התיקיות האלה לא התקבלו (שאר הפרסום ממשיך כרגיל):\n\n%s\n\nלתקן ולהעלות שוב את אותה תיקייה.\n' "$(cat /tmp/f.md)" > /tmp/b.md
+          gh issue create -R "$GITHUB_REPOSITORY" -t "ריל קולי לא התקבל" -F /tmp/b.md

@@ -7,7 +7,7 @@ const run = (cmd, ...a) => { const r = spawnSync(cmd, a, { cwd: ROOT, encoding: 
 
 await test("config files are valid", () => {
   const Ajv = need("ajv"), S = read("config/schema.json"), out = [];
-  for (const n of ["studio", "tracks", "product_truth", "themes", "algo", "calendar_moments", "radar", "radar_replies"]) for (const d of n.startsWith("radar") ? [""] : ["", "tests/"]) { const ok = new Ajv({ allErrors: true, strict: false }).compile({ $defs: S.$defs, ...S[n] }); if (!ok(read(`${d}config/${n}.json`))) out.push(...ok.errors.map((e) => `${d}config/${n}.json ${e.instancePath} ${e.message}`)); }
+  for (const n of ["studio", "tracks", "product_truth", "themes", "algo", "calendar_moments", "radar", "radar_replies", "voice"]) for (const d of n.startsWith("radar") ? [""] : ["", "tests/"]) { const ok = new Ajv({ allErrors: true, strict: false }).compile({ $defs: S.$defs, ...S[n] }); if (!ok(read(`${d}config/${n}.json`))) out.push(...ok.errors.map((e) => `${d}config/${n}.json ${e.instancePath} ${e.message}`)); }
   return out;
 });
 const C = need("../generators/shared/config.cjs"), { build } = await import("./build_schema.mjs"), { lint, hookOf } = await import("../algo/lint_copy.mjs");
@@ -45,6 +45,7 @@ await test("the radar never suggests a comment on a sensitive post", async () =>
   const feed = read("radar_feed.json"), by = new Map(feed.posts.map((p) => [p.id, p])); // a word added today reaches the list at the next collection, so it does not stop a refill
   return feed.digest.filter((d) => by.get(d.id)?.sensitive !== false).map((d) => `radar_feed.json suggests ${d.id}`);
 });
+await test("voice reels: meta.json, cue alignment, priority, report", () => [...run("python3", "tests/test_voice.py"), ...run("node", "--test", "tests/test_voice.mjs")]);
 await test("the queue", () => run("python3", "bot/check_queue.py"));
 await test("no secrets, no media in main", () => {
   const files = spawnSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).stdout.trim().split("\n").filter((f) => fs.existsSync(path.join(ROOT, f))), out = [];

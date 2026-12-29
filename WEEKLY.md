@@ -1,6 +1,6 @@
 # Refill: Sunday and Wednesday, 09:07 Israel time
 
-Dor approves nothing in advance. The model only writes texts, in one JSON file; code does the rest. No pictures are looked at, no HTML, CSS or code is changed.
+**Reels are Dor's Voice Stories first** (`inbox/`, made by code, never your job). The brief offers reel slots only for the next days and only when none of Dor's is waiting; write carousels and stories as always. Dor approves nothing in advance. The model only writes texts, in one JSON file; code does the rest. No pictures are looked at, no HTML, CSS or code is changed.
 
 1. `bash scripts/refill_start.sh`. If HEALTH says `paused`, shows an open issue, or a run that failed: change nothing, tell Dor in plain Hebrew what happened and the one thing to do, stop. If SLOTS says none: go to step 5.
 2. Read **only** `algo/next_batch_brief.txt`, `algo/hook_cheatsheet.md`, `config/product_truth.json` and `batch_spec.schema.json`. Never media, screenshots, the full `metrics.json`, templates or git logs. (`algo/format_swipefile.md` only for an `explore` slot with no idea.)

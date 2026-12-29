@@ -1,5 +1,8 @@
-media/
-__pycache__/
-node_modules/
-generators/shared/shots/
+.out-voice/
 .out/
+.voice-report.json
+__pycache__/
+generators/shared/shots/
+media/
+node_modules/
+.drop/

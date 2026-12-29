@@ -13,5 +13,9 @@ P
 echo "HEALTH open issues: $(gh api "$R/issues?state=open&per_page=5" --jq '[.[]|.title]|join("; ")' || echo unknown)"
 for w in publish insights; do echo "HEALTH $w: $(gh api "$R/actions/workflows/$w.yml/runs?per_page=1&event=schedule" --jq 'if .total_count==0 then "never ran on schedule" else .workflow_runs[0]|"\(.created_at) \(.conclusion)" end' || echo unknown)"; done
 node scripts/build_schema.mjs >/dev/null
+# Waiting Voice Stories get slots, and with none waiting a reserve reel fills a gap: nothing to write for that.
+python3 voice/schedule.py
+git add queue.json voice_ready.json
+git diff --cached --quiet || { git commit -qm "Slots for waiting reels"; git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }; }
 python3 algo/analyze.py --cycle
 cat algo/next_batch_brief.txt

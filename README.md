@@ -13,6 +13,7 @@ Makes and publishes the posts of [@havrutaapp](https://www.instagram.com/havruta
 | `assets/clips`, `assets/audio` | recordings of the live site (`tools/record_clips.cjs`) and our own music and sounds (`tools/make_audio.py`) |
 | `config/calendar_moments.json` | when nothing may go out, holidays and student moments, trends written by hand |
 | `config/radar.json`, `radar_replies.json`, `scripts/radar.mjs` | campus pages read through `business_discovery` into `radar_feed.json`, twice a day; comment ideas for a person to post. Nothing is written to Instagram |
+| `voice/`, `generators/voice_story/`, `scripts/ingest_voice_reels.mjs` | Dor's Voice Story reels: folders uploaded to `inbox/` on the branch `inbox` are cleaned, heard (free Hebrew Whisper on the runner), filmed and scheduled by `.github/workflows/voice.yml`. `config/voice.json`. Waiting ones: `voice_ready.json`. Report: `algo/weekly_reels_report.md` |
 | `queue.json`, `published.json` | what goes out and when, what went out |
 | `metrics.json`, `algo/`, `learnings.md` | numbers from Instagram, the score, what to try next |
 | `bot/` | the publisher and the collector that GitHub Actions runs |

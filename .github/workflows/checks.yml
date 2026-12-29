@@ -2,7 +2,7 @@ name: Checks
 on:
   push:
     branches: [main]
-    paths-ignore: [queue.json, published.json, metrics.json, radar_feed.json]
+    paths-ignore: [queue.json, published.json, metrics.json, radar_feed.json, algo/weekly_reels_report.md]
   workflow_dispatch:
 permissions:
   contents: read

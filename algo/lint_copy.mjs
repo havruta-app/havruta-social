@@ -29,6 +29,13 @@ export function features(x) {
   const shown = new Set(); JSON.stringify(x.p, (k, v) => { if ((k === "clip" || k === "screen") && typeof v === "string") shown.add(v.split(":")[0]); return v; });
   const F = Object.entries(truth.allowed_features); return [...shown].map((s) => F.find(([, f]) => f.shows.includes(s))?.[0] || `?${s}`).filter((f, i, a) => a.indexOf(f) === i);
 }
+/** Truth only, for words a person wrote or said (voice_story): banned claims, unverified things, the spelling of מודל. Style is Dor's. */
+export function claims(text) {
+  const bad = [], t = String(text || "");
+  for (const [re, why] of CLAIMS) { const m = t.match(re); if (m) bad.push(`${why}: ${m[0].trim()}`); }
+  for (const { words, why } of truth.banned_claims) for (const w of words) if (t.toLowerCase().includes(w.toLowerCase())) bad.push(`banned: ${w} (${why})`);
+  return bad;
+}
 export function lint(x) {
   const bad = [], pic = strings(x.p), cap = x.caption || "", all = [...pic, cap].join("\n"), h = hookOf(x), first = cap.split("\n")[0];
   if (!FORMULAS.includes(x.hook_formula)) bad.push(`hook_formula must be one of: ${FORMULAS.join(", ")}`); else if (FORBIDDEN[x.hook_formula]) bad.push(`hook_formula ${x.hook_formula}: ${FORBIDDEN[x.hook_formula]}`);

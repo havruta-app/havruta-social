@@ -53,6 +53,7 @@ def problems(queue, root=ROOT, cfg=None, plan=None):
         t, cap, new = when(i), i["caption"], i["id"] in (plan or ())
         if i["id"] in ids: bad("id used twice")
         ids.add(i["id"])
+        if i["status"] == "reserve": continue  # waiting outside the calendar: checked again when it gets a slot
         if new and any(o is not i and o["status"] == "ready" and o["publish_at"] == i["publish_at"] for o in live): bad(f"the slot {t:%Y-%m-%d %H:%M} is taken twice")
         if new and (i["type"], t.weekday(), t.strftime("%H:%M")) not in SLOTS and (i["type"], t.strftime("%Y-%m-%dT%H:%M")) not in WARM_UP: bad(f"not a planned slot: {t}")
         if i["status"] == "ready" and S.blackout(t): bad(f"nothing is published then: {S.blackout(t)}")
@@ -84,7 +85,7 @@ def problems(queue, root=ROOT, cfg=None, plan=None):
             days = abs((when(o).date() - t.date()).days)
             if max(when(o), t).strftime("%Y-%m-%d") >= TRACKS_FROM and "ready" in (i["status"], o["status"]) and track_clash((i["type"], t, d["track"]), (o["type"], when(o), od.get("track"))): bad(f"track {d['track']} again too close to {o['id']}")
             if od.get("concept") == d["concept"] and days < SPACE["same_concept_days"]: bad(f"same concept as {o['id']}, less than {SPACE['same_concept_days']} days apart")
-            if o["type"] == i["type"] == "reel" and days == 0 and (od.get("template") == d["template"] or od.get("topic") == d["topic"] or abs(when(o) - t) < dt.timedelta(hours=SPACE["reels_hours"])):
+            if o["type"] == i["type"] == "reel" and days == 0 and (od.get("template") == d["template"] != "voice_story" or od.get("topic") == d["topic"] or abs(when(o) - t) < dt.timedelta(hours=SPACE["reels_hours"])):
                 bad(f"too close to {o['id']}: two reels a day need another template, another topic and {SPACE['reels_hours']} hours")
         if i["type"] == "reel":
             if not i.get("cover"): bad("a reel needs a cover")

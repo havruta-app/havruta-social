@@ -1,0 +1,5 @@
+{"id": "moed-b-gamble", "title": "מועד ב׳: [[משתלם?]]", "caption": "קיבלתם 76. ניגשים שוב? כתבו בתגובות. ההדגמה פתוחה, הקישור בביו.", "hashtags": ["סטודנטים"], "topics": ["moed_b"],
+ "chapters": [{"label": "פרק 1/3", "visual": "scene_1", "text": "קיבלתם שבעים ושש במועד א. ניגשים שוב או משחררים?"},
+  {"label": "פרק 2/3", "cue_phrase": "קודם כל בודקים", "visual": "scene_2", "text": "קודם כל בודקים בתקנון איזה ציון קובע."},
+  {"label": "הטוויסט", "cue_phrase": "ואז מגיע הממוצע", "visual": "scene_3", "text": "ואז מגיע הממוצע, ושם נקודות הזכות מחליטות."}],
+ "dna": {"source": "voice_story", "generation": 1, "track": "grades", "reel_archetype": "math_mythbuster", "hook_formula": "paradox_question", "visual_style": "ai_comic_3plus1", "product_tie_in": "last_4s_punchline", "cta_trigger": "comment_debate"}}

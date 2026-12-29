@@ -87,6 +87,7 @@ def kill(rows, now, old, cold=False):
         for r in posts:
             if r["type"] == kind:
                 for g in ("template", "topic"):
+                    if r["dna"].get("source") == "voice_story": continue  # Dor's format is never switched off by the machine
                     k = f"{g}:{r['dna'].get(g)}"
                     low[k] += r["score"] <= a; high[k] += r["score"] >= b
     for k, n in low.items():
@@ -137,10 +138,14 @@ def slots(queue, now, days=REFILL["days_ahead"]):
     """Free places of the calendar, from lead_hours ahead to days_ahead (config/studio.json, refill)."""
     taken = {(i["type"], C.when(i).strftime("%Y-%m-%dT%H:%M")) for i in queue["items"] if i["status"] not in C.S.DEAD}
     out, local = [], now.astimezone(C.S.TZ)
+    # Reels are Dor's Voice Stories first: the machine only makes them for the next days, and only when none is waiting.
+    pool = load("voice_ready.json")["items"] if (ROOT / "voice_ready.json").is_file() else []
+    until = local.replace(tzinfo=None) + dt.timedelta(days=load("config/voice.json")["buffer_days"])
     for n in range(days + 1):
         d = (local + dt.timedelta(days=n)).date()
         for kind, wd, h in C.SLOTS:
             at = f"{d}T{h}"
+            if kind == "reel" and (pool or dt.datetime.fromisoformat(at) > until): continue
             if wd == d.weekday() and str(d) >= C.FULL_FROM and not C.S.blackout(dt.datetime.fromisoformat(at).replace(tzinfo=C.S.TZ)) and (kind, at) not in taken and dt.datetime.fromisoformat(at) > local.replace(tzinfo=None) + dt.timedelta(hours=REFILL["lead_hours"]): out.append((kind, at))
     return sorted(out, key=lambda x: x[1])
 
@@ -216,7 +221,7 @@ def brief(st, queue, now):
         if not any(f"{k}:{w[k]}" in st["deprecated"] for k in ("template", "topic")): out.append(f"  {w['id']} {w['type']} score {w['score']:.0f}, {w['views']} views: {w['topic']} / {w['hook_type']}" + (f" / {w['template']}" if w["template"] in KNOWN["template"] else "") + (f" / {w['hook_formula']}" if w["hook_formula"] else ""))
     out.append("GENES, best first (value, mean score, times tried; 0 = never tried):")
     for k in ("template", "theme_skin", "has_live_clip", "hook_type", "hook_formula", "cta_trigger", "duration_bucket"):
-        t = [(v, x) for v, x in g[k].items() if not x.get("deprecated") and (k != "template" or v in KNOWN["template"])]
+        t = [(v, x) for v, x in g[k].items() if not x.get("deprecated") and v in KNOWN[k]]  # only what a refill can write  
         out.append(f"  {k}: " + ", ".join(f"{v} {x['mean']:.0f}/{x['n']}" for v, x in t[:7]))
     out.append("DEPRECATED (never use): " + (", ".join(st["deprecated"]) or "none"))
     if (ROOT / "algo/backlog.json").is_file(): out.append("BACKLOG, ready pieces in algo/backlog.json (copy one into batch_spec.json with `at`): " + ", ".join(f"{x['id']} ({x['track']}, {x['type']})" for x in load("algo/backlog.json")["items"] if x["id"] not in {i["id"] for i in queue["items"]} and C.S.usable(x)))
