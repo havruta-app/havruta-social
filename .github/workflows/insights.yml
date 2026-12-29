@@ -1,0 +1,36 @@
+name: Insights
+on:
+  schedule:
+    # Every 2 hours: a story can only be measured between 20 and 24 hours after publishing,
+    # and a run every 6 hours could miss that.
+    - cron: "22 */2 * * *"
+      timezone: "Asia/Jerusalem"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: insights
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: run
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GIT_PUSH: "1"
+        run: |
+          git config user.name "havruta-social bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python bot/insights.py
+      - if: always() && steps.run.outputs.failed != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.run.outputs.failed }}
+        run: |
+          printf 'הטוקן של אינסטגרם הפסיק לעבוד, אז הפרסום נעצר.\n\n```\n%s\n```\n\n**מה לעשות:** לכתוב ל-Claude "הטוקן הפסיק לעבוד". לא לשלוח טוקן.\n' "$FAILED" > /tmp/b.md
+          gh issue create -R "$GITHUB_REPOSITORY" -t "הטוקן של אינסטגרם הפסיק לעבוד" -F /tmp/b.md

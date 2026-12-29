@@ -1,4 +1,6 @@
 {
   "username": "havrutaapp",
-  "media_base": "https://havruta-app.github.io/havruta-social/"
+  "media_base": "https://havruta-app.github.io/havruta-social/",
+  "trial_reels": false,
+  "daily_reels": false
 }

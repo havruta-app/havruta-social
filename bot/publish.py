@@ -54,13 +54,13 @@ def pick(queue, ledger, now):
     return (fresh[0] if fresh else None), late
 
 
-def push(message):
-    """Commits queue and ledger. Local runs and tests (no GIT_PUSH) skip it."""
+def push(message, files=("queue.json", "published.json")):
+    """Commits the given files. Local runs and tests (no GIT_PUSH) skip it."""
     if os.environ.get("GIT_PUSH") != "1":
         return
     def git(*a):
         return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
-    git("add", "queue.json", "published.json")
+    git("add", *files)
     git("commit", "-m", message)
     for n in range(4):
         if git("push", "origin", "HEAD:main").returncode == 0:
@@ -172,6 +172,11 @@ def prepare(ig, item, base):
         p = {"media_type": "REELS", "video_url": urls[0], "caption": cap, "share_to_feed": "true"}
         if item.get("cover"):
             p["cover_url"] = base + item["cover"]
+        else:
+            p["thumb_offset"] = "1000"  # never the empty first frame
+        if item.get("dna", {}).get("is_trial_reel"):
+            del p["share_to_feed"]
+            p["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
         cid = container(ig, p)
     elif item["type"] == "story":
         cid = container(ig, {"media_type": "STORIES", "video_url" if urls[0].endswith(".mp4") else "image_url": urls[0]})
@@ -265,7 +270,7 @@ def main(now=None):
         push(f"Publishing {item['id']}")
         media_id = publish(ig, item, cid)
         item["status"] = "published"
-        ledger["items"].append({"id": item["id"], "type": item["type"], "media_id": media_id,
+        ledger["items"].append({"id": item["id"], "type": item["type"], "media_id": media_id, "dna": item.get("dna"),
                                 "published_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
         save(QUEUE, queue)
         save(LEDGER, ledger)

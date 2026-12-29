@@ -11,7 +11,19 @@
       "cover": "media/reel-01-intro.jpg",
       "caption": "כל מה שצריך להגיש במודל, במסך אחד.\n\nהגשות, הקלטות, ציונים ודף נוסחאות, בלי לקפוץ בין לשוניות. חינם, בקוד פתוח, והכול רץ אצלכם בדפדפן.\n\nרוצים לראות לפני שמחברים? יש הדגמה עם נתונים מומצאים. הקישור בביו 👀\n\n#סטודנטים #טכניון #מודל #לימודים",
       "status": "ready",
-      "source": "v01 (cut: first 2.2 s)"
+      "origin": "v01 (cut: first 2.2 s)",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "intro",
+        "pillar": "moodle_hub",
+        "hook_type": "demo_first",
+        "format_variant": "narrated",
+        "duration_sec": 20.8,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "story-01-find",
@@ -22,7 +34,19 @@
       ],
       "caption": "",
       "status": "published",
-      "source": "v10"
+      "origin": "v10",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "find",
+        "pillar": "moodle_hub",
+        "hook_type": "question",
+        "format_variant": "narrated",
+        "duration_sec": 21.2,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "reel-02-changed",
@@ -34,7 +58,19 @@
       "cover": "media/reel-02-changed.jpg",
       "caption": "המועד זז, הקובץ התחלף, ואתם גיליתם מחבר.\n\nחברותא משווה כל סנכרון לקודם, ומראה מה השתנה בקורסים: הגשה שנדחתה, פתרון שעלה, ציון שהתפרסם.\n\nנסו את ההדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #הגשות",
       "status": "ready",
-      "source": "v02 (cut: first 14.45 s)"
+      "origin": "v02 (cut: first 14.45 s)",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "changes",
+        "pillar": "moodle_hub",
+        "hook_type": "pain_statement",
+        "format_variant": "narrated",
+        "duration_sec": 14.5,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "carousel-01-zip",
@@ -56,29 +92,65 @@
       ],
       "caption": "18 קבצים בקורס. 18 לחיצות. או אחת.\n\nחברותא אורזת את קבצי הקורס ל-ZIP אחד, בתיקיות לפי היחידות במודל. קובץ לא נכנס? כתוב איזה ולמה.\n\nקבצים מעל 50 מגה-בייט, הקלטות וקישורים לא נכללים.\n\nנסו את ההדגמה, הקישור בביו 📁\n\n#סטודנטים #טכניון #מודל #חומרילימוד",
       "status": "ready",
-      "source": "ps06"
+      "origin": "ps06",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "zip",
+        "pillar": "moodle_hub",
+        "hook_type": "number_shock",
+        "format_variant": "static_slides",
+        "duration_sec": null,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
-      "id": "story-02-zip",
+      "id": "story-04-price",
       "type": "story",
       "publish_at": "2027-01-06T20:07:00+02:00",
       "media": [
-        "media/story-02-zip.mp4"
+        "media/story-04-price.mp4"
       ],
       "caption": "",
       "status": "ready",
-      "source": "vs04"
+      "origin": "vs10",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "zero_servers",
+        "pillar": "privacy",
+        "hook_type": "number_shock",
+        "format_variant": "narrated",
+        "duration_sec": 25.4,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
-      "id": "story-03-syllabus",
+      "id": "story-05-feed",
       "type": "story",
       "publish_at": "2027-01-07T13:07:00+02:00",
       "media": [
-        "media/story-03-syllabus.mp4"
+        "media/story-05-feed.mp4"
       ],
       "caption": "",
       "status": "ready",
-      "source": "v08"
+      "origin": "v11",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "group",
+        "pillar": "study_together",
+        "hook_type": "pain_statement",
+        "format_variant": "narrated",
+        "duration_sec": 20.0,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "reel-03-exam",
@@ -90,7 +162,19 @@
       "cover": "media/reel-03-exam.jpg",
       "caption": "״יש לי 90 בתרגילים. כמה אני צריך במבחן?״\n\nבוחרים ציון יעד, ומקבלים מספר. גם מבחן מגן וציון מינימלי נכנסים לחישוב. את הלמידה עצמה עוד לא הצלחנו לחסוך לכם.\n\nהציון הרשמי נקבע תמיד במערכת של המוסד.\n\nנסו בהדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #מבחנים #ציונים",
       "status": "ready",
-      "source": "vs02"
+      "origin": "vs02",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "exam_target",
+        "pillar": "grades",
+        "hook_type": "question",
+        "format_variant": "narrated",
+        "duration_sec": 25.4,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "reel-04-privacy",
@@ -102,18 +186,42 @@
       "cover": "media/reel-04-privacy.jpg",
       "caption": "כמה שרתים יש לנו? אפס.\n\nהציונים וההגשות נשמרים אצלכם בדפדפן, לא אצלנו. גיבוי? רק אם תרצו, לענן שלכם. והקוד פתוח, אז לא חייבים להאמין לנו.\n\nחברותא היא פרויקט עצמאי, ולא מוצר של מודל או של מוסד לימודים.\n\nהקישור בביו 🔒\n\n#סטודנטים #טכניון #מודל #פרטיות #קודפתוח",
       "status": "ready",
-      "source": "vs01"
+      "origin": "vs01",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "zero_servers",
+        "pillar": "privacy",
+        "hook_type": "number_shock",
+        "format_variant": "narrated",
+        "duration_sec": 24.3,
+        "cta_type": "bio_link",
+        "is_trial_reel": false
+      }
     },
     {
-      "id": "story-04-price",
+      "id": "story-02-zip",
       "type": "story",
       "publish_at": "2027-01-11T20:07:00+02:00",
       "media": [
-        "media/story-04-price.mp4"
+        "media/story-02-zip.mp4"
       ],
       "caption": "",
       "status": "ready",
-      "source": "vs10"
+      "origin": "vs04",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "zip",
+        "pillar": "moodle_hub",
+        "hook_type": "number_shock",
+        "format_variant": "narrated",
+        "duration_sec": 21.6,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "reel-05-split",
@@ -125,7 +233,19 @@
       "cover": "media/reel-05-split.jpg",
       "caption": "8 לשוניות פתוחות, ואף אחת מהן היא לא המצגת.\n\nבחברותא מפצלים את המסך: קורס בצד אחד, מחברת בצד השני. מסמנים משימה פה, והיא מתעדכנת שם.\n\nעובד במחשב ובטאבלט רחב. עוזר ה-AI שבסרטון צריך מפתח אישי משלכם.\n\nנסו את ההדגמה, הקישור בביו.\n\n#סטודנטים #טכניון #מודל #לימודים",
       "status": "ready",
-      "source": "vs11"
+      "origin": "vs11",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "split_screen",
+        "pillar": "student_pain",
+        "hook_type": "pain_statement",
+        "format_variant": "narrated",
+        "duration_sec": 21.8,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "carousel-02-group",
@@ -147,18 +267,42 @@
       ],
       "caption": "ללמוד יחד, כשכל אחד בבית אחר.\n\nקבוצה מוצפנת לקורס: דיון, לוח משותף, משימות וחדר חי. הלוח נשאר גם למחר. מי שהבטיח להביא סיכום, כבר פחות.\n\nנסו את ההדגמה, הקישור בביו ✏️\n\n#סטודנטים #טכניון #מודל #לומדיםביחד",
       "status": "ready",
-      "source": "ps09"
+      "origin": "ps09",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "group",
+        "pillar": "study_together",
+        "hook_type": "pain_statement",
+        "format_variant": "static_slides",
+        "duration_sec": null,
+        "cta_type": "bio_demo",
+        "is_trial_reel": false
+      }
     },
     {
-      "id": "story-05-feed",
+      "id": "story-03-syllabus",
       "type": "story",
       "publish_at": "2027-01-13T20:07:00+02:00",
       "media": [
-        "media/story-05-feed.mp4"
+        "media/story-03-syllabus.mp4"
       ],
       "caption": "",
       "status": "ready",
-      "source": "v11"
+      "origin": "v08",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "syllabus",
+        "pillar": "exam_prep",
+        "hook_type": "question",
+        "format_variant": "narrated",
+        "duration_sec": 21.4,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "story-06-miluim",
@@ -169,7 +313,19 @@
       ],
       "caption": "",
       "status": "ready",
-      "source": "v03"
+      "origin": "v03",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "miluim",
+        "pillar": "miluim",
+        "hook_type": "pain_statement",
+        "format_variant": "narrated",
+        "duration_sec": 26.4,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     },
     {
       "id": "reel-06-quiz",
@@ -181,7 +337,19 @@
       "cover": "media/reel-06-quiz.jpg",
       "caption": "״מישהו הכין שאלות למבחן?״ כן. פשוט תלחצו.\n\nמכינים קוויז בחברותא, שולחים קישור לקבוצה, והחברים עונים בלי חשבון ובלי מודל. השאלות נמצאות בתוך הקישור עצמו.\n\nהקישור לחברותא בביו.\n\n#סטודנטים #טכניון #מודל #מבחנים",
       "status": "ready",
-      "source": "vs09"
+      "origin": "vs09",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "quiz_link",
+        "pillar": "exam_prep",
+        "hook_type": "number_shock",
+        "format_variant": "narrated",
+        "duration_sec": 20.1,
+        "cta_type": "bio_link",
+        "is_trial_reel": false
+      }
     }
   ]
 }

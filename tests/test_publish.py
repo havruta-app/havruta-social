@@ -1,7 +1,7 @@
 import datetime as dt, json, os, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
-import publish as p, check_queue
+import publish as p, check_queue, insights, score
 
 T = dt.datetime(2027, 1, 3, 17, 10, tzinfo=dt.timezone.utc)  # 19:10 in Israel
 
@@ -69,6 +69,47 @@ class Run(unittest.TestCase):
     def test_token_is_redacted(s): s.assertEqual(p.redact("x SECRET y"), "x [token] y")
     def test_real_queue_meets_the_rules(s):
         root = check_queue.ROOT; s.assertEqual(check_queue.problems(json.loads((root / "queue.json").read_text())), [])
+
+    def test_reel_always_has_a_cover_and_trial_flag(s):
+        f = p.api = Fake(); it = s.item("a"); p.prepare("1", it, "u/"); s.assertEqual(f.calls[0][2]["thumb_offset"], "1000")
+        it.update(cover="c.jpg", dna={"is_trial_reel": True}); f = p.api = Fake(); p.prepare("1", it, "u/")
+        s.assertEqual(f.calls[0][2]["cover_url"], "u/c.jpg"); s.assertIn("MANUAL", f.calls[0][2]["trial_params"])
+    def test_same_concept_on_neighbouring_days_is_refused(s):
+        q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel"][:2]
+        b["dna"]["concept"] = a["dna"]["concept"]; b["publish_at"] = a["publish_at"]
+        s.assertTrue(any("same concept" in x for x in check_queue.problems(q)))
+
+
+class Insights(unittest.TestCase):
+    def setUp(s):
+        d = Path(tempfile.mkdtemp()); p.QUEUE, p.LEDGER, insights.METRICS = d / "q", d / "l", d / "m"
+        p.save(p.QUEUE, {"status": "active", "items": []}); p.save(insights.METRICS, {"snapshots": []})
+        at = (T - dt.timedelta(hours=21)).isoformat()
+        p.save(p.LEDGER, {"items": [dict(id="s", type="story", media_id="9", published_at=at), dict(id="r", type="reel", media_id="8", published_at=at)]})
+    def snaps(s): return [(x["id"], x["slot"]) for x in p.load(insights.METRICS)["snapshots"]]
+    def test_right_age_and_once(s):
+        insights.ask = lambda path, q: ({"data": [{"name": m, "values": [{"value": 7}]} for m in q["metric"].split(",")]}, None)
+        insights.main(T); insights.main(T); s.assertEqual(s.snaps(), [("s", "20h")])
+        insights.main(T + dt.timedelta(hours=52)); s.assertEqual(s.snaps()[-1], ("r", "72h"))
+    def test_one_missing_number_is_noted(s):
+        insights.ask = lambda path, q: (None, "bad") if "navigation" in q["metric"] else ({"data": [{"name": q["metric"], "values": [{"value": 1}]}]}, None)
+        s.assertEqual(insights.main(T), 0); x = p.load(insights.METRICS)["snapshots"][0]; s.assertEqual(list(x["unavailable"]), ["navigation"])
+    def test_only_a_dead_token_pauses(s):
+        def boom(e):
+            def f(*a): raise e("x")
+            return f
+        insights.ask = boom(insights.NoPermission); s.assertEqual(insights.main(T), 0); s.assertEqual(p.load(p.QUEUE)["status"], "active")
+        insights.ask = boom(insights.BadToken); s.assertEqual(insights.main(T), 1); s.assertEqual(p.load(p.QUEUE)["status"], "paused")
+
+
+class Score(unittest.TestCase):
+    def run_(s, *ms, type="reel"):
+        led = {"items": [dict(id=str(k), type=type, dna={"duration_sec": 20}) for k in range(len(ms))]}
+        return {r["id"]: r["fitness"] for r in score.score(led, {"snapshots": [dict(id=str(k), type=type, slot="72h", metrics=m) for k, m in enumerate(ms)]})}
+    def test_typical_is_50(s): s.assertEqual(s.run_(dict(views=100, reach=80, likes=4, ig_reels_avg_watch_time=9000)), {"0": 50.0})
+    def test_shares_beat_likes(s):
+        r = s.run_(dict(views=100, reach=80, shares=5), dict(views=100, reach=80, likes=5)); s.assertGreater(r["0"], r["1"])
+    def test_types_are_not_mixed_and_zero_is_safe(s): s.assertEqual(s.run_(dict(views=0, reach=0), type="carousel"), {"0": 50.0})
 
 
 if __name__ == "__main__":

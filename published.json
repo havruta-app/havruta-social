@@ -4,7 +4,19 @@
       "id": "story-01-find",
       "type": "story",
       "media_id": "18125988019976665",
-      "published_at": "2026-12-29T17:02:08+00:00"
+      "published_at": "2026-12-29T17:02:08+00:00",
+      "dna": {
+        "generation": 0,
+        "parent_id": null,
+        "source": "existing",
+        "concept": "find",
+        "pillar": "moodle_hub",
+        "hook_type": "question",
+        "format_variant": "narrated",
+        "duration_sec": 21.2,
+        "cta_type": "none",
+        "is_trial_reel": false
+      }
     }
   ]
 }
