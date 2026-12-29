@@ -1,0 +1,51 @@
+name: Publish
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+      timezone: "Asia/Jerusalem"
+  workflow_dispatch:
+    inputs:
+      test_item:
+        description: "Publish this one item for real, now (id from queue.json). Empty = a dry run."
+        default: ""
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # not the commit that started the run: the queue may have moved on
+      - id: run
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TEST_ITEM: ${{ inputs.test_item }}
+          # Real only when Dor turned publishing on, or asked for one named item by hand.
+          DRY_RUN: ${{ ((github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
+          GIT_PUSH: "1"
+        run: |
+          git config user.name "havruta-social bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python bot/publish.py
+      - if: always() && (steps.run.outputs.failed != '' || steps.run.outputs.late != '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.run.outputs.failed }}
+          LATE: ${{ steps.run.outputs.late }}
+          DRY: ${{ ((github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true') || inputs.test_item != '') && '0' || '1' }}
+        run: |
+          [ "$DRY" = 0 ] || exit 0
+          if [ -n "$FAILED" ]; then
+            printf 'הפרסום נעצר, ושום דבר לא יעלה עד שמתקנים.\n\n**מה קרה:**\n```\n%s\n```\n\n**מה לעשות:** לבדוק באינסטגרם אם הפריט עלה, ולכתוב ל-Claude "הפרסום נעצר". אין צורך לשלוח טוקן.\n' "$FAILED" > /tmp/b.md
+            gh issue create -R "$GITHUB_REPOSITORY" -t "הפרסום לאינסטגרם נעצר" -F /tmp/b.md
+          fi
+          if [ -n "$LATE" ]; then
+            printf 'הפריטים האלה איחרו ביותר מ-12 שעות ולא פורסמו:\n\n%s\n\nאין צורך לעשות כלום, שאר התור ממשיך.\n' "$LATE" > /tmp/l.md
+            gh issue create -R "$GITHUB_REPOSITORY" -t "פריטים שדולגו בגלל איחור" -F /tmp/l.md
+          fi
