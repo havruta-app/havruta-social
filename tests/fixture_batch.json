@@ -1,0 +1,7 @@
+{"generation": 1, "items": [
+ {"id": "g0-fixture-reel", "type": "reel", "at": "2027-06-01T12:37", "track": "study_tools", "template": "notification_panic", "theme_skin": "havruta_midnight", "audio_bed": "bed_urgent_tick", "topic": "cram_cards", "concept": "fixture", "hook_type": "panic_alert", "hook_formula": "deadline", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null,
+  "caption": "המבחן מחר, ונשארו שני נושאים.\n\nהקישור בביו.\n\n#סטודנטים",
+  "p": {"hook": "המבחן [[מחר ב-9:00]]", "clock": "21:36", "date": "יום שלישי, 1 ביוני", "every": 0.7, "alerts": [{"app": "clock", "title": "מבחן מחר, 9:00"}, {"app": "group", "title": "יעל: מי התחיל?"}, {"app": "mom", "title": "אכלת משהו?"}], "turn": "לא קוראים שוב. [[נבחנים.]]", "payoff": {"clip": "clip_flashcards", "title": "כרטיסייה, [[עד שיודעים]]"}, "cta": "הקישור בביו"}},
+ {"id": "g0-fixture-story", "type": "story", "at": "2027-06-01T21:07", "track": "study_tools", "template": "story", "theme_skin": "editorial_cream", "topic": "cram_cards", "concept": "fixture_story", "hook_type": "myth_bust", "hook_formula": "contrarian_flip", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null,
+  "p": {"kicker": "רגע לפני שבוע חדש", "title": "לקרוא שוב [[זה לא לזכור]]", "body": ["סגרו את הסיכום. מה נשאר בראש?"], "foot": "כרטיסיות חינם, הקישור בביו"}}
+]}

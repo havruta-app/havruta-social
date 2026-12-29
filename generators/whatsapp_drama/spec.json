@@ -1,0 +1,118 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "hook",
+  "group",
+  "members",
+  "time",
+  "msgs",
+  "payoff",
+  "cta"
+ ],
+ "properties": {
+  "hook": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 44,
+   "description": "on the sticker from the first frame, up to 8 words, [[marked]]"
+  },
+  "group": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 30
+  },
+  "members": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 44
+  },
+  "time": {
+   "type": "string",
+   "pattern": "^\\d\\d:\\d\\d$"
+  },
+  "msgs": {
+   "type": "array",
+   "minItems": 5,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "who": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+     },
+     "me": {
+      "const": true
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 58
+     },
+     "wait": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.6,
+      "description": "seconds before it, leave out unless a pause is the joke"
+     }
+    },
+    "oneOf": [
+     {
+      "required": [
+       "who"
+      ]
+     },
+     {
+      "required": [
+       "me"
+      ]
+     }
+    ]
+   }
+  },
+  "payoff": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title"
+   ],
+   "properties": {
+    "clip": {
+     "$ref": "#/$defs/clip"
+    },
+    "screen": {
+     "$ref": "#/$defs/screen"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 44,
+     "description": "what the phone shows, [[marked]]"
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "clip"
+     ]
+    },
+    {
+     "required": [
+      "screen"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 34
+  }
+ }
+}

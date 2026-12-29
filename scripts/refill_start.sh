@@ -12,5 +12,6 @@ print("HEALTH queue:", q["status"], "| skipped late:", ", ".join(late[-5:]) or "
 P
 echo "HEALTH open issues: $(gh api "$R/issues?state=open&per_page=5" --jq '[.[]|.title]|join("; ")' || echo unknown)"
 for w in publish insights; do echo "HEALTH $w: $(gh api "$R/actions/workflows/$w.yml/runs?per_page=1&event=schedule" --jq 'if .total_count==0 then "never ran on schedule" else .workflow_runs[0]|"\(.created_at) \(.conclusion)" end' || echo unknown)"; done
+node scripts/build_schema.mjs >/dev/null
 python3 algo/analyze.py --cycle
 cat algo/next_batch_brief.txt

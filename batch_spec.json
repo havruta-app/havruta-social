@@ -1,46 +1,1394 @@
 {
- "generation": 2,
- "learned": ["Five tracks run side by side (15 reels in the queue, 3 per track). No track is preferred and no topic is killed until each has 3 reels measured at +72h."],
+ "generation": 3,
+ "learned": [
+  "The old look was one template in many colours; this batch tests four skins, live clips and music beds on the same ideas."
+ ],
+ "drop": [
+  "g1-cc-excel",
+  "g1-st-recall"
+ ],
  "items": [
-  {"id": "g2-wa-sheet", "type": "reel", "at": "2026-12-31T19:37", "track": "study_tools", "template": "whatsapp_drama", "topic": "cheat_sheet", "concept": "cheat_sheet", "hook_type": "relatable_pov", "hook_formula": "cold_open_demo", "cta_trigger": "share_to_group", "source": "wildcard", "parent_id": null,
+  {
+   "id": "g2-wa-sheet",
+   "type": "reel",
+   "at": "2026-12-31T19:37",
+   "track": "study_tools",
+   "template": "whatsapp_drama",
+   "topic": "cheat_sheet",
+   "concept": "cheat_sheet",
+   "hook_type": "relatable_pov",
+   "hook_formula": "cold_open_demo",
+   "cta_trigger": "share_to_group",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "organic_ios_dark",
+   "audio_bed": "bed_clean_groove",
    "caption": "דף נוסחאות אחד, 13 שבועות של חומר. מי מוותר על מה?\n\nמסמנים פתקים, בוחרים 2 עד 4 עמודות וגודל גופן, ומדפיסים. לפני זה תבדקו מה מותר להכניס אצלכם.\n\nשלחו לקבוצה של הקורס. ההדגמה פתוחה, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #דףנוסחאות #אוניברסיטה #מכללה",
-   "p": {"group": "דף נוסחאות, דף אחד!!", "members": "שירה, איתי ועוד 48", "time": "19:20", "msgs": [{"who": "שירה", "text": "המבחן ביום ראשון. מותר רק דף נוסחאות אחד"}, {"who": "איתי", "text": "אחד מה? צד אחד?"}, {"who": "שירה", "text": "דף אחד למבחן, זהו"}, {"who": "איתי", "text": "אז גופן 4"}, {"me": true, "text": "ומי יקרא את זה במבחן?"}, {"who": "איתי", "text": "אף אחד. אבל זה ייכנס"}], "payoff": {"screen": "sheet", "title": "עד 4 עמודות, ומדפיסים"}}},
-  {"id": "g2-db-quota", "type": "reel", "at": "2027-01-01T11:07", "track": "moodle_chaos", "template": "debate_math_shock", "topic": "submission_quota", "concept": "skip_assignments", "hook_type": "question_debate", "hook_formula": "verbatim_question", "cta_trigger": "comment_number", "source": "wildcard", "parent_id": null,
-   "caption": "כמה תרגילים עוד אפשר לא להגיש? השאלה שכולם שואלים בשבוע 9.\n\nחובה 8 מתוך 10: דילגתם על 2, נגמר התקציב. הכלל כתוב בסילבוס שלכם.\n\nכתבו בתגובות על כמה כבר דילגתם. ההדגמה פתוחה, הקישור בביו.\n\n#סטודנטים #תרגיליבית #אוניברסיטה #מכללה #סמסטר",
-   "p": {"palette": 1, "beats": [{"big": "על כמה תרגילים אפשר לדלג?", "tag": "שבוע 9", "for": 1.8}, {"big": "חובה 8 מתוך 10", "small": "ככה כתוב בסילבוס", "for": 1.6}, {"big": "דילגתם על 2?", "small": "נגמר התקציב", "for": 2}], "bars": {"title": "10 תרגילים בסמסטר", "note": "בדקו מה כתוב אצלכם", "items": [["חובה להגיש", "8", "plain"], ["אפשר לדלג", "10-8", "good"]]}, "end": {"big": "על כמה דילגתם?", "small": "כתבו מספר בתגובות"}}},
-  {"id": "g2-cc-free", "type": "reel", "at": "2027-01-02T20:37", "track": "israeli_student", "template": "chaos_vs_calm", "topic": "free_windows", "concept": "free_windows", "hook_type": "relatable_pov", "hook_formula": "verbatim_question", "cta_trigger": "share_to_group", "source": "wildcard", "parent_id": null,
+   "p": {
+    "group": "דף נוסחאות, דף אחד!!",
+    "members": "שירה, איתי ועוד 48",
+    "time": "19:20",
+    "msgs": [
+     {
+      "who": "שירה",
+      "text": "המבחן ביום ראשון. מותר רק דף נוסחאות אחד"
+     },
+     {
+      "who": "איתי",
+      "text": "אחד מה? צד אחד?"
+     },
+     {
+      "who": "שירה",
+      "text": "דף אחד למבחן, זהו"
+     },
+     {
+      "who": "איתי",
+      "text": "אז גופן 4"
+     },
+     {
+      "me": true,
+      "text": "ומי יקרא את זה במבחן?"
+     },
+     {
+      "who": "איתי",
+      "text": "אף אחד. אבל זה ייכנס"
+     }
+    ],
+    "hook": "דף נוסחאות אחד. [[מה נכנס?]]",
+    "payoff": {
+     "screen": "sheet",
+     "title": "עד [[4 עמודות]], ומדפיסים"
+    },
+    "cta": "תשלחו לקבוצה של הקורס"
+   }
+  },
+  {
+   "id": "g2-st-room",
+   "type": "story",
+   "at": "2026-12-31T21:07",
+   "track": "community_privacy",
+   "template": "story",
+   "topic": "study_room",
+   "concept": "room_timer",
+   "hook_type": "relatable_pov",
+   "hook_formula": "if_this",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "p": {
+    "kicker": "לומדים לבד בבית?",
+    "title": "טיימר אחד לכל החברים",
+    "body": [
+     "מישהו מתחיל, ואצל כולם רץ אותו פומודורו."
+    ],
+    "foot": "חדר לימוד בדפדפן, הקישור בביו",
+    "icon": "clock"
+   }
+  },
+  {
+   "id": "g1-ed-4hours",
+   "type": "carousel",
+   "at": "2027-01-01T09:07",
+   "track": "study_tools",
+   "template": "editorial_guide",
+   "topic": "exam_night_panic",
+   "concept": "four_hours",
+   "hook_type": "number_shock",
+   "hook_formula": "if_this",
+   "cta_trigger": "save_for_finals",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "caption": "המבחן מחר ונשארו 4 שעות? אי אפשר ללמוד הכול, אז בוחרים.\n\nשמרו עכשיו. ב-22:00 בלילה לא תמצאו את זה.\n\nכלים חינם לתקופת מבחנים: הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #טיפיםללמידה",
+   "p": {
+    "series": "מדריך הישרדות לסטודנט",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "המבחן מחר. יש לכם [[4 שעות]].",
+      "sub": "תוכנית שאפשר לעמוד בה, גם אם לא פתחתם כלום",
+      "icon": "clock"
+     },
+     {
+      "kind": "table",
+      "title": "חלוקת הזמן",
+      "rows": [
+       [
+        "זמן",
+        "מה עושים"
+       ],
+       [
+        "חצי שעה",
+        "עוברים על מבחן ישן ומסמנים נושאים שחוזרים"
+       ],
+       [
+        "שעה וחצי",
+        "3 הנושאים שחזרו הכי הרבה"
+       ],
+       [
+        "רבע שעה",
+        "הפסקה. באמת."
+       ],
+       [
+        "שעה",
+        "פותרים מבחן ישן, בלי פתרון ליד"
+       ],
+       [
+        "45 דקות",
+        "רק הטעויות ודף הנוסחאות"
+       ]
+      ]
+     },
+     {
+      "kind": "list",
+      "title": "מה [[לא]] עושים הלילה",
+      "items": [
+       [
+        "נושא חדש מאפס בחצות",
+        "עדיף לחזק מה שאתם כמעט יודעים"
+       ],
+       [
+        "כותבים סיכום יפה",
+        "זה מרגיע, אבל זו לא חזרה"
+       ],
+       [
+        "קוראים את הקבוצה של הקורס",
+        "שם כולם או יודעים הכול או נכנסים לפאניקה"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "title": "הטריק: [[שאלה במקום סיכום]]",
+      "body": [
+       "סגרו את המחברת וכתבו מהראש: מה התנאי? מה הנוסחה? מתי זה לא עובד?",
+       "מה שלא נזכרתם בו הוא בדיוק מה שצריך לחזור עליו."
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "קיצור דרך: [[לתרגל מהחומר שלכם]]",
+      "sub": "כרטיסיות מהפתקים שלכם, חינם. לבוחן אוטומטי מהקבצים צריך מפתח AI אישי.",
+      "clip": "clip_flashcards"
+     },
+     {
+      "kind": "text",
+      "title": "ועכשיו: [[שמירה, ולישון]]",
+      "body": [
+       "גם שינה היא חלק מהתוכנית.",
+       "ההדגמה של חברותא חינם, בלי להתחבר."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-db-quota",
+   "type": "reel",
+   "at": "2027-01-01T11:07",
+   "track": "moodle_chaos",
+   "template": "debate_math_shock",
+   "topic": "submission_quota",
+   "concept": "skip_assignments",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "comment_number",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "kinetic_contrast",
+   "audio_bed": "bed_clean_groove",
+   "caption": "כמה תרגילים עוד אפשר לא להגיש? השאלה שכולם שואלים בשבוע 9.\n\nחובה 8 מתוך 10: דילגתם על 2, נגמר התקציב. הכלל כתוב בסילבוס שלכם.\n\nכתבו בתגובות על כמה כבר דילגתם. החיבור למודל נבדק בטכניון ובאוניברסיטת חיפה. ההדגמה פתוחה, הקישור בביו.\n\n#סטודנטים #תרגיליבית #אוניברסיטה #מכללה #סמסטר",
+   "p": {
+    "beats": [
+     {
+      "big": "על כמה תרגילים אפשר [[לדלג?]]",
+      "tag": "שבוע 9"
+     },
+     {
+      "big": "חובה [[8 מתוך 10]]",
+      "small": "ככה כתוב בסילבוס"
+     },
+     {
+      "big": "דילגתם על 2?",
+      "small": "נגמר התקציב"
+     }
+    ],
+    "clip": "clip_quota",
+    "shot_title": "רושמים את הכלל, [[ורואים]]",
+    "end": {
+     "big": "על כמה [[דילגתם?]]",
+     "reply": "2. אולי 3",
+     "small": "כתבו מספר בתגובות"
+    }
+   }
+  },
+  {
+   "id": "g1-st-friday",
+   "type": "story",
+   "at": "2027-01-01T12:37",
+   "track": "israeli_student",
+   "template": "story",
+   "topic": "student_humor",
+   "concept": "friday",
+   "hook_type": "relatable_pov",
+   "hook_formula": "permission",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "p": {
+    "kicker": "יום שישי",
+    "title": "מותר לא ללמוד היום",
+    "body": [
+     "התרגיל יהיה שם גם ביום ראשון.",
+     "לצערנו."
+    ],
+    "foot": "שבת שלום",
+    "icon": "heart"
+   }
+  },
+  {
+   "id": "g2-cc-free",
+   "type": "reel",
+   "at": "2027-01-02T20:37",
+   "track": "israeli_student",
+   "template": "chaos_vs_calm",
+   "topic": "free_windows",
+   "concept": "free_windows",
+   "hook_type": "relatable_pov",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "share_to_group",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "audio_bed": "bed_urgent_tick",
    "caption": "ההגשה מחר ב-23:55, ועוד לא מצאתם שעה להיפגש? 47 הודעות על ״מתי כולם יכולים״.\n\nכל אחד שולח קישור עם השעות הפנויות שלו, ורואים את השעות של כולם יחד. בקישור אין שמות קורסים ואין ציונים.\n\nשלחו לקבוצה של הפרויקט. הקישור בביו.\n\n#סטודנטים #עבודהבקבוצה #אוניברסיטה #מכללה #פרויקט",
-   "p": {"hook": "ההגשה מחר. מתי כולם יכולים?", "every": 0.9, "shift": 1, "cta": "שלחו לקבוצת הפרויקט", "cuts": [{"kind": "chat", "label": "יום א׳", "items": ["מישהו יכול בשלישי?", "רק אחרי 16:00", "יש לי מעבדה", "אז רביעי?"]}, {"kind": "sheet", "label": "מישהו פתח טבלה", "rows": [["מי", "שלישי", "רביעי"], ["מאיה", "אולי", "לא"], ["עומר", "כן?", "אולי"], ["נועה", "", ""]]}, {"kind": "chat", "label": "יום ה׳", "items": ["אז מה סגרנו?", "לא סגרנו", "מי זה נועה", "ההגשה מחר"]}], "calm": [{"screen": "free", "title": "ירוק: כולם פנויים"}]}},
-  {"id": "g2-np-cram", "type": "reel", "at": "2027-01-04T12:37", "track": "study_tools", "template": "notification_panic", "topic": "cram_cards", "concept": "cram_mode", "hook_type": "panic_alert", "hook_formula": "deadline", "cta_trigger": "save_for_finals", "source": "wildcard", "parent_id": null,
+   "p": {
+    "hook": "ההגשה מחר. [[מתי כולם יכולים?]]",
+    "cuts": [
+     {
+      "kind": "chat",
+      "label": "יום א׳",
+      "items": [
+       "מישהו יכול בשלישי?",
+       "רק אחרי 16:00",
+       "יש לי מעבדה",
+       "אז רביעי?"
+      ]
+     },
+     {
+      "kind": "sheet",
+      "label": "מישהו פתח טבלה",
+      "rows": [
+       [
+        "מי",
+        "שלישי",
+        "רביעי"
+       ],
+       [
+        "מאיה",
+        "אולי",
+        "לא"
+       ],
+       [
+        "עומר",
+        "כן?",
+        "אולי"
+       ],
+       [
+        "נועה",
+        "",
+        ""
+       ]
+      ],
+      "head": "מתי_כולם_יכולים.xlsx"
+     },
+     {
+      "kind": "chat",
+      "label": "יום ה׳",
+      "items": [
+       "אז מה סגרנו?",
+       "לא סגרנו",
+       "מי זה נועה",
+       "ההגשה מחר"
+      ]
+     }
+    ],
+    "calm": [
+     {
+      "clip": "clip_free",
+      "title": "מסמנים שעות, [[שולחים קישור]]"
+     }
+    ],
+    "cta": "שלחו לקבוצת הפרויקט"
+   }
+  },
+  {
+   "id": "g3-st-pen",
+   "type": "story",
+   "at": "2027-01-02T21:37",
+   "track": "study_tools",
+   "template": "story",
+   "topic": "pdf_notes",
+   "concept": "pen_on_pdf",
+   "hook_type": "relatable_pov",
+   "hook_formula": "reveal",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "p": {
+    "kicker": "בגרסה הבאה",
+    "title": "לסמן בעט [[על ה-PDF עצמו]]",
+    "clip": "clip_notebooks",
+    "foot": "ובינתיים, ההדגמה בביו"
+   }
+  },
+  {
+   "id": "g1-db-server",
+   "type": "reel",
+   "at": "2027-01-03T12:37",
+   "track": "community_privacy",
+   "template": "debate_math_shock",
+   "topic": "zero_server",
+   "concept": "zero_server",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "link_in_bio",
+   "source": "mutation",
+   "parent_id": "old-525606",
+   "theme_skin": "havruta_midnight",
+   "audio_bed": "bed_chill_pulse",
+   "caption": "מי עוד רואה את הציונים שלכם? שאלה טובה לכל אתר חינמי, גם לנו.\n\nאין לחברותא שרת. הציונים נשמרים בדפדפן שלכם, והקוד פתוח וכל אחד יכול לקרוא אותו.\n\nההדגמה עובדת בלי להתחבר לכלום. הקישור בביו.\n\n#סטודנטים #פרטיות #קודפתוח #אוניברסיטה #מכללה",
+   "p": {
+    "beats": [
+     {
+      "big": "מי עוד רואה את [[הציונים שלכם?]]"
+     },
+     {
+      "big": "אין לנו [[שרת]]",
+      "small": "נשמע מוזר, אבל זה כל הסיפור"
+     },
+     {
+      "big": "הציונים נשארים [[אצלכם]]",
+      "small": "בדפדפן שלכם, לא אצלנו"
+     },
+     {
+      "big": "הקוד [[פתוח]]",
+      "small": "לכו תבדקו אותנו"
+     }
+    ],
+    "screen": "gpa",
+    "shot_title": "הממוצע שלכם, [[במכשיר שלכם]]",
+    "end": {
+     "big": "בדקו [[בעצמכם]]",
+     "small": "הקישור בביו"
+    }
+   }
+  },
+  {
+   "id": "g1-ed-miluim",
+   "type": "carousel",
+   "at": "2027-01-03T16:07",
+   "track": "israeli_student",
+   "template": "editorial_guide",
+   "topic": "miluim",
+   "concept": "miluim",
+   "hook_type": "before_after",
+   "hook_formula": "callout",
+   "cta_trigger": "share_to_group",
+   "source": "mutation",
+   "parent_id": "old-959543",
+   "theme_skin": "havruta_midnight",
+   "caption": "חוזרים ממילואים לאמצע הסמסטר, והקורס המשיך בלעדיכם. צ׳ק ליסט לשבוע הראשון.\n\nשלחו למי שחוזר עכשיו. זה יחסוך לו ערב של בירורים.\n\nההדגמה של חברותא פתוחה לכולם, הקישור בביו.\n\n#סטודנטים #מילואים #אוניברסיטה #מכללה #מילואימניקים",
+   "p": {
+    "series": "מדריך הישרדות לסטודנט",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "חזרתם ממילואים. [[הסמסטר לא חיכה.]]",
+      "sub": "צ׳ק ליסט לשבוע הראשון",
+      "icon": "check"
+     },
+     {
+      "kind": "list",
+      "title": "יום ראשון: [[ניירת]]",
+      "items": [
+       [
+        "אישור על ימי השירות",
+        "קובץ אחד, במקום שמוצאים מהטלפון"
+       ],
+       [
+        "מי מטפל במילואים אצלכם",
+        "דקאנט, מזכירות או רכז/ת. שואלים מה מגיע לכם"
+       ],
+       [
+        "הכול בכתב",
+        "גם אם סיכמתם בטלפון, שולחים מייל קצר"
+       ]
+      ]
+     },
+     {
+      "kind": "list",
+      "title": "יום שני: [[מה פספסתי]]",
+      "items": [
+       [
+        "רשימת שיעורים לפי תאריכים",
+        "לא ״בערך שבועיים״"
+       ],
+       [
+        "מה הוקלט ומה לא",
+        "למה שלא הוקלט מבקשים סיכום מחבר"
+       ],
+       [
+        "הגשות שעברו",
+        "מייל אחד לכל קורס, עם תאריך חדש שאתם מציעים"
+       ]
+      ]
+     },
+     {
+      "kind": "list",
+      "title": "השבוע: [[מה קודם]]",
+      "items": [
+       [
+        "קודם מה שיש לו תאריך",
+        "הגשות ובחנים לפני השלמת הרצאות"
+       ],
+       [
+        "שיעור חדש לפני ישן",
+        "כדי שהפער לא ימשיך לגדול"
+       ],
+       [
+        "יום אחד בלי לימודים",
+        "גם זה בתוכנית"
+       ]
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "קיצור דרך: [[תאריכים, ורשימה]]",
+      "sub": "מזינים את תאריכי השירות ורואים אילו שיעורים ומטלות נפגעו. התאריכים נשארים במכשיר.",
+      "clip": "clip_miluim"
+     },
+     {
+      "kind": "text",
+      "title": "שלחו למי ש[[חוזר עכשיו]]",
+      "body": [
+       "חברותא: חינם, קוד פתוח, ואפשר לנסות הדגמה בלי להתחבר."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "g3-lc-85",
+   "type": "reel",
+   "at": "2027-01-03T19:37",
+   "track": "grades",
+   "template": "live_calculator_twist",
+   "topic": "exam_grade",
+   "concept": "need_on_exam",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "comment_number",
+   "source": "mutation",
+   "parent_id": "old-272503",
+   "theme_skin": "kinetic_contrast",
+   "audio_bed": "bed_urgent_tick",
+   "caption": "כמה צריך במבחן כדי לסיים עם 85? רוב האנשים מנחשים נמוך מדי.\n\nתרגילים 20% עם 90, מבחן 80%: צריך 83.8. ואם התרגילים יצאו 60, כבר צריך 91.3.\n\nכתבו בתגובות מה ניחשתם. המחשבון חינם ובלי הרשמה, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ציונים",
+   "p": {
+    "question": "רוצים לסיים עם [[85.]] כמה צריך במבחן?",
+    "given": [
+     [
+      "תרגילים 20%",
+      "90"
+     ],
+     [
+      "מבחן 80%",
+      "?"
+     ]
+    ],
+    "guesses": [
+     "80",
+     "84",
+     "89"
+    ],
+    "screen": "exam:20:90:85",
+    "answer": "צריך [[83.8]]",
+    "twist": "ועם 60 בתרגילים? [[91.3]]",
+    "cta": "כתבו כמה ניחשתם"
+   }
+  },
+  {
+   "id": "g1-st-changes",
+   "type": "story",
+   "at": "2027-01-03T21:07",
+   "track": "moodle_chaos",
+   "template": "story",
+   "topic": "moodle_pain",
+   "concept": "changes",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "organic_ios_dark",
+   "p": {
+    "kicker": "מודל, בשקט בשקט",
+    "title": "דחו לכם הגשה. [[ראיתם?]]",
+    "foot": "מה השתנה, במקום אחד. הקישור בביו",
+    "clip": "clip_moodle_diff"
+   }
+  },
+  {
+   "id": "g2-np-cram",
+   "type": "reel",
+   "at": "2027-01-04T12:37",
+   "track": "study_tools",
+   "template": "notification_panic",
+   "topic": "cram_cards",
+   "concept": "cram_mode",
+   "hook_type": "panic_alert",
+   "hook_formula": "deadline",
+   "cta_trigger": "save_for_finals",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "audio_bed": "bed_urgent_tick",
    "caption": "המבחן מחר ב-9:00, ועכשיו כבר לא קוראים את הכול מהתחלה.\n\nמצב ״המבחן מחר״ חוזר על כל כרטיסייה עד שידעתם אותה פעם אחת. הכרטיסיות שלכם, בלי לשנות את החזרות הרגילות.\n\nשמרו ללילה שלפני. הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #כרטיסיות #אוניברסיטה #מכללה",
-   "p": {"clock": "21:36", "date": "יום שני, 4 בינואר", "theme": 3, "hook": "המבחן מחר ב-9:00", "alerts": [{"app": "clock", "title": "מבחן מחר, 9:00", "text": "מבני נתונים"}, {"app": "group", "title": "יעל: מי זוכר מה זה AVL?"}, {"app": "group", "title": "תומר: זה חברת תוכנה?"}, {"app": "mom", "title": "אכלת משהו?"}], "turn": "לא קוראים שוב. נבחנים.", "payoff": {"screen": "cram", "title": "כל כרטיסייה, עד שיודעים"}, "cta": "שמרו ללילה שלפני המבחן"}},
-  {"id": "g2-wa-appeal", "type": "reel", "at": "2027-01-05T12:37", "track": "israeli_student", "template": "whatsapp_drama", "topic": "appeal", "concept": "appeal_letter", "hook_type": "question_debate", "hook_formula": "verbatim_question", "cta_trigger": "tag_friend", "source": "wildcard", "parent_id": null,
+   "p": {
+    "clock": "21:36",
+    "date": "יום שני, 4 בינואר",
+    "wallpaper": "purple",
+    "hook": "המבחן [[מחר ב-9:00]]",
+    "alerts": [
+     {
+      "app": "clock",
+      "title": "מבחן מחר, 9:00",
+      "text": "מבני נתונים"
+     },
+     {
+      "app": "group",
+      "title": "יעל: מי זוכר מה זה AVL?"
+     },
+     {
+      "app": "group",
+      "title": "תומר: זה חברת תוכנה?"
+     },
+     {
+      "app": "mom",
+      "title": "אכלת משהו?"
+     }
+    ],
+    "turn": "לא קוראים שוב. [[נבחנים.]]",
+    "payoff": {
+     "clip": "clip_flashcards",
+     "title": "כרטיסייה, [[עד שיודעים]]"
+    },
+    "cta": "שמרו ללילה שלפני המבחן"
+   }
+  },
+  {
+   "id": "g1-ed-traps",
+   "type": "carousel",
+   "at": "2027-01-04T16:07",
+   "track": "grades",
+   "template": "editorial_guide",
+   "topic": "exam_grade",
+   "concept": "grade_traps",
+   "hook_type": "myth_bust",
+   "hook_formula": "nobody_tells_you",
+   "cta_trigger": "save_for_finals",
+   "source": "mutation",
+   "parent_id": "old-425630",
+   "theme_skin": "editorial_cream",
+   "caption": "אפשר לקבל 58 משוקלל ולהיכשל. כן, באמת. שקופית 3.\n\nשמרו לפני שפותחים את הסילבוס. ומי שכבר נפל באחת מהן, ספרו בתגובות באיזו.\n\nמחשבון ציון סופי חינם: הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ציונים",
+   "p": {
+    "series": "מדריך הישרדות לסטודנט",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "4 מלכודות ב[[ציון הסופי]]",
+      "sub": "כולן כתובות בסילבוס. בעמוד שאף אחד לא קורא.",
+      "icon": "warn"
+     },
+     {
+      "kind": "list",
+      "title": "מגן או תקף?",
+      "items": [
+       [
+        "[[מגן]] נספר רק אם הוא עוזר",
+        "קיבלתם 65 באמצע ו-80 במבחן? הוא פשוט לא נספר"
+       ],
+       [
+        "[[תקף]] נספר תמיד",
+        "גם אם הוא מוריד. בדקו מה כתוב אצלכם לפני שמוותרים על בוחן"
+       ]
+      ]
+     },
+     {
+      "kind": "table",
+      "title": "עברתם בממוצע. [[ונכשלתם.]]",
+      "rows": [
+       [
+        "רכיב",
+        "משקל",
+        "ציון"
+       ],
+       [
+        "תרגילים",
+        "20%",
+        "90"
+       ],
+       [
+        "מבחן",
+        "80%",
+        "50"
+       ],
+       [
+        "משוקלל",
+        "",
+        "58"
+       ]
+      ],
+      "foot": "אם צריך לפחות 55 במבחן עצמו כדי לעבור, ה-58 לא יעזור."
+     },
+     {
+      "kind": "list",
+      "title": "עוד שתיים שכואבות",
+      "marks": [
+       "3",
+       "4"
+      ],
+      "items": [
+       [
+        "10 נקודות הן לא 10 נקודות",
+        "בתרגילים (20%) הן שוות 2 בסופי. במבחן (80%) הן שוות 8"
+       ],
+       [
+        "מועד ב׳ יכול גם להוריד",
+        "יש מוסדות שבהם הציון האחרון קובע. קוראים את התקנון לפני שנרשמים"
+       ]
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "קיצור דרך: [[ממלאים ורואים]]",
+      "sub": "מגן, תקף וציון מינימום כבר בחישוב. חינם ובלי הרשמה.",
+      "screen": "exam:20:90:85"
+     },
+     {
+      "kind": "text",
+      "title": "שמרו ל[[לילה שבו תחשבו]] את זה ידנית",
+      "body": [
+       "כתבו בתגובות: איזו מלכודת כבר תפסה אתכם?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "g1-cc-files",
+   "type": "reel",
+   "at": "2027-01-04T19:37",
+   "track": "moodle_chaos",
+   "template": "chaos_vs_calm",
+   "topic": "moodle_pain",
+   "concept": "download_all",
+   "hook_type": "relatable_pov",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "kinetic_contrast",
+   "audio_bed": "bed_clean_groove",
+   "caption": "סופי_באמת_2.pdf. כולנו היינו שם.\n\nכל הקבצים של קורס מהמודל, בקובץ ZIP אחד, מסודרים בתיקיות לפי יחידות.\nהחיבור למודל נבדק בטכניון ובאוניברסיטת חיפה. את ההדגמה אפשר לנסות מכל מקום, בלי להתחבר. הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #מודל",
+   "p": {
+    "hook": "מחר לומדים. [[איפה החומר?]]",
+    "cuts": [
+     {
+      "kind": "files",
+      "label": "איזה מהם הסופי?",
+      "items": [
+       "הרצאה_3.pdf",
+       "הרצאה_3_סופי.pdf",
+       "הרצאה_3_סופי_באמת.pdf",
+       "הרצאה_3_סופי_באמת_2.pdf"
+      ]
+     },
+     {
+      "kind": "old",
+      "label": "עוד פעם?!",
+      "head": "הודעת מערכת",
+      "text": "החיבור פג תוקף. נא להתחבר מחדש.",
+      "btn": "אישור"
+     },
+     {
+      "kind": "chat",
+      "label": "בקבוצה:",
+      "items": [
+       "למישהו יש סיכום?",
+       "+1",
+       "+1",
+       "גם אני צריך"
+      ]
+     },
+     {
+      "kind": "files",
+      "label": "ועוד 14 כאלה",
+      "items": [
+       "תרגול (1).pdf",
+       "תרגול (1) (1).pdf",
+       "document.pdf",
+       "document (7).pdf"
+      ]
+     }
+    ],
+    "calm": [
+     {
+      "clip": "clip_course_files",
+      "title": "18 קבצים. [[ZIP אחד.]]"
+     }
+    ],
+    "cta": "נסו את ההדגמה, הקישור בביו"
+   }
+  },
+  {
+   "id": "g2-st-code",
+   "type": "story",
+   "at": "2027-01-04T21:07",
+   "track": "community_privacy",
+   "template": "story",
+   "topic": "zero_server",
+   "concept": "open_code",
+   "hook_type": "question_debate",
+   "hook_formula": "objection",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "kinetic_contrast",
+   "p": {
+    "kicker": "שאלה שכדאי לשאול",
+    "title": "״לאן הולכים [[הציונים שלי?]]״",
+    "body": [
+     "אצלנו: לשום מקום. הם נשארים בדפדפן שלכם.",
+     "הקוד פתוח, אפשר לבדוק."
+    ],
+    "foot": "חברותא, הקישור בביו",
+    "icon": "lock"
+   }
+  },
+  {
+   "id": "g2-wa-appeal",
+   "type": "reel",
+   "at": "2027-01-05T12:37",
+   "track": "israeli_student",
+   "template": "whatsapp_drama",
+   "topic": "appeal",
+   "concept": "appeal_letter",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "tag_friend",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "audio_bed": "bed_chill_pulse",
    "caption": "הורידו לכם 5 נקודות במבחן, והפתרון נכון בדרך אחרת. מערערים?\n\nממלאים סעיף, ניקוד ונימוק, ומקבלים נוסח מנומס שאפשר לערוך ולהעתיק. את מועד הערעור תבדקו בתקנון.\n\nתייגו את מי שמוותר מראש. הקישור בביו.\n\n#סטודנטים #ערעור #ציונים #אוניברסיטה #מכללה",
-   "p": {"group": "ערעורים, רק ברוגע", "members": "רוני, אלון ועוד 31", "time": "13:08", "msgs": [{"who": "רוני", "text": "הורידו לי 5 נקודות בשאלה 3. מערערים?"}, {"who": "אלון", "text": "מה כתבת?"}, {"who": "רוני", "text": "פתרתי באינדוקציה ולא בשלילה"}, {"who": "אלון", "text": "אז זה נכון"}, {"who": "רוני", "text": "אבל איך כותבים את זה בלי לריב"}], "payoff": {"screen": "appeal", "title": "ערעור ענייני, בלי לריב", "line": "תייגו מי שמוותר מראש"}}},
-  {"id": "g2-np-room", "type": "reel", "at": "2027-01-05T19:37", "track": "community_privacy", "template": "notification_panic", "topic": "study_room", "concept": "study_room", "hook_type": "relatable_pov", "hook_formula": "cold_open_demo", "cta_trigger": "share_to_group", "source": "wildcard", "parent_id": null,
+   "p": {
+    "group": "ערעורים, רק ברוגע",
+    "members": "רוני, אלון ועוד 31",
+    "time": "13:08",
+    "msgs": [
+     {
+      "who": "רוני",
+      "text": "הורידו לי 5 נקודות בשאלה 3. מערערים?"
+     },
+     {
+      "who": "אלון",
+      "text": "מה כתבת?"
+     },
+     {
+      "who": "רוני",
+      "text": "פתרתי באינדוקציה ולא בשלילה"
+     },
+     {
+      "who": "אלון",
+      "text": "אז זה נכון"
+     },
+     {
+      "who": "רוני",
+      "text": "אבל איך כותבים את זה בלי לריב"
+     }
+    ],
+    "hook": "הורידו לכם 5 נקודות. [[מערערים?]]",
+    "payoff": {
+     "screen": "appeal",
+     "title": "ערעור ענייני, [[בלי לריב]]"
+    },
+    "cta": "תייגו מי שמוותר מראש"
+   }
+  },
+  {
+   "id": "g2-np-room",
+   "type": "reel",
+   "at": "2027-01-05T19:37",
+   "track": "community_privacy",
+   "template": "notification_panic",
+   "topic": "study_room",
+   "concept": "study_room",
+   "hook_type": "relatable_pov",
+   "hook_formula": "cold_open_demo",
+   "cta_trigger": "share_to_group",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "organic_ios_dark",
+   "audio_bed": "bed_chill_pulse",
    "caption": "קבעתם ללמוד ביחד ב-20:00. ב-20:15 שלושה בדרך, אחד ישן.\n\nחדר לימוד בדפדפן: לוח משותף, שיחה וטיימר פומודורו אחד לכולם. נכנסים רק עם קישור הזמנה.\n\nשלחו לחברים ללימודים. הקישור בביו.\n\n#סטודנטים #לומדיםביחד #פומודורו #אוניברסיטה #מכללה",
-   "p": {"clock": "20:15", "date": "יום שלישי, 5 בינואר", "theme": 2, "hook": "קבענו ללמוד ב-20:00", "alerts": [{"app": "group", "title": "עידו: אני 5 דקות", "text": "נשלח ב-19:50"}, {"app": "group", "title": "מאיה: אין מקום בספרייה"}, {"app": "group", "title": "עומר: נרדמתי"}], "turn": "אז לומדים מהבית, ביחד", "payoff": {"screen": "board", "title": "לוח אחד, כולם מציירים"}, "cta": "שלחו לחברים ללימודים"}},
-  {"id": "g2-cc-notion", "type": "reel", "at": "2027-01-06T19:37", "track": "study_tools", "template": "chaos_vs_calm", "topic": "notion_import", "concept": "notion_import", "hook_type": "before_after", "hook_formula": "before_after", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null,
-   "caption": "חצי סיכום ב-Notion, חצי בוואטסאפ, והמבחן בשבוע הבא.\n\nמייצאים מ-Notion קובץ אחד, והדפים נכנסים כפתקים לקורס. הקובץ נקרא במכשיר שלכם. תמונות לא עוברות, אז אל תמחקו את המקור.\n\nאפשר לנסות בהדגמה, הקישור בביו.\n\n#סטודנטים #סיכומים #notion #אוניברסיטה #מכללה",
-   "p": {"hook": "איפה הסיכום של שבוע 4?", "every": 0.85, "shift": 3, "cta": "נסו בהדגמה, הקישור בביו", "cuts": [{"kind": "chat", "label": "בוואטסאפ", "items": ["שלחתי לך כבר", "זה של שבוע 3", "תגללי למעלה", "כמה למעלה?"]}, {"kind": "files", "label": "במחשב", "items": ["סיכום.docx", "סיכום חדש.docx", "סיכום באמת.docx", "צילום מסך 48.png"]}, {"kind": "old", "label": "ב-Notion", "head": "שבוע 4", "text": "הדף הזה ריק. כתבתם פה פעם ״להשלים״.", "btn": "להשלים"}], "calm": [{"screen": "notion", "title": "מ-Notion ישר לקורס"}]}},
-  {"id": "g2-np-miluim", "type": "reel", "at": "2027-01-07T19:37", "track": "israeli_student", "template": "notification_panic", "topic": "miluim", "concept": "miluim", "hook_type": "relatable_pov", "hook_formula": "callout", "cta_trigger": "tag_friend", "source": "mutation", "parent_id": "old-959543",
-   "caption": "חזרתם ממילואים, והטלפון נזכר בכל מה שפספסתם בבת אחת.\n\nמזינים את תאריכי השירות ורואים אילו שיעורים ומטלות נפגעו. התאריכים נשארים במכשיר, ואת ההארכה עצמה מבקשים מהסגל.\n\nתייגו מי שחזר עכשיו. הקישור בביו.\n\n#סטודנטים #מילואים #מילואימניקים #אוניברסיטה #מכללה",
-   "p": {"clock": "08:02", "date": "יום חמישי, 7 בינואר", "theme": 1, "hook": "חזרתם ממילואים. ועכשיו?", "alerts": [{"app": "moodle", "title": "6 שיעורים שפספסת"}, {"app": "moodle", "title": "3 הגשות בזמן השירות"}, {"app": "group", "title": "דניאל: ברוך שובך!", "text": "יש בוחן ביום ראשון"}], "turn": "קודם רואים מה נפגע", "payoff": {"screen": "miluim", "title": "מה פספסתם, לפי תאריכים"}, "cta": "תייגו מי שחזר עכשיו"}},
-  {"id": "g2-np-starter", "type": "reel", "at": "2027-01-08T11:07", "track": "community_privacy", "template": "notification_panic", "topic": "starter_pack", "concept": "starter_pack", "hook_type": "question_debate", "hook_formula": "verbatim_question", "cta_trigger": "share_to_group", "source": "wildcard", "parent_id": null,
-   "caption": "״מתי המבחן?״ בפעם ה-14 השבוע, באותה קבוצה.\n\nאחד מכין חבילה עם משקלים, מועדי מבחן, נושאים וקישורים, ושולח קישור לוואטסאפ של הקורס. בלי הציונים שלכם.\n\nשלחו למי שתמיד עונה לכולם. הקישור בביו.\n\n#סטודנטים #קבוצתקורס #אוניברסיטה #מכללה #מבחנים",
-   "p": {"clock": "10:31", "date": "יום שישי, 8 בינואר", "theme": 2, "hook": "מתי המבחן?", "alerts": [{"app": "group", "title": "נועם: מתי המבחן?", "text": "כן, שוב"}, {"app": "group", "title": "מאיה: כמה שווים תרגילים?"}, {"app": "group", "title": "יובל: מתי המבחן?", "text": "נשלח דקה אחרי"}], "turn": "עונים פעם אחת לכולם", "payoff": {"screen": "starter", "title": "משקלים, מועדים, קישורים"}, "cta": "שלחו למי שתמיד עונה"}},
-  {"id": "g2-ed-together", "type": "carousel", "at": "2027-01-06T16:07", "track": "community_privacy", "template": "editorial_guide", "topic": "study_room", "concept": "group_protocol", "hook_type": "before_after", "hook_formula": "wrong_right", "cta_trigger": "share_to_group", "source": "wildcard", "parent_id": null,
+   "p": {
+    "clock": "20:15",
+    "date": "יום שלישי, 5 בינואר",
+    "wallpaper": "green",
+    "hook": "קבענו ללמוד [[ב-20:00]]",
+    "alerts": [
+     {
+      "app": "group",
+      "title": "עידו: אני 5 דקות",
+      "text": "נשלח ב-19:50"
+     },
+     {
+      "app": "group",
+      "title": "מאיה: אין מקום בספרייה"
+     },
+     {
+      "app": "group",
+      "title": "עומר: נרדמתי"
+     }
+    ],
+    "turn": "אז לומדים [[מהבית, ביחד]]",
+    "payoff": {
+     "clip": "clip_board",
+     "title": "לוח אחד, [[כולם מציירים]]"
+    },
+    "cta": "שלחו לחברים ללימודים"
+   }
+  },
+  {
+   "id": "g1-st-avg",
+   "type": "story",
+   "at": "2027-01-05T21:07",
+   "track": "grades",
+   "template": "story",
+   "topic": "gpa_credits",
+   "concept": "what_if",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "p": {
+    "kicker": "מה אם?",
+    "title": "82 הופך ל-95. [[מה קורה לממוצע?]]",
+    "screen": "whatif:95",
+    "foot": "נסו בהדגמה, הקישור בביו"
+   }
+  },
+  {
+   "id": "g1-db-credits",
+   "type": "reel",
+   "at": "2027-01-06T12:37",
+   "track": "grades",
+   "template": "debate_math_shock",
+   "topic": "gpa_credits",
+   "concept": "gpa_credits",
+   "hook_type": "number_shock",
+   "hook_formula": "contrarian_flip",
+   "cta_trigger": "save_for_finals",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "audio_bed": "bed_clean_groove",
+   "caption": "100 בקורס של 2 נ״ז נשמע כמו הצלה. בפועל: 0.33 נקודה.\n\nהדוגמה: ממוצע 80 אחרי 120 נ״ז.\n100 בקורס של 2 נ״ז: 80.33\n90 בקורס של 5 נ״ז: 80.40\n\nשמרו לפני שבוחרים קורסים. מחשבון ממוצע חינם בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ממוצע",
+   "p": {
+    "beats": [
+     {
+      "big": "קיבלת [[100!]]",
+      "small": "בקורס של 2 נ״ז"
+     },
+     {
+      "big": "כמה הממוצע [[עלה?]]",
+      "small": "ממוצע 80 אחרי 120 נ״ז"
+     }
+    ],
+    "bars": {
+     "title": "כמה זה הוסיף לממוצע",
+     "unit": 2,
+     "items": [
+      [
+       "100 בקורס של 2 נ״ז",
+       "(80*120+100*2)/122-80",
+       "plain"
+      ],
+      [
+       "90 בקורס של 5 נ״ז",
+       "(80*120+90*5)/125-80",
+       "good"
+      ]
+     ],
+     "note": "90 ניצח 100"
+    },
+    "end": {
+     "big": "הנ״ז חשוב [[כמו הציון]]",
+     "small": "שמרו לפני בחירת קורסים"
+    }
+   }
+  },
+  {
+   "id": "g2-ed-together",
+   "type": "carousel",
+   "at": "2027-01-06T16:07",
+   "track": "community_privacy",
+   "template": "editorial_guide",
+   "topic": "study_room",
+   "concept": "group_protocol",
+   "hook_type": "before_after",
+   "hook_formula": "wrong_right",
+   "cta_trigger": "share_to_group",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "kinetic_contrast",
    "caption": "לומדים למבחן ביחד, ואחרי שעה מדברים על דירות. מכירים?\n\nתוכנית לערב אחד: מה עושים לפני, מה עושים ביחד, ומתי מותר לדבר על דירות.\n\nשלחו למי שלומד איתכם. הקישור בביו.\n\n#סטודנטים #לומדיםביחד #תקופתמבחנים #אוניברסיטה #מכללה",
-   "p": {"series": "מדריך הישרדות לסטודנט", "slides": [{"kind": "cover", "title": "לומדים למבחן ביחד? [[לא ככה.]]", "sub": "תוכנית לערב שלא נגמר בשיחה על דירות"}, {"kind": "list", "title": "לפני שנפגשים", "items": [["[[כל אחד פותר לבד]]", "שתי שאלות ממבחן ישן. גם אם נתקעתם"], ["רשימה של מה לא ברור", "שלוש שורות. לא ״הכול״"], ["קובעים שעת סיום", "ערב בלי סוף הוא ערב בלי קצב"]]}, {"kind": "table", "title": "הערב, [[לפי שעות]]", "rows": [["מתי", "מה"], ["19:00", "משווים תשובות"], ["19:45", "כל אחד מסביר נושא אחד"], ["20:30", "הפסקה. כאן מדברים על דירות"], ["20:45", "שאלה חדשה, כולם לבד"], ["21:15", "משווים וסוגרים"]]}, {"kind": "text", "title": "הכלל היחיד: [[מי שמסביר, לומד]]", "body": ["אם אתם רק מקשיבים, אתם מכירים את החומר. זה עוד לא אומר שאתם יודעים אותו.", "אז מתחלפים: כל נושא, מישהו אחר ליד הלוח."]}, {"kind": "shot", "title": "אין ספרייה? [[לוח בדפדפן]]", "sub": "קבוצה עם לוח משותף, שיחה וטיימר לכולם. נכנסים עם קישור הזמנה.", "screen": "board"}, {"kind": "text", "title": "שלחו למי ש[[לומד איתכם]]", "body": ["חברותא: חינם, קוד פתוח, ואפשר לנסות הדגמה בלי להתחבר."]}]}},
-  {"id": "g2-ed-sheet", "type": "carousel", "at": "2027-01-07T16:07", "track": "study_tools", "template": "editorial_guide", "topic": "cheat_sheet", "concept": "sheet_guide", "hook_type": "myth_bust", "hook_formula": "negative_command", "cta_trigger": "save_for_finals", "source": "wildcard", "parent_id": null,
+   "p": {
+    "series": "מדריך הישרדות לסטודנט",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "לומדים למבחן ביחד? [[לא ככה.]]",
+      "sub": "תוכנית לערב שלא נגמר בשיחה על דירות",
+      "icon": "chat"
+     },
+     {
+      "kind": "list",
+      "title": "לפני שנפגשים",
+      "items": [
+       [
+        "[[כל אחד פותר לבד]]",
+        "שתי שאלות ממבחן ישן. גם אם נתקעתם"
+       ],
+       [
+        "רשימה של מה לא ברור",
+        "שלוש שורות. לא ״הכול״"
+       ],
+       [
+        "קובעים שעת סיום",
+        "ערב בלי סוף הוא ערב בלי קצב"
+       ]
+      ]
+     },
+     {
+      "kind": "table",
+      "title": "הערב, [[לפי שעות]]",
+      "rows": [
+       [
+        "מתי",
+        "מה"
+       ],
+       [
+        "19:00",
+        "משווים תשובות"
+       ],
+       [
+        "19:45",
+        "כל אחד מסביר נושא אחד"
+       ],
+       [
+        "20:30",
+        "הפסקה. כאן מדברים על דירות"
+       ],
+       [
+        "20:45",
+        "שאלה חדשה, כולם לבד"
+       ],
+       [
+        "21:15",
+        "משווים וסוגרים"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "title": "הכלל היחיד: [[מי שמסביר, לומד]]",
+      "body": [
+       "אם אתם רק מקשיבים, אתם מכירים את החומר. זה עוד לא אומר שאתם יודעים אותו.",
+       "אז מתחלפים: כל נושא, מישהו אחר ליד הלוח."
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "אין ספרייה? [[לוח בדפדפן]]",
+      "sub": "קבוצה עם לוח משותף, שיחה וטיימר לכולם. נכנסים עם קישור הזמנה.",
+      "clip": "clip_board"
+     },
+     {
+      "kind": "text",
+      "title": "שלחו למי ש[[לומד איתכם]]",
+      "body": [
+       "חברותא: חינם, קוד פתוח, ואפשר לנסות הדגמה בלי להתחבר."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-cc-notion",
+   "type": "reel",
+   "at": "2027-01-06T19:37",
+   "track": "study_tools",
+   "template": "chaos_vs_calm",
+   "topic": "notion_import",
+   "concept": "notion_import",
+   "hook_type": "before_after",
+   "hook_formula": "before_after",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "audio_bed": "bed_clean_groove",
+   "caption": "חצי סיכום ב-Notion, חצי בוואטסאפ, והמבחן בשבוע הבא.\n\nמייצאים מ-Notion קובץ אחד, והדפים נכנסים כפתקים לקורס. הקובץ נקרא במכשיר שלכם. תמונות לא עוברות, אז אל תמחקו את המקור.\n\nאפשר לנסות בהדגמה, הקישור בביו.\n\n#סטודנטים #סיכומים #notion #אוניברסיטה #מכללה",
+   "p": {
+    "hook": "איפה הסיכום [[של שבוע 4?]]",
+    "cuts": [
+     {
+      "kind": "chat",
+      "label": "בוואטסאפ",
+      "items": [
+       "שלחתי לך כבר",
+       "זה של שבוע 3",
+       "תגללי למעלה",
+       "כמה למעלה?"
+      ]
+     },
+     {
+      "kind": "files",
+      "label": "במחשב",
+      "items": [
+       "סיכום.docx",
+       "סיכום חדש.docx",
+       "סיכום באמת.docx",
+       "צילום מסך 48.png"
+      ]
+     },
+     {
+      "kind": "old",
+      "label": "ב-Notion",
+      "head": "שבוע 4",
+      "text": "הדף הזה ריק. כתבתם פה פעם ״להשלים״.",
+      "btn": "להשלים"
+     }
+    ],
+    "calm": [
+     {
+      "screen": "notion",
+      "title": "מ-Notion [[ישר לקורס]]"
+     }
+    ],
+    "cta": "נסו בהדגמה, הקישור בביו"
+   }
+  },
+  {
+   "id": "g2-st-quota",
+   "type": "story",
+   "at": "2027-01-06T21:07",
+   "track": "moodle_chaos",
+   "template": "story",
+   "topic": "submission_quota",
+   "concept": "quota_screen",
+   "hook_type": "question_debate",
+   "hook_formula": "if_this",
+   "cta_trigger": "link_in_bio",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "p": {
+    "kicker": "חובה 8 מתוך 10",
+    "title": "כמה תרגילים [[כבר הגשתם?]]",
+    "screen": "quota",
+    "foot": "רושמים את הכלל, ורואים. הקישור בביו"
+   }
+  },
+  {
+   "id": "g2-grade-posted-group",
+   "type": "reel",
+   "at": "2027-01-07T12:37",
+   "track": "moodle_chaos",
+   "template": "whatsapp_drama",
+   "topic": "grade_posted",
+   "concept": "grade_posted",
+   "hook_type": "panic_alert",
+   "hook_formula": "cold_open_demo",
+   "cta_trigger": "share_to_group",
+   "source": "mutation",
+   "parent_id": "old-499445",
+   "theme_skin": "organic_ios_dark",
+   "audio_bed": "bed_urgent_tick",
+   "caption": "עלה ציון ב-23:14, ואף אחד לא יודע באיזה קורס.\n\nבמקום לעבור במודל קורס אחרי קורס, רואים במקום אחד מה השתנה: הגשות שנדחו, קבצים חדשים וציונים.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\n\nשלחו לקבוצה של הקורס. הקישור בביו.\n\n#סטודנטים #מודל #ציונים #אוניברסיטה #מכללה",
+   "p": {
+    "group": "קורס חדו״א 2",
+    "members": "נועם, מאיה ועוד 114",
+    "time": "23:14",
+    "msgs": [
+     {
+      "who": "נועם",
+      "text": "23:14, עלה ציון בחדו״א 2. מי עבר 60?"
+     },
+     {
+      "who": "מאיה",
+      "text": "רגע, ציון של מה?? המבחן?"
+     },
+     {
+      "who": "יובל",
+      "text": "אני לא מוצא כלום"
+     },
+     {
+      "me": true,
+      "text": "רגע, איפה מסתכלים בכלל"
+     },
+     {
+      "who": "נועם",
+      "text": "באחד הקורסים. לא זוכר איזה"
+     }
+    ],
+    "hook": "23:14. [[עלה ציון.]] איפה?",
+    "payoff": {
+     "clip": "clip_moodle_diff",
+     "title": "מה השתנה, [[במקום אחד]]"
+    },
+    "cta": "תשלחו לקבוצה של הקורס"
+   }
+  },
+  {
+   "id": "g2-ed-sheet",
+   "type": "carousel",
+   "at": "2027-01-07T16:07",
+   "track": "study_tools",
+   "template": "editorial_guide",
+   "topic": "cheat_sheet",
+   "concept": "sheet_guide",
+   "hook_type": "myth_bust",
+   "hook_formula": "negative_command",
+   "cta_trigger": "save_for_finals",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
    "caption": "דף נוסחאות בגופן 4 זה לא דף נוסחאות, זו מפה של לוויין.\n\nמה נכנס, מה נשאר בחוץ ואיך מוצאים משהו באמצע המבחן. לפני הכול, תבדקו מה מותר אצלכם.\n\nשמרו לתקופת המבחנים. הקישור בביו.\n\n#סטודנטים #דףנוסחאות #תקופתמבחנים #אוניברסיטה #מכללה",
-   "p": {"series": "מדריך הישרדות לסטודנט", "slides": [{"kind": "cover", "title": "אל תעתיקו את כל הקורס ל[[דף נוסחאות]]", "sub": "דף שאפשר למצוא בו משהו באמצע מבחן"}, {"kind": "list", "title": "מה [[נכנס]]", "items": [["נוסחה, ומתי משתמשים", "התנאים שכחתם? הנוסחה לא תעזור"], ["צעדים של שאלה חוזרת", "4 שורות, בלי הסברים"], ["הטעות הקבועה שלכם", "סימן, יחידות, מקרה קצה"]]}, {"kind": "list", "title": "מה [[נשאר בחוץ]]", "items": [["הגדרות שאתם כבר יודעים", "הן רק תופסות מקום"], ["הוכחות שלמות", "מספיק הרעיון, בשורה אחת"], ["דוגמה פתורה ארוכה", "עדיף עוד סוג אחד של שאלה"]]}, {"kind": "text", "title": "סדר לפי [[סוג שאלה]]", "body": ["במבחן לא שואלים ״מה היה בשבוע 6״. שואלים שאלה, ומחפשים איך פותרים אותה.", "פתרו איתו מבחן ישן אחד. מה שלא נגעתם בו, יוצא."]}, {"kind": "shot", "title": "קיצור דרך: [[מפתקים לדף]]", "sub": "מסמנים פתקים, בוחרים 2 עד 4 עמודות וגודל גופן, ומדפיסים.", "screen": "sheet"}, {"kind": "text", "title": "שמרו ל[[ערב שלפני]]", "body": ["ותבדקו מה מותר להכניס למבחן שלכם."]}]}},
-  {"id": "g2-st-room", "type": "story", "at": "2026-12-31T21:07", "track": "community_privacy", "template": "story", "topic": "study_room", "concept": "room_timer", "hook_type": "relatable_pov", "hook_formula": "if_this", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null,
-   "p": {"palette": 1, "kicker": "לומדים לבד בבית?", "title": "טיימר אחד לכל החברים", "body": ["מישהו מתחיל, ואצל כולם רץ אותו פומודורו."], "foot": "חדר לימוד בדפדפן, הקישור בביו"}},
-  {"id": "g2-st-code", "type": "story", "at": "2027-01-04T21:07", "track": "community_privacy", "template": "story", "topic": "zero_server", "concept": "open_code", "hook_type": "question_debate", "hook_formula": "objection", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null, "p": {"palette": 3, "kicker": "שאלה שכדאי לשאול", "title": "״ולאן הולכים הציונים שלי?״", "body": ["אצלנו: לשום מקום. הם נשארים בדפדפן שלכם.", "הקוד פתוח, אפשר לבדוק."], "foot": "חברותא, הקישור בביו"}},
-  {"id": "g2-st-quota", "type": "story", "at": "2027-01-06T21:07", "track": "moodle_chaos", "template": "story", "topic": "submission_quota", "concept": "quota_screen", "hook_type": "question_debate", "hook_formula": "if_this", "cta_trigger": "link_in_bio", "source": "wildcard", "parent_id": null,
-   "p": {"palette": 2, "kicker": "חובה 8 מתוך 10", "title": "כמה תרגילים כבר הגשתם?", "screen": "quota", "foot": "רושמים את הכלל, ורואים. הקישור בביו"}},
-  {"id": "g2-st-magen", "type": "story", "at": "2027-01-07T21:07", "track": "grades", "template": "story", "topic": "magen", "concept": "magen_takef", "hook_type": "question_debate", "hook_formula": "head_to_head", "cta_trigger": "none", "source": "wildcard", "parent_id": null,
-   "p": {"palette": 6, "kicker": "שתי מילים בסילבוס", "title": "ציון מגן או ציון תקף?", "body": ["מגן: נכנס לחישוב רק אם הוא מעלה לכם.", "תקף: נכנס גם אם הוא מוריד."], "foot": "תבדקו מה כתוב אצלכם"}}
+   "p": {
+    "series": "מדריך הישרדות לסטודנט",
+    "slides": [
+     {
+      "kind": "cover",
+      "title": "אל תעתיקו את כל הקורס ל[[דף נוסחאות]]",
+      "sub": "דף שאפשר למצוא בו משהו באמצע מבחן",
+      "icon": "file"
+     },
+     {
+      "kind": "list",
+      "title": "מה [[נכנס]]",
+      "items": [
+       [
+        "נוסחה, ומתי משתמשים",
+        "התנאים שכחתם? הנוסחה לא תעזור"
+       ],
+       [
+        "צעדים של שאלה חוזרת",
+        "4 שורות, בלי הסברים"
+       ],
+       [
+        "הטעות הקבועה שלכם",
+        "סימן, יחידות, מקרה קצה"
+       ]
+      ]
+     },
+     {
+      "kind": "list",
+      "title": "מה [[נשאר בחוץ]]",
+      "items": [
+       [
+        "הגדרות שאתם כבר יודעים",
+        "הן רק תופסות מקום"
+       ],
+       [
+        "הוכחות שלמות",
+        "מספיק הרעיון, בשורה אחת"
+       ],
+       [
+        "דוגמה פתורה ארוכה",
+        "עדיף עוד סוג אחד של שאלה"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "title": "סדר לפי [[סוג שאלה]]",
+      "body": [
+       "במבחן לא שואלים ״מה היה בשבוע 6״. שואלים שאלה, ומחפשים איך פותרים אותה.",
+       "פתרו איתו מבחן ישן אחד. מה שלא נגעתם בו, יוצא."
+      ]
+     },
+     {
+      "kind": "shot",
+      "title": "קיצור דרך: [[מפתקים לדף]]",
+      "sub": "מסמנים פתקים, בוחרים 2 עד 4 עמודות וגודל גופן, ומדפיסים.",
+      "screen": "sheet"
+     },
+     {
+      "kind": "text",
+      "title": "שמרו ל[[ערב שלפני]]",
+      "body": [
+       "ותבדקו מה מותר להכניס למבחן שלכם."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "g2-np-miluim",
+   "type": "reel",
+   "at": "2027-01-07T19:37",
+   "track": "israeli_student",
+   "template": "notification_panic",
+   "topic": "miluim",
+   "concept": "miluim",
+   "hook_type": "relatable_pov",
+   "hook_formula": "callout",
+   "cta_trigger": "tag_friend",
+   "source": "mutation",
+   "parent_id": "old-959543",
+   "theme_skin": "havruta_midnight",
+   "audio_bed": "bed_chill_pulse",
+   "caption": "חזרתם ממילואים, והטלפון נזכר בכל מה שפספסתם בבת אחת.\n\nמזינים את תאריכי השירות ורואים אילו שיעורים ומטלות נפגעו. התאריכים נשארים במכשיר, ואת ההארכה עצמה מבקשים מהסגל.\n\nתייגו מי שחזר עכשיו. הקישור בביו.\n\n#סטודנטים #מילואים #מילואימניקים #אוניברסיטה #מכללה",
+   "p": {
+    "clock": "08:02",
+    "date": "יום חמישי, 7 בינואר",
+    "wallpaper": "blue",
+    "hook": "חזרתם ממילואים. [[ועכשיו?]]",
+    "alerts": [
+     {
+      "app": "moodle",
+      "title": "6 שיעורים שפספסת"
+     },
+     {
+      "app": "moodle",
+      "title": "3 הגשות בזמן השירות"
+     },
+     {
+      "app": "group",
+      "title": "דניאל: ברוך שובך!",
+      "text": "יש בוחן ביום ראשון"
+     }
+    ],
+    "turn": "קודם רואים [[מה נפגע]]",
+    "payoff": {
+     "clip": "clip_miluim",
+     "title": "מה פספסתם, [[לפי תאריכים]]"
+    },
+    "cta": "תייגו מי שחזר עכשיו"
+   }
+  },
+  {
+   "id": "g2-st-magen",
+   "type": "story",
+   "at": "2027-01-07T21:07",
+   "track": "grades",
+   "template": "story",
+   "topic": "magen",
+   "concept": "magen_takef",
+   "hook_type": "question_debate",
+   "hook_formula": "head_to_head",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "editorial_cream",
+   "p": {
+    "kicker": "שתי מילים בסילבוס",
+    "title": "ציון מגן או [[ציון תקף?]]",
+    "body": [
+     "מגן: נכנס לחישוב רק אם הוא מעלה לכם.",
+     "תקף: נכנס גם אם הוא מוריד."
+    ],
+    "foot": "תבדקו מה כתוב אצלכם",
+    "icon": "chart"
+   }
+  },
+  {
+   "id": "g2-np-starter",
+   "type": "reel",
+   "at": "2027-01-08T11:07",
+   "track": "community_privacy",
+   "template": "notification_panic",
+   "topic": "starter_pack",
+   "concept": "starter_pack",
+   "hook_type": "question_debate",
+   "hook_formula": "verbatim_question",
+   "cta_trigger": "share_to_group",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "organic_ios_dark",
+   "audio_bed": "bed_clean_groove",
+   "caption": "״מתי המבחן?״ בפעם ה-14 השבוע, באותה קבוצה.\n\nאחד מכין חבילה עם משקלים, מועדי מבחן, נושאים וקישורים, ושולח קישור לוואטסאפ של הקורס. בלי הציונים שלכם.\n\nשלחו למי שתמיד עונה לכולם. הקישור בביו.\n\n#סטודנטים #קבוצתקורס #אוניברסיטה #מכללה #מבחנים",
+   "p": {
+    "clock": "10:31",
+    "date": "יום שישי, 8 בינואר",
+    "wallpaper": "red",
+    "hook": "[[מתי המבחן?]]",
+    "alerts": [
+     {
+      "app": "group",
+      "title": "נועם: מתי המבחן?",
+      "text": "כן, שוב"
+     },
+     {
+      "app": "group",
+      "title": "מאיה: כמה שווים תרגילים?"
+     },
+     {
+      "app": "group",
+      "title": "יובל: מתי המבחן?",
+      "text": "נשלח דקה אחרי"
+     }
+    ],
+    "turn": "עונים [[פעם אחת]] לכולם",
+    "payoff": {
+     "screen": "starter",
+     "title": "משקלים, מועדים, [[קישורים]]"
+    },
+    "cta": "שלחו למי שתמיד עונה"
+   }
+  },
+  {
+   "id": "g2-story-friday",
+   "type": "story",
+   "at": "2027-01-08T12:37",
+   "track": "israeli_student",
+   "template": "story",
+   "topic": "student_humor",
+   "concept": "friday",
+   "hook_type": "relatable_pov",
+   "hook_formula": "permission",
+   "cta_trigger": "none",
+   "source": "wildcard",
+   "parent_id": null,
+   "theme_skin": "havruta_midnight",
+   "p": {
+    "kicker": "יום שישי",
+    "title": "מותר לא ללמוד [[עד ראשון]]",
+    "body": [
+     "רק תרשמו עכשיו את הדבר הראשון של ראשון.",
+     "ואז סוגרים את המחשב."
+    ],
+    "foot": "שבת שלום",
+    "icon": "bell"
+   }
+  }
  ]
 }

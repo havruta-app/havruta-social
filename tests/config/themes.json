@@ -1,0 +1,18 @@
+{
+ "fonts": {"head": "Rubik", "body": "Plex"},
+ "grain_opacity": 0.07,
+ "skins": {
+  "havruta_midnight": {"clip_tone": "dark", "backdrop": "aurora", "highlight": "gradient",
+   "bg": "linear-gradient(170deg,#0B1324,#1B365D)", "shade": "#142846", "ink": "#F4F8FF", "mute": "#A9BCD8", "card": "linear-gradient(180deg,#ffffff1c,#ffffff0d)", "line": "#ffffff30", "card_ink": "#F4F8FF",
+   "accent": "linear-gradient(95deg,#B79CED,#7CC4FA 38%,#8CE0B0 70%,#F6C84C)", "marker": "#7CC4FA", "pill": "#F5C431", "pill_ink": "#0B1324", "good": "#8CE0B0", "bad": "#FF8FA3", "plain": "#7CC4FA", "glow": ["#7CC4FA", "#B79CED", "#F6C84C"], "radius": 40, "head_weight": 800},
+  "editorial_cream": {"clip_tone": "light", "backdrop": "paper", "highlight": "marker",
+   "bg": "#FAF8F4", "shade": "#FAF8F4", "ink": "#0F1E36", "mute": "#5C6880", "card": "#FFFFFF", "line": "#0F1E3624", "card_ink": "#0F1E36",
+   "accent": "#0F1E36", "marker": "#F6C84C", "pill": "#0F1E36", "pill_ink": "#FAF8F4", "good": "#1F7A55", "bad": "#C4432F", "plain": "#0F1E36", "glow": ["#F6C84C", "#F1E7D2", "#DCE6F2"], "radius": 22, "head_weight": 900},
+  "organic_ios_dark": {"clip_tone": "dark", "backdrop": "wallpaper", "highlight": "tint",
+   "bg": "#0B141A", "shade": "#0B141A", "ink": "#E9EDEF", "mute": "#8FA1AB", "card": "#1F2C34F2", "line": "#ffffff1f", "card_ink": "#E9EDEF",
+   "accent": "#25D366", "marker": "#25D366", "pill": "#25D366", "pill_ink": "#06220F", "good": "#25D366", "bad": "#FF6B6B", "plain": "#53BDEB", "glow": ["#1F4E5F", "#3B2A5C", "#0B3B2E"], "radius": 38, "head_weight": 700},
+  "kinetic_contrast": {"clip_tone": "dark", "backdrop": "dots", "highlight": "box",
+   "bg": "#090B10", "shade": "#090B10", "ink": "#FFFFFF", "mute": "#9AA3B5", "card": "#141824", "line": "#ffffff24", "card_ink": "#FFFFFF",
+   "accent": "#38BDF8", "marker": "#38BDF8", "pill": "#FFFFFF", "pill_ink": "#090B10", "good": "#34D399", "bad": "#FB4B66", "plain": "#38BDF8", "glow": ["#38BDF8", "#34D399", "#FB4B66"], "radius": 28, "head_weight": 900}
+ }
+}

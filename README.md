@@ -1,19 +1,26 @@
 # havruta-social
 
-Publishes finished posts to Instagram (@havrutaapp) at fixed times. Everything here is public.
+Makes and publishes the posts of [@havrutaapp](https://www.instagram.com/havrutaapp/). Everything here is public.
 
-- `queue.json` what goes out and when · `published.json` what went out · media is on the `gh-pages` branch (one commit, replaced each time)
-- Preview of the queue: https://havruta-app.github.io/havruta-social/
-- `.github/workflows/publish.yml` runs every 30 minutes, at most one item per run. It only publishes when the repository variable `PUBLISH_ENABLED` is `true`; otherwise it is a dry run.
-- `.github/workflows/insights.yml` collects numbers into `metrics.json`; `algo/analyze.py` scores them and writes `algo/state.json` and the tables in `learnings.md`. How a new batch is made: `WEEKLY.md`.
-- `batch_spec.json` is the only thing written for a new batch (its form: `batch_spec.schema.json`). `node scripts/render_batch.mjs` checks the texts, films, checks the files and queues them.
-- `generators/` holds the templates. They are filmed by HyperFrames (Apache-2.0) with GSAP, screens are captured from the live site at that moment, and sound is made in code.
-- `algo/` scores what was published, picks what to try next (`next_batch_brief.txt`) and refuses weak or untrue texts (`lint_copy.mjs`).
-- Any failure sets the queue to `paused` and opens an issue. More than 12 hours late: skipped and reported.
-- Before adding content: `python bot/check_queue.py && python tests/test_publish.py`
+**To change something: [CONTROL_PANEL.md](CONTROL_PANEL.md)** (Hebrew). What is going out: [preview](https://havruta-app.github.io/havruta-social/).
 
-## Content rules
-Only claims that are true on the live site. Demo data only, no QR codes, no Google Calendar, no universities where the connection was not tested, no time promises, no user numbers. One emoji at most, at most 5 hashtags. No file twice within 6 weeks.
+| | |
+|---|---|
+| `config/` | every setting: calendar, what may be claimed, tracks, colours, scores. `schema.json` says what each may hold |
+| `batch_spec.json` | the only thing written for a new batch: texts and choices. Its form, `batch_spec.schema.json`, is made by `scripts/build_schema.mjs` |
+| `scripts/render_batch.mjs` | checks the texts, films, checks the files, uploads, queues, pushes |
+| `generators/<template>/` | one folder for each template (`index.cjs`, `spec.json`), listed in `generators/registry.json`. Shared motion, phone, sound and checks are in `generators/shared/` |
+| `assets/clips`, `assets/audio` | recordings of the live site (`tools/record_clips.cjs`) and our own music and sounds (`tools/make_audio.py`) |
+| `queue.json`, `published.json` | what goes out and when, what went out |
+| `metrics.json`, `algo/`, `learnings.md` | numbers from Instagram, the score, what to try next |
+| `bot/` | the publisher and the collector that GitHub Actions runs |
+| `scripts/self_test.mjs` | everything that can break, in one command. `--fast` leaves out the filmed sample; it runs on every push |
 
-## Fonts
-Rubik, SIL Open Font License 1.1 (`generators/fonts/LICENSE`).
+- **Publishing** (`publish.yml`, every 30 minutes): at most one item a run, and only when the repository variable `PUBLISH_ENABLED` is `true`. If Instagram is busy the item waits for the next run; a real failure sets the queue to `paused` and opens an issue. A run that was cut off looks at Instagram first, so nothing goes out twice.
+- **Numbers** (`insights.yml`, every 2 hours): stories at 20 hours, reels and carousels at 24 hours, 72 hours and 7 days.
+- **Refill** (Sunday and Wednesday): `WEEKLY.md`.
+- **Size**: media is on the `gh-pages` branch, always one commit that replaces the last. Files are deleted 21 days after publishing (`storage` in `config/studio.json`). GitHub Pages must serve the branch `gh-pages`, folder `/`: Settings, Pages.
+- **If GitHub's timer stops**: `docs/EXTERNAL_CRON_FALLBACK.md`.
+
+## Licences
+Rubik and IBM Plex Sans Hebrew: SIL Open Font License 1.1 (`generators/shared/fonts/`). HyperFrames: Apache-2.0. GSAP: its standard no-charge licence. Music and sounds are made in code here. Ideas for the hook rules: Jakeschincariol/instagram-agent-skill and blader/humanizer (MIT).

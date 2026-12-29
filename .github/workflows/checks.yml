@@ -2,12 +2,19 @@ name: Checks
 on:
   push:
     branches: [main]
+    paths-ignore: [queue.json, published.json, metrics.json]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python bot/check_queue.py && python tests/test_publish.py
-      - run: node --test tests/test_lint.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/self_test.mjs --fast # the filmed sample runs in the refill session: node scripts/self_test.mjs

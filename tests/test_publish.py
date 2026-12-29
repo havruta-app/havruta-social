@@ -1,5 +1,6 @@
 import datetime as dt, json, os, sys, tempfile, unittest
 from pathlib import Path
+os.environ["HAVRUTA_CONFIG"] = str(Path(__file__).resolve().parent)  # tests/config, not our own settings
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
 import publish as p, check_queue, insights
 sys.path.insert(0, str(check_queue.ROOT / "algo"))
@@ -27,6 +28,8 @@ class Fake:
 
 
 class Run(unittest.TestCase):
+    real_api = staticmethod(p.api)
+
     def setUp(s):
         d = Path(tempfile.mkdtemp()); s.q, s.l = d / "q.json", d / "l.json"
         p.QUEUE, p.LEDGER = s.q, s.l
@@ -58,9 +61,49 @@ class Run(unittest.TestCase):
         s.assertEqual(s.go(), 0); s.assertEqual(s.f.calls, [])
     def test_wrong_account_pauses(s): s.assertEqual(s.go(Fake(user="other")), 1); s.assertEqual(s.queue()["status"], "paused")
     def test_cut_off_run_never_reposts(s):
-        s.put([s.item("a", status="publishing")]); s.assertEqual(s.go(), 1); s.assertEqual(s.f.calls, [])
+        s.put([s.item("a", status="publishing")]); s.assertEqual(s.go(), 1); s.assertEqual(s.f.posts, []); s.assertEqual(s.queue()["status"], "paused")
+    def cut(s, status, posts=()):
+        s.put([dict(s.item("a", status="publishing"), container="c1", started=T.isoformat())]); f = Fake(status=status)
+        real = f.__call__
+        def api(method, path, params=None):
+            r = real(method, path, params)
+            if path == "1/media" and method == "GET": r["data"] = [{"id": x, "timestamp": T.strftime("%Y-%m-%dT%H:%M:%S+0000")} for x in posts]
+            return r
+        p.api = api; return p.main(T), f
+    def test_cut_off_after_posting_is_only_written_down(s):
+        code, f = s.cut("PUBLISHED", ["m7"]); s.assertEqual((code, f.posts), (0, [])); s.assertEqual(json.loads(s.l.read_text())["items"][0]["media_id"], "m7"); s.assertEqual(s.queue()["items"][0]["status"], "published")
+    def test_cut_off_before_posting_goes_out_once(s): code, f = s.cut("FINISHED"); s.assertEqual((code, len(f.posts)), (0, 1))
+    def test_cut_off_and_not_found_asks_a_person(s): code, f = s.cut("PUBLISHED", []); s.assertEqual((code, f.posts, s.queue()["status"]), (1, [], "paused"))
+    def test_busy_meta_waits_and_then_asks(s):
+        busy = lambda *a: (_ for _ in ()).throw(p.Unclear("HTTP 503"))
+        for n in range(1, 4): p.api = busy; s.assertEqual(p.main(T), 0); s.assertEqual((s.queue()["status"], s.queue()["items"][0]["status"], s.queue()["items"][0]["tries"]), ("active", "ready", n))
+        s.assertEqual(p.main(T), 1); s.assertEqual(s.queue()["status"], "paused")
+    def test_passing_errors_are_told_from_real_ones(s):
+        import io, urllib.error
+        def answer(code, body): return lambda *a, **k: (_ for _ in ()).throw(urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(json.dumps({"error": body}).encode())))
+        old = p.urllib.request.urlopen; real = Run.real_api
+        try:
+            for code, body, kind in ((503, {}, p.Unclear), (400, {"code": 4}, p.Unclear), (429, {}, p.Unclear), (400, {"code": 190}, p.Stop), (400, {"code": 100}, p.Stop)):
+                p.urllib.request.urlopen = answer(code, body); s.assertRaises(kind, real, "GET", "x")
+        finally: p.urllib.request.urlopen = old
+    def test_a_feature_that_was_switched_off_is_held(s):
+        s.put([dict(s.item("a"), features=["no_such_feature"]), s.item("b")]); s.go(); s.assertEqual([i["status"] for i in s.queue()["items"]], ["held", "published"])
+    def test_nothing_goes_out_on_rest_days(s):
+        at = dt.datetime(2027, 1, 8, 12, 30, tzinfo=dt.timezone.utc); s.put([s.item("a", "2027-01-08T12:37:00+02:00")]); s.go(now=at); s.assertEqual(s.f.calls, []); s.assertEqual(s.queue()["items"][0]["status"], "ready")
+        B = check_queue.S.blackout; day = lambda *a: B(dt.datetime(*a, tzinfo=check_queue.S.TZ))
+        s.assertTrue(day(2027, 1, 9, 19, 59)); s.assertFalse(day(2027, 1, 9, 20, 0)); s.assertTrue(day(2027, 5, 3, 21)); s.assertTrue(day(2027, 5, 11, 12)); s.assertFalse(day(2027, 5, 12, 12)); s.assertTrue(day(2027, 10, 11, 12))
+    def test_two_writers_do_not_lose_anything(s):
+        import subprocess, shutil
+        d = Path(tempfile.mkdtemp()); g = lambda c, *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=c, check=True, capture_output=True)
+        g(d, "init", "-q", "--bare", "-b", "main", "o"); g(d, "clone", "-q", "o", "x"); p.save(d / "x/queue.json", {"status": "active", "items": [s.item("a"), s.item("b")]}); p.save(d / "x/published.json", {"items": []})
+        g(d / "x", "add", "-A"); g(d / "x", "commit", "-qm", "1"); g(d / "x", "push", "-q", "origin", "HEAD:main"); g(d, "clone", "-q", "o", "y")
+        q = p.load(d / "y/queue.json"); q["items"].append(s.item("c")); p.save(d / "y/queue.json", q); g(d / "y", "commit", "-qam", "refill"); g(d / "y", "push", "-q", "origin", "HEAD:main")
+        old = p.ROOT, p.QUEUE, p.LEDGER; p.ROOT, p.QUEUE, p.LEDGER = d / "x", d / "x/queue.json", d / "x/published.json"; os.environ.update(GIT_PUSH="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        try: q = p.load(p.QUEUE); p.record(q, p.load(p.LEDGER), q["items"][0], "m1")
+        finally: p.ROOT, p.QUEUE, p.LEDGER = old; os.environ.pop("GIT_PUSH")
+        g(d, "clone", "-q", "o", "z"); s.assertEqual([(i["id"], i["status"]) for i in p.load(d / "z/queue.json")["items"]], [("a", "published"), ("b", "ready"), ("c", "ready")]); s.assertEqual(p.load(d / "z/published.json")["items"][0]["media_id"], "m1"); shutil.rmtree(d)
     def test_failed_save_stops_before_posting(s):
-        old, p.push = p.push, lambda m: (_ for _ in ()).throw(p.Stop("no push"))
+        old, p.push = p.push, lambda *m: (_ for _ in ()).throw(p.Stop("no push"))
         try: s.assertEqual(s.go(), 1); s.assertEqual(s.f.posts, [])
         finally: p.push = old
     def test_carousel_and_story(s):
@@ -69,9 +112,6 @@ class Run(unittest.TestCase):
         s.l.write_text('{"items":[]}'); s.put([s.item("s", type="story")]); s.go()
         s.assertTrue(any(c[2].get("media_type") == "STORIES" for c in s.f.calls))
     def test_token_is_redacted(s): s.assertEqual(p.redact("x SECRET y"), "x [token] y")
-    def test_real_queue_meets_the_rules(s):
-        root = check_queue.ROOT; s.assertEqual(check_queue.problems(json.loads((root / "queue.json").read_text())), [])
-
     def test_reel_always_has_a_cover_and_trial_flag(s):
         f = p.api = Fake(); it = s.item("a"); p.prepare("1", it, "u/"); s.assertEqual(f.calls[0][2]["thumb_offset"], "1000")
         it.update(cover="c.jpg", dna={"is_trial_reel": True}); f = p.api = Fake(); p.prepare("1", it, "u/")
@@ -79,7 +119,7 @@ class Run(unittest.TestCase):
     def test_same_concept_on_neighbouring_days_is_refused(s):
         q = json.loads((check_queue.ROOT / "queue.json").read_text()); a, b = [i for i in q["items"] if i["type"] == "reel" and i.get("dna")][:2]
         b["dna"]["concept"] = a["dna"]["concept"]; b["publish_at"] = a["publish_at"]
-        s.assertTrue(any("same concept" in x for x in check_queue.problems(q, plan=True)))
+        s.assertTrue(any("same concept" in x for x in check_queue.problems(q, plan=[a["id"], b["id"]])))
 
 
 class Insights(unittest.TestCase):
@@ -119,8 +159,9 @@ class Score(unittest.TestCase):
     def test_brief_is_short_and_offers_only_free_slots(s):
         q = json.loads((check_queue.ROOT / "queue.json").read_text()); taken = {(i["type"], i["publish_at"][:16]) for i in q["items"]}
         free = analyze.slots(q, T); s.assertFalse(taken & set(free)); s.assertTrue(all(at > "2027-01-04T07:10" for _, at in free))
-        s.assertFalse([at for k, at in analyze.slots({"items": []}, dt.datetime(2027, 5, 8, tzinfo=dt.timezone.utc)) if at[:10] in check_queue.BLOCKED_DAYS])
-        st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 25)
+        s.assertFalse([at for k, at in analyze.slots({"items": []}, dt.datetime(2027, 5, 8, tzinfo=dt.timezone.utc)) if "2027-05-10T19" <= at < "2027-05-11T21:00"])
+        st = json.loads((check_queue.ROOT / "algo/state.json").read_text()); s.assertLessEqual(len(analyze.brief(st, q, T).splitlines()), 30)
+        s.assertLessEqual(len(analyze.brief(st, {"items": []}, T).splitlines()), 30); s.assertIn("theme_skin", st["genes"]); s.assertIn("has_live_clip", st["genes"])
         mode = list(analyze.plan([("reel", f"{n:02}") for n in range(10)], {"exploit": .5, "crossover": .3, "explore": .2}).values()); s.assertEqual([mode.count(k) for k in ("exploit", "crossover", "explore")], [5, 3, 2])
     def test_kill_needs_three_low_and_no_high(s):
         lane = list(check_queue.TRACKS); rows = [s.row(k, dict(views=5), topic="bad", track=lane[k]) for k in range(3)] + [s.row(k, dict(views=200 + k), topic="good", track=lane[k % 5]) for k in range(3, 18)]
@@ -136,6 +177,13 @@ class Score(unittest.TestCase):
         x = [(k, check_queue.when({"publish_at": at + ":00+02:00"}), t) for (k, at), t in got.items()]
         s.assertFalse([1 for n, a in enumerate(x) for b in x[:n] if check_queue.track_clash(a, b)]); s.assertFalse([t for t in check_queue.TRACKS if check_queue.track_crowd(x, t)])
         s.assertTrue(check_queue.track_clash(("reel", T, "grades"), ("reel", T + dt.timedelta(hours=35), "grades"))); s.assertFalse(check_queue.track_clash(("reel", T, "grades"), ("reel", T + dt.timedelta(hours=36), "grades")))
+    def test_the_pictures_are_genes_too(s):
+        _, st = analyze.analyze(*s.data(*[s.row(k, dict(views=900 if k % 2 else 5), theme_skin="editorial_cream" if k % 2 else "havruta_midnight", has_live_clip=bool(k % 2)) for k in range(10)]), {}, T); g = st["genes"]
+        s.assertEqual(g["has_live_clip"]["no"]["n"], 5); s.assertGreater(g["has_live_clip"]["yes"]["mean"], g["has_live_clip"]["no"]["mean"]); s.assertGreater(g["theme_skin"]["editorial_cream"]["mean"], g["theme_skin"]["havruta_midnight"]["mean"])
+    def test_fewer_tracks_still_fill_a_week(s):
+        S = check_queue.S; old = list(S.ON)
+        try: S.ON[:] = old[:3]; free = analyze.slots({"items": []}, T); s.assertEqual(len(analyze.lanes(free, {"items": []}, {t: 1 / 3 for t in S.ON})), len(free))
+        finally: S.ON[:] = old
     def test_plateau(s):
         c = lambda d, m: {"at": (T - dt.timedelta(days=d)).isoformat(), "reels": 5, "median": m, "max": m * 3}
         led, sto = s.data(*[s.row(k, dict(views=20)) for k in range(3)], *[s.row(k, dict(views=20), track=list(check_queue.TRACKS)[k % 5]) for k in range(3, 18)])

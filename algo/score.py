@@ -1,4 +1,5 @@
 """Virality score. The same numbers always give the same score. Reels are compared with reels, carousels with carousels, stories with stories.
+The weights are in config/algo.json; the numbers here are the ones it starts with.
 
 weighted = shares*8 + saved*6 + comments*5 + likes          (stories: replies count as comments)
 rate     = weighted / (views + 50)                          50 keeps two likes from three viewers from looking like a hit
@@ -7,16 +8,22 @@ retention = r/(r+median r) in its type, r = average watch time / length. No leng
 velocity  = v72/v24 - 1, limited to 0..1. Unknown: 0.5
 score    = 100 * raw / (raw + median raw of its type)       50 = typical
 """
+import json
 import math
+import sys
 from collections import defaultdict
+from pathlib import Path
 from statistics import median
 
-ORDER = {"24h": 1, "72h": 2, "7d": 3, "20h": 2}
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bot"))
+import settings
+
+W = settings.ALGO["score"]
 
 
 def rate(m):
     n = lambda k: m.get(k) or 0
-    return (n("shares") * 8 + n("saved") * 6 + (n("comments") + n("replies")) * 5 + n("likes")) / (n("views") + 50)
+    return (n("shares") * W["shares"] + n("saved") * W["saved"] + (n("comments") + n("replies")) * W["comments"] + n("likes") * W["likes"]) / (n("views") + W["view_smoothing"])
 
 
 def rows(ledger, store):
@@ -57,7 +64,7 @@ def score(ledger, store):
         for r in group:
             r["retention"] = r["watched_n"] if r["watched_n"] is not None else r["stay_n"] if r["stay_n"] is not None else .5
             v = .5 if r["velocity"] is None else max(0, min(1, r["velocity"]))
-            r["raw"] = math.log1p(r["m"]["views"]) * (1 + 3 * rate(r["m"])) * (.75 + .5 * r["retention"]) * (.9 + .2 * v)
+            r["raw"] = math.log1p(r["m"]["views"]) * (1 + W["rate_weight"] * rate(r["m"])) * (W["retention_base"] + W["retention_weight"] * r["retention"]) * (W["velocity_base"] + W["velocity_weight"] * v)
         mid = median(r["raw"] for r in group)
         for r in group:
             r["score"] = round(100 * r["raw"] / (r["raw"] + mid), 1) if r["raw"] + mid else 50.0

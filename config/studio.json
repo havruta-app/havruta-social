@@ -1,0 +1,29 @@
+{
+ "username": "havrutaapp",
+ "media_base": "https://havruta-app.github.io/havruta-social/",
+ "graph_api": "https://graph.facebook.com/v27.0",
+ "timezone": "Asia/Jerusalem",
+ "trial_reels_enabled": false,
+
+ "slots": {
+  "reel":     {"sun": ["12:37", "19:37"], "mon": ["12:37", "19:37"], "tue": ["12:37", "19:37"], "wed": ["12:37", "19:37"], "thu": ["12:37", "19:37"], "fri": ["11:07"], "sat": ["20:37"]},
+  "carousel": {"sun": ["16:07"], "mon": ["16:07"], "tue": [], "wed": ["16:07"], "thu": ["16:07"], "fri": [], "sat": []},
+  "story":    {"sun": ["21:07"], "mon": ["21:07"], "tue": ["21:07"], "wed": ["21:07"], "thu": ["21:07"], "fri": ["12:37"], "sat": ["21:37"]}
+ },
+ "warm_up": {"until": "2027-01-02", "extra": [["carousel", "2027-01-01T09:07"]]},
+ "weekly_blackout": {"from": "fri 14:00", "to": "sat 20:00"},
+ "blackouts": [
+  {"from": "2027-05-03T19:00", "to": "2027-05-04T21:00", "why": "Yom HaShoah"},
+  {"from": "2027-05-10T19:00", "to": "2027-05-11T21:00", "why": "Yom HaZikaron"},
+  {"from": "2027-10-10T14:00", "to": "2027-10-11T21:00", "why": "Yom Kippur"}
+ ],
+
+ "publishing": {"max_late_hours": 12, "max_tries": 4, "poll_seconds": 60, "poll_times": 10},
+ "refill": {"days_ahead": 10, "lead_hours": 12, "low_queue_days": 2},
+ "spacing": {"reels_hours": 6, "same_concept_days": 3, "same_file_days": 42},
+ "storage": {"delete_media_after_days": 21, "archive_items_after_days": 45, "max_pages_mb": 800},
+
+ "audio": {"target_lufs": -14, "true_peak_db": -1.5, "bed_db": -17, "sfx_db": -4},
+ "safe_zone": {"top": 215, "bottom": 1545, "right": 935, "right_from": 1260, "side": 30},
+ "video": {"fps": 30, "crf": 19, "max_mbps": 7, "min_seconds": 6, "max_seconds": 22, "longest_still_seconds": 1.2, "longest_beat_seconds": 2.1, "loop_seconds": 0.42}
+}

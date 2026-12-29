@@ -104,14 +104,22 @@ def main(now=None):
         print(f"::warning::The token has no insights permission yet: {e}")
     except BadToken as e:
         queue = p.load(p.QUEUE)
+        if queue["status"] == "paused":  # already reported
+            print("The token does not work, and the queue is already paused.")
+            return 0
         queue["status"] = "paused"
         p.save(p.QUEUE, queue)
-        p.push("Pause the queue: the token stopped working")
+        p.push("Pause the queue: the token stopped working", {"status": "paused", "items": {}})
         p.note("failed", f"token: {e}")
         return 1
     if new:
+        def redo():
+            theirs = p.load(METRICS)
+            have = {(s["id"], s["slot"]) for s in theirs["snapshots"]}
+            theirs["snapshots"] += [s for s in store["snapshots"] if (s["id"], s["slot"]) not in have]
+            p.save(METRICS, theirs)
         p.save(METRICS, store)
-        p.push(f"Metrics: {new} new", ("metrics.json",))
+        p.commit(f"Metrics: {new} new", (METRICS,), redo)
     else:
         print("Nothing new.")
     return 0

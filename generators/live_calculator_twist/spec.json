@@ -1,0 +1,78 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "question",
+  "given",
+  "guesses",
+  "answer",
+  "twist",
+  "cta"
+ ],
+ "properties": {
+  "question": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 52
+  },
+  "given": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 18
+    }
+   }
+  },
+  "guesses": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 3,
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 5
+   }
+  },
+  "clip": {
+   "$ref": "#/$defs/clip"
+  },
+  "screen": {
+   "$ref": "#/$defs/screen"
+  },
+  "answer": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 26,
+   "description": "the number the live calculator shows"
+  },
+  "twist": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 48
+  },
+  "cta": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 34
+  }
+ },
+ "oneOf": [
+  {
+   "required": [
+    "clip"
+   ]
+  },
+  {
+   "required": [
+    "screen"
+   ]
+  }
+ ]
+}

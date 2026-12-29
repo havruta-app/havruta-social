@@ -1,7 +1,7 @@
 """Puts media on the gh-pages branch as ONE commit that replaces the previous one, so old video never piles up in history.
 
 Usage: python tools/publish_media.py NEW_DIR     (files are added as media/<name>)
-Keeps what is already served, except files of items published more than 60 days ago. Touches gh-pages only.
+Keeps what the queue still needs and deletes the rest (config/studio.json, storage). Touches gh-pages only.
 """
 import datetime as dt
 import json
@@ -31,17 +31,18 @@ else:
     base = ""
 (work / "media").mkdir(exist_ok=True)
 queue, ledger = (json.loads((ROOT / f).read_text())["items"] for f in ("queue.json", "published.json"))
-old = {p["id"] for p in ledger if dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(p["published_at"]) > dt.timedelta(days=60)}
-for i in queue:
-    if i["id"] in old:
-        for f in i["media"] + ([i["cover"]] if i.get("cover") else []):
-            (work / f).unlink(missing_ok=True)
+STORE = json.loads((ROOT / "config/studio.json").read_text())["storage"]
+gone = {p["id"] for p in ledger if dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(p["published_at"]) > dt.timedelta(days=STORE["delete_media_after_days"])}
+# Only what the queue still needs stays. Instagram keeps its own copy of what was published.
+need = {f for i in queue if i["id"] not in gone and i["status"] != "skipped_late" for f in i["media"] + ([i["cover"]] if i.get("cover") else [])}
+for f in (work / "media").iterdir():
+    if f"media/{f.name}" not in need: f.unlink()
 for f in Path(sys.argv[1]).iterdir():
     if f.suffix in (".mp4", ".jpg"):
         shutil.copy(f, work / "media" / f.name)
 shutil.copy(ROOT / "index.html", work); (work / ".nojekyll").touch()
 size = sum(f.stat().st_size for f in (work / "media").iterdir()) / 1e6
-if size > 800:
+if size > STORE["max_pages_mb"]:
     sys.exit(f"{size:.0f} MB is too close to the 1 GB limit of GitHub Pages")
 git("checkout", "-q", "--orphan", "fresh", cwd=work); git("add", "-A", cwd=work)
 git("-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-qm", "Media and preview page", cwd=work)

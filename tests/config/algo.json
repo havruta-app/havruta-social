@@ -1,0 +1,8 @@
+{
+ "score": {"shares": 8, "saved": 6, "comments": 5, "likes": 1, "rate_weight": 3, "view_smoothing": 50, "retention_base": 0.75, "retention_weight": 0.5, "velocity_base": 0.9, "velocity_weight": 0.2},
+ "bandit": {"ucb_c": 12, "prior_items": 2, "prior_score": 50, "softmax_temperature": 10},
+ "auto_kill": {"min_items": 3, "bottom_share": 0.25, "min_sample": 8, "days": 30},
+ "plateau": {"cycles": 2, "min_days": 6},
+ "mix": {"normal": {"exploit": 0.5, "crossover": 0.3, "explore": 0.2}, "cold_start": {"explore": 0.8, "crossover": 0.2}, "shock": {"explore": 0.6, "exploit": 0.2, "crossover": 0.2}},
+ "generation_1": {"min_reels": 6, "views_bar": 100, "reels_above_bar": 2, "leader_ratio": 2, "force_after_days": 14}
+}

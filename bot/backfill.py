@@ -53,7 +53,7 @@ def main():
             break
     store["baseline"] = out
     p.save(insights.METRICS, store)
-    p.push(f"Baseline: {len(out)} earlier posts", ("metrics.json",))
+    p.commit(f"Baseline: {len(out)} earlier posts", (insights.METRICS,), lambda: p.save(insights.METRICS, {**p.load(insights.METRICS), "baseline": out}))
     print(f"{len(out)} earlier posts, {sum(b['type'] == 'reel' for b in out)} of them reels")
 
 

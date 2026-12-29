@@ -1,10 +1,10 @@
 # What works
 
 <!-- scores:start -->
-Updated 2026-12-29T19:08 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
+Updated 2026-12-29T20:44 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
 Next batch: 80% explore, 20% crossover.
 
-Cold start: **on**, every track gets the same share until it has 3 reels measured at +72h. Share of the next slots: grades 20%, moodle_chaos 20%, study_tools 20%, israeli_student 20%, community_privacy 20%.
+Cold start: **on**, every track gets the same share until it has its first reels measured at +72h. Share of the next slots: grades 20%, moodle_chaos 20%, study_tools 20%, israeli_student 20%, community_privacy 20%.
 
 ### Tracks (only pieces of this pipeline)
 
@@ -59,8 +59,10 @@ Killed: nothing.
 ### Genes (reels and carousels): mean score, and what to try next (UCB)
 
 - **track**: community_privacy 50 (n=0, ucb 50), grades 50 (n=0, ucb 50), israeli_student 50 (n=0, ucb 50), moodle_chaos 50 (n=0, ucb 50), study_tools 50 (n=0, ucb 50)
-- **template**: chaos_vs_calm 50 (n=0, ucb 73), debate_math_shock 50 (n=0, ucb 73), editorial_guide 50 (n=0, ucb 73), notification_panic 50 (n=0, ucb 73), whatsapp_drama 50 (n=0, ucb 73), old_reel 50 (n=20, ucb 55), old_carousel 50 (n=23, ucb 55)
-- **topic**: gpa_credits 50 (n=0, ucb 73), student_humor 50 (n=0, ucb 73), moed_b 50 (n=1, ucb 67), course_choice 50 (n=1, ucb 66), deadlines 50 (n=1, ucb 66), grade_posted 52 (n=2, ucb 66), syllabus 49 (n=1, ucb 65), miluim 51 (n=2, ucb 65), staff 50 (n=2, ucb 64), recordings 50 (n=2, ucb 63), ai_material 50 (n=2, ucb 63), timetable 50 (n=2, ucb 63), exam_grade 53 (n=4, ucb 63), app_tour 50 (n=3, ucb 62), zero_server 52 (n=5, ucb 61), cram_cards 47 (n=2, ucb 60), groups 50 (n=4, ucb 60), moodle_pain 49 (n=4, ucb 60), exam_night_panic 49 (n=5, ucb 58)
+- **template**: chaos_vs_calm 50 (n=0, ucb 73), debate_math_shock 50 (n=0, ucb 73), editorial_guide 50 (n=0, ucb 73), live_calculator_twist 50 (n=0, ucb 73), notification_panic 50 (n=0, ucb 73), whatsapp_drama 50 (n=0, ucb 73), old_reel 50 (n=20, ucb 55), old_carousel 50 (n=23, ucb 55)
+- **theme_skin**: editorial_cream 50 (n=0, ucb 50), havruta_midnight 50 (n=0, ucb 50), kinetic_contrast 50 (n=0, ucb 50), organic_ios_dark 50 (n=0, ucb 50)
+- **has_live_clip**: no 50 (n=0, ucb 50), yes 50 (n=0, ucb 50)
+- **topic**: appeal 50 (n=0, ucb 73), cheat_sheet 50 (n=0, ucb 73), drop_lowest 50 (n=0, ucb 73), free_windows 50 (n=0, ucb 73), gpa_credits 50 (n=0, ucb 73), inline_pdf 50 (n=0, ucb 73), magen 50 (n=0, ucb 73), notion_import 50 (n=0, ucb 73), partner 50 (n=0, ucb 73), pdf_notes 50 (n=0, ucb 73), recording_chapters 50 (n=0, ucb 73), starter_pack 50 (n=0, ucb 73), student_humor 50 (n=0, ucb 73), study_room 50 (n=0, ucb 73), submission_quota 50 (n=0, ucb 73), moed_b 50 (n=1, ucb 67), course_choice 50 (n=1, ucb 66), deadlines 50 (n=1, ucb 66), grade_posted 52 (n=2, ucb 66), syllabus 49 (n=1, ucb 65), miluim 51 (n=2, ucb 65), staff 50 (n=2, ucb 64), recordings 50 (n=2, ucb 63), ai_material 50 (n=2, ucb 63), timetable 50 (n=2, ucb 63), exam_grade 53 (n=4, ucb 63), app_tour 50 (n=3, ucb 62), zero_server 52 (n=5, ucb 61), cram_cards 47 (n=2, ucb 60), groups 50 (n=4, ucb 60), moodle_pain 49 (n=4, ucb 60), exam_night_panic 49 (n=5, ucb 58)
 - **hook_type**: myth_bust 50 (n=2, ucb 64), panic_alert 50 (n=4, ucb 61), before_after 49 (n=3, ucb 61), number_shock 48 (n=4, ucb 59), question_debate 52 (n=18, ucb 57), relatable_pov 49 (n=12, ucb 56)
 - **hook_formula**: before_after 50 (n=0, ucb 50), callout 50 (n=0, ucb 50), cold_open_demo 50 (n=0, ucb 50), contrarian_flip 50 (n=0, ucb 50), deadline 50 (n=0, ucb 50), flop_record 50 (n=0, ucb 50), head_to_head 50 (n=0, ucb 50), if_this 50 (n=0, ucb 50), mid_sentence 50 (n=0, ucb 50), negative_command 50 (n=0, ucb 50), nobody_tells_you 50 (n=0, ucb 50), numbered_favourite 50 (n=0, ucb 50), objection 50 (n=0, ucb 50), permission 50 (n=0, ucb 50), receipt 50 (n=0, ucb 50), replacement 50 (n=0, ucb 50), reveal 50 (n=0, ucb 50), steal 50 (n=0, ucb 50), time_collapse 50 (n=0, ucb 50), verbatim_question 50 (n=0, ucb 50), wrong_right 50 (n=0, ucb 50)
 - **cta_trigger**: comment_number 50 (n=0, ucb 73), save_for_finals 50 (n=0, ucb 73), share_to_group 50 (n=0, ucb 73), tag_friend 50 (n=0, ucb 73), link_in_bio 50 (n=43, ucb 54)
@@ -95,3 +97,7 @@ First fair reading: +72 hours after each post, from 2 January 2027.
 - Exam-grade sums still lead the reels of question_debate (top 153 views, 4 winners, 6 reels this week); two exploits keep the sum in the hook.
 - Views of the last 7 days fell from 514 to 458 with 0 shares and 0 saves (6 reels); this batch tries share_to_group and save_for_finals.
 - Untried chaos_vs_calm template, before_after formula and short duration are tested once.
+
+## Generation 3, 2026-12-29
+
+- The old look was one template in many colours; this batch tests four skins, live clips and music beds on the same ideas.

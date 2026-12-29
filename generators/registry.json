@@ -1,0 +1,12 @@
+{
+ "_": "One line per template. A new template = a folder generators/<name>/ with index.cjs and spec.json, and a line here. The first skin and bed are the defaults. enabled: false takes a template out of the plan.",
+ "templates": {
+  "whatsapp_drama": {"type": "reel", "enabled": true, "skins": ["organic_ios_dark", "havruta_midnight"], "beds": ["bed_clean_groove", "bed_chill_pulse", "bed_urgent_tick"], "use_for": "a course group argues, then the live app answers"},
+  "notification_panic": {"type": "reel", "enabled": true, "skins": ["havruta_midnight", "organic_ios_dark"], "beds": ["bed_urgent_tick", "bed_chill_pulse", "bed_clean_groove"], "use_for": "a lock screen fills with alerts, then calm"},
+  "debate_math_shock": {"type": "reel", "enabled": true, "skins": ["kinetic_contrast", "havruta_midnight", "editorial_cream"], "beds": ["bed_clean_groove", "bed_urgent_tick", "bed_chill_pulse"], "use_for": "big words, a sum in bars, a question for the comments"},
+  "chaos_vs_calm": {"type": "reel", "enabled": true, "skins": ["editorial_cream", "kinetic_contrast", "havruta_midnight"], "beds": ["bed_urgent_tick", "bed_clean_groove", "bed_chill_pulse"], "use_for": "windows pile up on the screen, then one quiet phone"},
+  "live_calculator_twist": {"type": "reel", "enabled": true, "skins": ["kinetic_contrast", "havruta_midnight", "editorial_cream"], "beds": ["bed_urgent_tick", "bed_clean_groove", "bed_chill_pulse"], "use_for": "guess the number before the live calculator shows it"},
+  "editorial_guide": {"type": "carousel", "enabled": true, "skins": ["editorial_cream", "havruta_midnight", "kinetic_contrast"], "beds": ["none"], "use_for": "a guide worth saving, 5 or 6 slides"},
+  "story": {"type": "story", "enabled": true, "skins": ["havruta_midnight", "editorial_cream", "organic_ios_dark", "kinetic_contrast"], "beds": ["none"], "use_for": "one thought, a joke or one live screen"}
+ }
+}

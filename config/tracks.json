@@ -1,0 +1,16 @@
+{
+ "defaults": {"max_weekly_share": 0.3, "min_weekly_share": 0.1, "max_weekly_reels": 4, "min_cold_start_reels": 3, "same_type_cooldown_hours": 36},
+ "start": "2026-12-31",
+ "tracks": {
+  "grades": {"enabled": true, "audience_scope": "all_israeli_students", "topics": ["exam_grade", "moed_b", "gpa_credits", "magen", "drop_lowest"],
+   "seeds": ["what do I need on the exam", "magen or takef", "moed B: gain or lose", "credits decide more than the grade", "the lowest homework is dropped"]},
+  "moodle_chaos": {"enabled": true, "audience_scope": "technion_haifa_moodle", "topics": ["moodle_pain", "grade_posted", "deadlines", "submission_quota", "inline_pdf"],
+   "seeds": ["a deadline moved and nobody noticed", "18 files, one ZIP", "how many submissions can I skip", "which course posted something"]},
+  "study_tools": {"enabled": true, "audience_scope": "all_israeli_students", "topics": ["cram_cards", "exam_night_panic", "cheat_sheet", "notion_import", "pdf_notes"],
+   "seeds": ["the night before the exam", "a formula sheet that fits the page", "read again or remember", "notes stuck in Notion"]},
+  "israeli_student": {"enabled": true, "audience_scope": "all_israeli_students", "topics": ["miluim", "student_humor", "appeal", "partner", "recording_chapters", "timetable", "free_windows"],
+   "seeds": ["back from reserve duty", "one of the pair vanished", "an appeal that is polite and exact", "three friends, one free hour"]},
+  "community_privacy": {"enabled": true, "audience_scope": "all_israeli_students", "topics": ["zero_server", "study_room", "starter_pack"],
+   "seeds": ["who else sees your grades", "studying together from different cities", "a starter pack for the course group"]}
+ }
+}

@@ -1,5 +1,5 @@
 media/
 __pycache__/
 node_modules/
-generators/shots/
+generators/shared/shots/
 .out/

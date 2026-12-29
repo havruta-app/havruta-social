@@ -1,0 +1,147 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "beats",
+  "end"
+ ],
+ "properties": {
+  "beats": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "big"
+    ],
+    "properties": {
+     "big": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 44
+     },
+     "small": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 46
+     },
+     "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+     },
+     "for": {
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 2.1
+     }
+    }
+   }
+  },
+  "bars": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 34
+    },
+    "unit": {
+     "enum": [
+      1,
+      2,
+      "%"
+     ]
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 3,
+     "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18
+       },
+       {
+        "type": [
+         "string",
+         "number"
+        ],
+        "description": "a number or a sum such as 0.2*90+0.8*74"
+       },
+       {
+        "enum": [
+         "plain",
+         "good",
+         "bad"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "clip": {
+   "$ref": "#/$defs/clip"
+  },
+  "screen": {
+   "$ref": "#/$defs/screen"
+  },
+  "shot_title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 40
+  },
+  "end": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "big",
+    "small"
+   ],
+   "properties": {
+    "big": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "small": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 34
+    },
+    "reply": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16,
+     "description": "a typed answer in a comment box, when the piece asks for comments"
+    }
+   }
+  }
+ },
+ "dependentRequired": {
+  "clip": [
+   "shot_title"
+  ],
+  "screen": [
+   "shot_title"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "clip_exam_grade": {"about":"the public calculator: numbers are typed and the needed exam grade changes to 83.8","dur":2.93,"look":[0.085,0.51,0.831,0.111],"at":"2026-12-29"},
+ "clip_what_if": {"about":"a new grade is typed in the demo and the average jumps","dur":2.97,"look":[0.074,0.523,0.851,0.062],"at":"2026-12-29"},
+ "clip_moodle_diff": {"about":"the list of what changed in the courses opens","dur":3.73,"look":[0.064,0.15,0.872,0.076],"at":"2026-12-29"},
+ "clip_course_files": {"about":"18 course files are chosen and go into one ZIP","dur":3.8,"look":[0.041,0.519,0.918,0.047],"at":"2026-12-29"},
+ "clip_flashcards": {"about":"a flashcard turns over and gets a mark","dur":3.8,"look":[0.056,0.276,0.887,0.243],"at":"2026-12-29"},
+ "clip_miluim": {"about":"service dates are entered, missed lessons appear","dur":3.47,"look":[0.041,0.2,0.918,0.502],"at":"2026-12-29"},
+ "clip_timetable": {"about":"the weekly timetable opens on a lesson","dur":3.53,"look":[0.041,0.32,0.918,0.071],"at":"2026-12-29"},
+ "clip_board": {"about":"two axes are drawn on the shared whiteboard","tone":"light","dur":3.57,"look":[0.128,0.545,0.769,0.308],"at":"2026-12-29"},
+ "clip_quota": {"about":"8 of 10 is written down, and the count appears","dur":3.73,"look":[0.03,0.27,0.94,0.3],"at":"2026-12-29"},
+ "clip_free": {"about":"busy hours are marked for a common free time","dur":3.27,"look":[0.095,0.201,0.81,0.322],"at":"2026-12-29"},
+ "clip_notebooks": {"about":"a PDF in the notebooks, marked with a highlighter and a pen (next version only)","dur":4.4,"look":[0.077,0.737,0.687,0.114],"at":"2026-12-29"}
+}

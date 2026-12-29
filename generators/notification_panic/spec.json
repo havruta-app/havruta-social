@@ -1,0 +1,121 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "hook",
+  "clock",
+  "date",
+  "alerts",
+  "turn",
+  "payoff",
+  "cta"
+ ],
+ "properties": {
+  "hook": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 38
+  },
+  "clock": {
+   "type": "string",
+   "pattern": "^\\d\\d:\\d\\d$"
+  },
+  "date": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 28,
+   "description": "the real weekday and date of the slot"
+  },
+  "wallpaper": {
+   "enum": [
+    "purple",
+    "blue",
+    "green",
+    "red"
+   ]
+  },
+  "alerts": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "app",
+     "title"
+    ],
+    "properties": {
+     "app": {
+      "enum": [
+       "group",
+       "grades",
+       "moodle",
+       "mom",
+       "clock"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     }
+    }
+   }
+  },
+  "every": {
+   "type": "number",
+   "minimum": 0.7,
+   "maximum": 1.2
+  },
+  "turn": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 36,
+   "description": "the thought, alone on the screen"
+  },
+  "payoff": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title"
+   ],
+   "properties": {
+    "clip": {
+     "$ref": "#/$defs/clip"
+    },
+    "screen": {
+     "$ref": "#/$defs/screen"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 44,
+     "description": "what the phone shows, [[marked]]"
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "clip"
+     ]
+    },
+    {
+     "required": [
+      "screen"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 34
+  }
+ }
+}
