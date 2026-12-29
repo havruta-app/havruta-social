@@ -631,6 +631,293 @@
         "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "g2-homework-100",
+      "type": "reel",
+      "publish_at": "2027-01-06T12:37:00+02:00",
+      "media": [
+        "media/g2-homework-100.mp4"
+      ],
+      "cover": "media/g2-homework-100.jpg",
+      "caption": "גם עם 100 בתרגילים, ה-92 לא בכיס\nתרגילים 20%, מבחן 80%. כדי לסיים עם 92 צריך 90 במבחן.\nכתבו בתגובות לאיזה ציון אתם מכוונים. המחשבון בביו.\n#סטודנטים #תקופתמבחנים #ציונים",
+      "status": "ready",
+      "origin": "g2-homework-100",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-272503",
+        "source": "mutation",
+        "template": "debate_math_shock",
+        "topic": "exam_grade",
+        "concept": "homework_full_marks",
+        "hook_type": "question_debate",
+        "hook_formula": "contrarian_flip",
+        "cta_trigger": "comment_number",
+        "duration_sec": 11.4,
+        "duration_bucket": "short_11_15s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-gpa-credits-guide",
+      "type": "carousel",
+      "publish_at": "2027-01-06T16:07:00+02:00",
+      "media": [
+        "media/g2-gpa-credits-guide-1.jpg",
+        "media/g2-gpa-credits-guide-2.jpg",
+        "media/g2-gpa-credits-guide-3.jpg",
+        "media/g2-gpa-credits-guide-4.jpg",
+        "media/g2-gpa-credits-guide-5.jpg"
+      ],
+      "alt": [
+        "90 ו-60. הממוצע לא 75. כשקורס אחד שווה 4 נ״ז והשני 1",
+        "שני קורסים, משקל שונה. קורס, נ״ז, ציון. קורס א׳, 4, 90. קורס ב׳, 1, 60. ממוצע פשוט: 75. ממוצע לפי נ״ז: 84.",
+        "ככה מחשבים. כופלים: ציון כפול נ״ז: 360 ו-60. מחברים: 360 ועוד 60 זה 420. מחלקים: 420 חלקי 5 נ״ז: 84",
+        "ולפני שסוגרים ממוצע. יש מוסדות שבהם קורס עובר לא נכנס לממוצע.. גם קורס חוזר ופטור נספרים אחרת. תבדקו בתקנון.",
+        "ממוצע לפי נ״ז. מזינים ציון ונקודות זכות"
+      ],
+      "caption": "חיברתם ציונים וחילקתם במספר הקורסים?\nכשנקודות הזכות שונות, זה יוצא אחרת. 90 ו-60 הם לא בהכרח 75.\nשמרו לסוף הסמסטר. המחשבון בביו.\n#סטודנטים #ממוצע #ציונים",
+      "status": "ready",
+      "origin": "g2-gpa-credits-guide",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-921811",
+        "source": "mutation",
+        "template": "editorial_guide",
+        "topic": "gpa_credits",
+        "concept": "gpa_credits",
+        "hook_type": "myth_bust",
+        "hook_formula": "wrong_right",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-grade-posted-group",
+      "type": "reel",
+      "publish_at": "2027-01-06T19:37:00+02:00",
+      "media": [
+        "media/g2-grade-posted-group.mp4"
+      ],
+      "cover": "media/g2-grade-posted-group.jpg",
+      "caption": "״עלה משהו במודל״ ואף אחד לא יודע מה\nבמקום לעבור קורס אחרי קורס, רואים במקום אחד מה השתנה.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשלחו לקבוצה של הקורס. הקישור בביו.\n#סטודנטים #מודל #ציונים",
+      "status": "ready",
+      "origin": "g2-grade-posted-group",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-499445",
+        "source": "mutation",
+        "template": "whatsapp_drama",
+        "topic": "grade_posted",
+        "concept": "grade_posted",
+        "hook_type": "panic_alert",
+        "hook_formula": "cold_open_demo",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 9.3,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-story-recall",
+      "type": "story",
+      "publish_at": "2027-01-06T21:07:00+02:00",
+      "media": [
+        "media/g2-story-recall.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g2-story-recall",
+      "dna": {
+        "generation": 2,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "cram_cards",
+        "concept": "recall",
+        "hook_type": "myth_bust",
+        "hook_formula": "negative_command",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-downloads-to-zip",
+      "type": "reel",
+      "publish_at": "2027-01-07T12:37:00+02:00",
+      "media": [
+        "media/g2-downloads-to-zip.mp4"
+      ],
+      "cover": "media/g2-downloads-to-zip.jpg",
+      "caption": "תיקיית ההורדות שלכם בסוף סמסטר, בלי לשפוט\nמורידים את כל קבצי הקורס ב-ZIP אחד.\nהחיבור נבדק בטכניון ובאוניברסיטת חיפה.\nשמרו לתקופת המבחנים. הקישור בביו.\n#סטודנטים #מודל #תקופתמבחנים",
+      "status": "ready",
+      "origin": "g2-downloads-to-zip",
+      "dna": {
+        "generation": 2,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "chaos_vs_calm",
+        "topic": "moodle_pain",
+        "concept": "download_all",
+        "hook_type": "before_after",
+        "hook_formula": "before_after",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": 8,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-miluim-checklist",
+      "type": "carousel",
+      "publish_at": "2027-01-07T16:07:00+02:00",
+      "media": [
+        "media/g2-miluim-checklist-1.jpg",
+        "media/g2-miluim-checklist-2.jpg",
+        "media/g2-miluim-checklist-3.jpg",
+        "media/g2-miluim-checklist-4.jpg",
+        "media/g2-miluim-checklist-5.jpg"
+      ],
+      "alt": [
+        "חזרתם באמצע סמסטר. מאיפה מתחילים?. סדר פעולות לשבוע הראשון",
+        "קודם בודקים זכויות. תקנון המילואים: מה מגיע לכם אצלכם במוסד. מועדים: אם יש מועד מיוחד ואיך נרשמים. הגשות: אם אפשר לקבל הארכה",
+        "אחר כך ממפים. לכל קורס: איזה שבוע החמצתם. מה נספר: אילו הגשות נכנסות לציון. מה קרוב: התאריך הראשון שמגיע",
+        "ואז כותבים למרצה. מייל קצר: מתי שירתם, מה החמצתם ומה אתם מבקשים.. מצרפים את האישור. תשובה בכתב שומרים.",
+        "החומר לפי שבועות. רואים מה עלה בכל שבוע בקורס"
+      ],
+      "caption": "למי שחזר ממילואים וכל הקורסים המשיכו בלעדיו\nרשימה קצרה לשבוע הראשון: מה בודקים ואת מי שואלים.\nהזכויות משתנות בין מוסדות, תבדקו בתקנון.\nשלחו למי שחזר. הקישור בביו.\n#סטודנטים #מילואים #תקופתמבחנים",
+      "status": "ready",
+      "origin": "g2-miluim-checklist",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-959543",
+        "source": "mutation",
+        "template": "editorial_guide",
+        "topic": "miluim",
+        "concept": "miluim",
+        "hook_type": "relatable_pov",
+        "hook_formula": "callout",
+        "cta_trigger": "share_to_group",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-aim-75",
+      "type": "reel",
+      "publish_at": "2027-01-07T19:37:00+02:00",
+      "media": [
+        "media/g2-aim-75.mp4"
+      ],
+      "cover": "media/g2-aim-75.jpg",
+      "caption": "72 בתרגילים ורוצים לסיים עם 75?\nכשהתרגילים 25% מהציון, צריך 76 במבחן.\nכתבו בתגובות כמה יש לכם בתרגילים. המחשבון בביו.\n#סטודנטים #ציונים #תקופתמבחנים",
+      "status": "ready",
+      "origin": "g2-aim-75",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-425630",
+        "source": "mutation",
+        "template": "notification_panic",
+        "topic": "exam_grade",
+        "concept": "exam_aim_75",
+        "hook_type": "question_debate",
+        "hook_formula": "verbatim_question",
+        "cta_trigger": "comment_number",
+        "duration_sec": 9.8,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-story-formula-sheet",
+      "type": "story",
+      "publish_at": "2027-01-07T21:07:00+02:00",
+      "media": [
+        "media/g2-story-formula-sheet.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g2-story-formula-sheet",
+      "dna": {
+        "generation": 2,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "exam_night_panic",
+        "concept": "formula_sheet",
+        "hook_type": "relatable_pov",
+        "hook_formula": "if_this",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-moed-b-78",
+      "type": "reel",
+      "publish_at": "2027-01-08T11:07:00+02:00",
+      "media": [
+        "media/g2-moed-b-78.mp4"
+      ],
+      "cover": "media/g2-moed-b-78.jpg",
+      "caption": "70 בסופי. מועד ב׳ או שמשחררים?\nתרגילים 20% עם 90: בשביל 78 צריך 75 במבחן.\nבהרבה מקומות ציון מועד ב׳ מחליף את הקודם, תבדקו בתקנון.\nשלחו למי שמתלבט. המחשבון בביו.\n#סטודנטים #מועדב #ציונים",
+      "status": "ready",
+      "origin": "g2-moed-b-78",
+      "dna": {
+        "generation": 2,
+        "parent_id": "old-272503",
+        "source": "mutation",
+        "template": "whatsapp_drama",
+        "topic": "moed_b",
+        "concept": "moed_b",
+        "hook_type": "question_debate",
+        "hook_formula": "head_to_head",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 9.7,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
+    },
+    {
+      "id": "g2-story-friday",
+      "type": "story",
+      "publish_at": "2027-01-08T12:37:00+02:00",
+      "media": [
+        "media/g2-story-friday.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g2-story-friday",
+      "dna": {
+        "generation": 2,
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "student_humor",
+        "concept": "friday",
+        "hook_type": "relatable_pov",
+        "hook_formula": "permission",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      }
     }
   ]
 }

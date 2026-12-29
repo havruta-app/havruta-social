@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:56:09+00:00",
+  "updated": "2026-12-29T18:17:10+00:00",
   "generation_1": {
     "open": true,
     "why": "4 reels above 100 views, leader 4.8x the median"
@@ -435,22 +435,33 @@
     }
   },
   "week": {
-    "reels": 10,
-    "views": 679,
-    "median": 41.5,
+    "reels": 6,
+    "views": 458,
+    "median": 50.5,
     "max": 153,
     "top": "old-272503",
     "shares": 0,
     "saved": 0
   },
   "week_before": {
-    "reels": 10,
-    "views": 293,
-    "median": 21.5,
-    "max": 106,
-    "top": "old-425630",
+    "reels": 14,
+    "views": 514,
+    "median": 24.0,
+    "max": 142,
+    "top": "old-525606",
     "shares": 0,
     "saved": 0
   },
-  "cycles": []
+  "cycles": [
+    {
+      "at": "2026-12-29T18:17:10+00:00",
+      "reels": 6,
+      "views": 458,
+      "median": 50.5,
+      "max": 153,
+      "top": "old-272503",
+      "shares": 0,
+      "saved": 0
+    }
+  ]
 }

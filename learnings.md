@@ -1,7 +1,7 @@
 # What works
 
 <!-- scores:start -->
-Updated 2026-12-29T17:56 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
+Updated 2026-12-29T18:17 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
 Next batch: 50% exploit, 30% crossover, 20% explore.
 
 Killed: nothing.
@@ -76,3 +76,9 @@ These are lifetime numbers at different ages (2 to 13 days), so they are a rough
 5. Guides that are useful without the app bring saves (`editorial_guide`).
 
 First fair reading: +72 hours after each post, from 2 January 2027.
+
+## Generation 2, 2026-12-29
+
+- Exam-grade sums still lead the reels of question_debate (top 153 views, 4 winners, 6 reels this week); two exploits keep the sum in the hook.
+- Views of the last 7 days fell from 514 to 458 with 0 shares and 0 saves (6 reels); this batch tries share_to_group and save_for_finals.
+- Untried chaos_vs_calm template, before_after formula and short duration are tested once.

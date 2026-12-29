@@ -1,7 +1,7 @@
 PLATEAU_SHOCK: off
 GENERATION: 2
-SLOTS reel: 2026-12-30 12:37 exploit; 2026-12-31 12:37 crossover; 2027-01-06 12:37 explore, 19:37 exploit; 2027-01-07 12:37 exploit, 19:37 crossover; 2027-01-08 11:07 exploit
-SLOTS carousel: 2026-12-31 16:07 exploit; 2027-01-06 16:07 crossover; 2027-01-07 16:07 explore
+SLOTS reel: 2027-01-06 12:37 exploit, 19:37 crossover; 2027-01-07 12:37 explore, 19:37 exploit; 2027-01-08 11:07 exploit
+SLOTS carousel: 2027-01-06 16:07 exploit; 2027-01-07 16:07 crossover
 SLOTS story: 2027-01-06 21:07 explore; 2027-01-07 21:07 explore; 2027-01-08 12:37 explore
 LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-05, battery 12-30, moed_b 12-31, formula_sheet 12-31, four_hours 01-01, grade_posted 01-01, friday 01-01, download_all 01-02, recall 01-02, gpa_credits 01-03, grade_traps 01-03, exam_night 01-03, changes 01-03, deadlines 01-04, miluim 01-04, student_types 01-04, find 01-04, pomodoro 01-04, zero_server 01-05, what_if 01-05
 WINNERS (parent_id for exploit and crossover):
