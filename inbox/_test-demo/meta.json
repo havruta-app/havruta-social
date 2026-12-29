@@ -1,0 +1,67 @@
+{
+ "id": "test-demo",
+ "title": "המודל תקוע ב-[[2009?]]",
+ "caption": "המודל שלכם תקוע ב-2009?",
+ "hashtags": [
+  "סטודנטים",
+  "אוניברסיטה"
+ ],
+ "topics": [
+  "moodle_pain"
+ ],
+ "chapters": [
+  {
+   "label": "פרק 1/3",
+   "visual": "scene_1",
+   "text": "המודל שלכם תקוע ב-2009? תכירו את חברותא. כל התואר, במקום אחד."
+  },
+  {
+   "label": "פרק 2/3",
+   "cue_phrase": "ההגשות השיעורים",
+   "visual": "scene_2",
+   "text": "ההגשות, השיעורים וההקלטות, מסודרים מעצמם. מילואים? תאריך אחד, ורואים מה פספסתם."
+  },
+  {
+   "label": "פרק 3/3",
+   "cue_phrase": "משנים ציון אחד",
+   "visual": "chart",
+   "chart_data": {
+    "title": "מה קורה לממוצע",
+    "items": [
+     [
+      "עכשיו",
+      82.2,
+      "plain"
+     ],
+     [
+      "עם 95",
+      83.9,
+      "good"
+     ],
+     [
+      "עם 60",
+      79.3,
+      "bad"
+     ]
+    ]
+   },
+   "text": "משנים ציון אחד, והממוצע מתעדכן מיד. דף נוסחאות בשלוש עמודות, מוכן להדפסה."
+  },
+  {
+   "label": "הטוויסט",
+   "cue_phrase": "חדר לימוד עם",
+   "visual": "scene_3",
+   "text": "חדר לימוד עם לוח משותף לכל הקבוצה. ושיתוף בוואטסאפ, שנפתח בלי הרשמה. הכול בחינם בדפדפן."
+  }
+ ],
+ "dna": {
+  "source": "voice_story",
+  "generation": 1,
+  "track": "moodle_chaos",
+  "reel_archetype": "moodle_roast",
+  "hook_formula": "relatable_scene",
+  "visual_style": "ai_comic_3plus1",
+  "product_tie_in": "last_4s_punchline",
+  "cta_trigger": "share_friend"
+ }
+}
