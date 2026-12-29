@@ -9,7 +9,7 @@
 **דור 1: 10 רילס, כולם ניסוי.** אין עדיין מספיק מדידות, אז מפזרים:
 - סוגים: comedy_explainer, math_mythbuster, brain_science, moodle_roast, student_survival (2 מכל אחד)
 - הוקים שונים ככל האפשר: paradox_question, absurd_problem, math_shock, secret_hack, relatable_scene, myth_bust
-- לפחות 2 רילס מכל אחד מ-4 נושאים (track) לפחות, כי נושא אחד לא עולה יותר מ-4 פעמים בשבוע
+- לפזר על לפחות 4 נושאים (track), 2 עד 3 רילס בכל אחד: נושא אחד לא עולה יותר מ-4 פעמים בשבוע
 
 ## להעתקה ל-Gemini
 
@@ -21,7 +21,7 @@
 דור 1: 10 רילס, כולם ניסוי. אין עדיין מספיק מדידות, אז מפזרים:
 - סוגים: comedy_explainer, math_mythbuster, brain_science, moodle_roast, student_survival (2 מכל אחד)
 - הוקים שונים ככל האפשר: paradox_question, absurd_problem, math_shock, secret_hack, relatable_scene, myth_bust
-- לפחות 2 רילס מכל אחד מ-4 נושאים (track) לפחות, כי נושא אחד לא עולה יותר מ-4 פעמים בשבוע
+- לפזר על לפחות 4 נושאים (track), 2 עד 3 רילס בכל אחד: נושא אחד לא עולה יותר מ-4 פעמים בשבוע
 
 שדות dna, רק מהערכים האלה:
 track: grades, moodle_chaos, study_tools, israeli_student, community_privacy
