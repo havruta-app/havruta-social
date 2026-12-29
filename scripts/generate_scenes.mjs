@@ -4,6 +4,8 @@ import fs from "node:fs"; import path from "node:path"; import { createRequire }
 const need = createRequire(import.meta.url), ROOT = path.join(import.meta.dirname, ".."), { read } = need("../generators/shared/config.cjs");
 const style = read("config/visual_style.json"), IMAGE = (n) => new RegExp(`^${n}\\.(png|jpe?g|webp)$`, "i");
 
+/** The chosen preset, or the other one when only its model was downloaded. */
+export const pick = (s, have) => (have.includes(s.presets[s.preset].checkpoint) ? s.preset : Object.keys(s.presets).find((k) => have.includes(s.presets[k].checkpoint)));
 export const prompt = (s, scene) => `${s.prefix} ${String(scene).trim().replace(/[.\s]+$/, "")}. ${s.suffix}`;
 /** The workflow with this scene in it. Nodes are found by their titles, so a workflow saved from ComfyUI works too. */
 export function patch(workflow, v) {
@@ -48,10 +50,10 @@ export async function generate(inbox, o = {}, s = style) {
   if (!jobs.length) return console.log("כל הסצנות כבר קיימות.");
   const info = await call(`${s.comfy_url}/object_info/CheckpointLoaderSimple`).then((r) => r.json(), () => null);
   if (!info) throw new Error(OFFLINE(s.comfy_url));
-  const have = info.CheckpointLoaderSimple.input.required.ckpt_name[0], want = s.presets[s.preset].checkpoint;
-  if (!have.includes(want)) throw new Error(`חסר המודל ${want}.\nמורידים אותו לתיקייה ComfyUI\\models\\checkpoints ומפעילים את ComfyUI מחדש.\nאו בוחרים preset אחר ב-config/visual_style.json.`);
+  const have = info.CheckpointLoaderSimple.input.required.ckpt_name[0], want = s.presets[s.preset].checkpoint, preset = pick(s, have);
+  if (!preset) throw new Error(`חסר המודל ${want}.\nמורידים אותו לתיקייה ComfyUI\\models\\checkpoints ומפעילים את ComfyUI מחדש.\nאו את המודל הקטן יותר, sdxl_lightning_4step.safetensors.`);
   for (const j of jobs) {
-    const tmp = path.join(j.dir, `new_${j.name}.png`), seed = await draw(j, tmp, s);
+    const tmp = path.join(j.dir, `new_${j.name}.png`), seed = await draw(j, tmp, { ...s, preset });
     for (const f of fs.readdirSync(j.dir).filter((f) => IMAGE(j.name).test(f))) fs.renameSync(path.join(j.dir, f), path.join(j.dir, `old_${f}`));  // never thrown away
     fs.renameSync(tmp, path.join(j.dir, `${j.name}.png`)); console.log(`${j.reel}: ${j.name} drawn (seed ${seed})`);
   }

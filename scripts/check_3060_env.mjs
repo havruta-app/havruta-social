@@ -18,6 +18,6 @@ say(browser, "דפדפן לצילום הסרטון", "npx playwright install chr
 const get = (u) => fetch(style.comfy_url + u, { signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null), () => null);
 const stats = await get("/system_stats"), list = stats && (await get("/object_info/CheckpointLoaderSimple"))?.CheckpointLoaderSimple.input.required.ckpt_name[0];
 say(!!stats, `ComfyUI ב-${style.comfy_url}`, "מפעילים את run_nvidia_gpu.bat.");
-if (stats) { say(stats.devices?.some((d) => d.type === "cuda"), `ComfyUI על כרטיס המסך: ${stats.devices?.[0]?.name || "?"}`, "מפעילים את run_nvidia_gpu.bat ולא את run_cpu.bat."); const want = style.presets[style.preset].checkpoint; say(list?.includes(want), `המודל ${want}`, `מורידים לתיקייה ComfyUI\\models\\checkpoints. קיימים: ${list?.join(", ") || "אין"}`); }
+if (stats) { say(stats.devices?.some((d) => d.type === "cuda"), `ComfyUI על כרטיס המסך: ${stats.devices?.[0]?.name || "?"}`, "מפעילים את run_nvidia_gpu.bat ולא את run_cpu.bat."); const have = Object.values(style.presets).map((p) => p.checkpoint).find((c) => list?.includes(c)), want = style.presets[style.preset].checkpoint; say(!!have, `מודל ציור: ${have || want}`, `מורידים לתיקייה ComfyUI\\models\\checkpoints. קיימים: ${list?.join(", ") || "אין"}`); }
 console.log(red ? `\n${red} דברים חסרים.` : "\nהכול מוכן.");
 process.exit(red ? 1 : 0);

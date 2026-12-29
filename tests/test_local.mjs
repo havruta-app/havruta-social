@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { createRequire } from "node:module";
-import { prompt, patch, wanted, generate, OFFLINE } from "../scripts/generate_scenes.mjs";
+import { prompt, patch, wanted, generate, pick, OFFLINE } from "../scripts/generate_scenes.mjs";
 const need = createRequire(import.meta.url), json = (f) => JSON.parse(fs.readFileSync(new URL("../" + f, import.meta.url))), style = json("config/visual_style.json");
 
 test("the channel's look wraps every scene", () => {
@@ -17,6 +17,10 @@ test("a picture that is there stays, unless it is asked for again", () => {
   const meta = { chapters: [1, 2, 3].map((n) => ({ visual: `scene_${n}`, scene_prompt: "a scene to draw" })).concat({ visual: "clip" }) }, files = ["scene_1.jpg", "old_scene_2.png"];
   const names = (o) => wanted(meta, files, o).map((x) => x.name);
   assert.deepEqual(names(), ["scene_2", "scene_3"]); assert.deepEqual(names({ regen: ["scene_1"] }), ["scene_1", "scene_2", "scene_3"]); assert.equal(names({ force: true }).length, 3);
+});
+test("whichever model was downloaded is used", () => {
+  const f = style.presets.flux.checkpoint, x = style.presets.sdxl.checkpoint;
+  assert.equal(pick(style, [x, f]), "flux"); assert.equal(pick(style, [x]), "sdxl"); assert.equal(pick(style, []), undefined);
 });
 test("with ComfyUI off, three lines in Hebrew say what to do, and nothing is touched", async () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "in-")); fs.mkdirSync(`${d}/r`); fs.writeFileSync(`${d}/r/meta.json`, JSON.stringify({ chapters: [{ visual: "scene_1", scene_prompt: "a scene to draw" }] }));
