@@ -1,8 +1,8 @@
 {
- "_": "The look of the channel's own illustrations (scripts/generate_scenes.mjs, ComfyUI on the home computer). preset: flux or sdxl. Both run at CFG 1, where the negative prompt has no effect, so what to avoid is said in the suffix too.",
+ "_": "The look of the channel's own illustrations and how they move (ComfyUI on the home computer). preset: the drawing model (zimage, flux or sdxl; another one is used if only its file is there). Flux and SDXL run at CFG 1, where the negative prompt has no effect, so what to avoid is said in the suffix too.",
  "comfy_url": "http://127.0.0.1:8188",
- "preset": "flux",
- "prefix": "Bold-ink animated comic illustration in the spirit of Arcane and Spider-Verse, original characters, thick confident outlines, painterly cel shading, halftone texture, deep navy shadows, warm gold and crimson accents, dramatic cinematic light. Scene:",
+ "preset": "zimage",
+ "prefix": "Cute friendly 2D cartoon illustration, flat vector style with thick clean dark outlines, soft cel shading, big expressive eyes, rounded shapes, playful humor, warm gold and crimson accents over deep navy. Original characters. Scene:",
  "suffix": "Vertical 9:16 composition, the faces and the action in the upper-middle 60 percent of the frame, the bottom quarter calm and dark. Clean art with no text, no letters, no numbers, no speech bubbles, no watermark, no logos.",
  "negative": "text, letters, words, numbers, speech bubble, caption, watermark, signature, logo, photo of a real person, blurry, deformed hands, extra fingers",
  "width": 768,
@@ -11,6 +11,14 @@
  "out_height": 1920,
  "timeout_seconds": 600,
  "presets": {
+  "zimage": {
+   "workflow": "config/comfy_workflow_zimage.json",
+   "checkpoint": "z_image_turbo_bf16.safetensors",
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler": "res_multistep",
+   "scheduler": "simple"
+  },
   "flux": {
    "workflow": "config/comfy_workflow_flux.json",
    "checkpoint": "flux1-schnell-fp8.safetensors",
@@ -27,5 +35,22 @@
    "sampler": "euler",
    "scheduler": "sgm_uniform"
   }
+ },
+ "motion": {
+  "_": "Each picture becomes a moving clip (Wan 2.2 5B, scripts/animate_scenes.mjs). frames at fps: 81 at 24 is 3.4 seconds, played forwards and back. More frames or steps: nicer and slower.",
+  "workflow": "config/comfy_workflow_wan.json",
+  "checkpoint": "wan2.2_ti2v_5B_fp16.safetensors",
+  "width": 704,
+  "height": 1280,
+  "frames": 81,
+  "fps": 24,
+  "steps": 20,
+  "cfg": 5.0,
+  "sampler": "uni_pc",
+  "scheduler": "simple",
+  "timeout_seconds": 3600,
+  "prefix": "2D cartoon animation, the drawing stays exactly in its style.",
+  "default": "The characters come alive: they blink, breathe, move their hands and heads and react to each other, small movements in the background, gentle camera push-in.",
+  "negative": "static frozen picture, morphing faces, deformed hands, extra fingers, extra limbs, blurry, low quality, style change, photorealistic, text, letters, watermark"
  }
 }

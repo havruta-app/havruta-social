@@ -68,14 +68,14 @@ def prompt(lines, gen):
     claims = [f["claim"] for f in truth["allowed_features"].values() if f["status"] == "live"]
     banned = [w for c in truth["banned_claims"] for w in c["words"]]
     example = {"id": "moed-b-gamble", "title": "מועד ב׳: [[משתלם?]]", "caption": "קיבלתם 76. ניגשים שוב?", "hashtags": ["סטודנטים"], "topics": ["moed_b"],
-               "chapters": [{"visual": "scene_1", "scene_prompt": "A tired student at a desk at night, ...", "text": "..."}, {"cue_phrase": "שתי מילים ראשונות", "visual": "scene_2", "text": "..."},
+               "chapters": [{"visual": "scene_1", "scene_prompt": "A tired student at a desk at night, ...", "motion": "The student yawns and rubs their eyes, ...", "text": "..."}, {"cue_phrase": "שתי מילים ראשונות", "visual": "scene_2", "text": "..."},
                             {"cue_phrase": "...", "visual": "chart", "chart_data": {"title": "...", "items": [["עכשיו", 76, "plain"], ["מועד ב׳", 82, "good"]]}, "text": "..."},
                             {"cue_phrase": "...", "visual": "scene_3", "text": "..."}],
                "dna": {"source": "voice_story", "generation": gen, "track": "grades", "reel_archetype": CFG["reel_archetypes"][0], "hook_formula": CFG["hook_formulas"][0], "visual_style": CFG["visual_styles"][0],
                        "product_tie_in": CFG["product_tie_ins"][0], "cta_trigger": CFG["cta_triggers"][0]}}
     return "\n".join([
         "אתה כותב 10 רילס סיפור בעברית (30 עד 45 שניות בדיבור) לסטודנטים בישראל, לחשבון של חברותא.",
-        "לכל ריל תן: (1) meta.json, (2) בכל פרק איור: \"visual\": \"scene_N\" ו-scene_prompt באנגלית (מה רואים, בלי טקסט בתוך התמונה, בלי לוגואים ובלי אנשים אמיתיים). המחשב שלי מצייר מזה את התמונה.",
+        "לכל ריל תן: (1) meta.json, (2) בכל פרק איור: \"visual\": \"scene_N\" ו-scene_prompt באנגלית (מה רואים, בלי טקסט בתוך התמונה, בלי לוגואים ובלי אנשים אמיתיים). ו-motion באנגלית (מה זז בתמונה: ידיים, פנים, חפצים). המחשב שלי מצייר מזה את התמונה ומנפיש אותה.",
         "", "התוכנית לדור הזה:", *[l.replace("**", "").replace("`", "") for l in lines], "",
         "שדות dna, רק מהערכים האלה:",
         f"track: {', '.join(t for t, v in tracks.items() if v['enabled'])}",

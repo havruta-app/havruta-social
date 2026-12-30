@@ -40,8 +40,8 @@ module.exports = (meta, tl, { skin, bed }, files) => {
       return `<div class=sc style="background:linear-gradient(170deg,#0b1324,#1b365d)">${phones}${closing ? head(meta.payoff?.title || "נסו את זה [[בחברותא]]", { top: 344, h: 170, max: 88, min: 50, at: a + 0.15, fx: "rise", css: "color:#fff;" }) : ""}</div>`;
     }
     if (c.visual === "chart") return `<div class=sc style="background:linear-gradient(160deg,#111a33,#090b10)">${chart(c.chart_data, a)}</div>`;
-    const x = effects(c.fx, a, b, tl, len), shake = x.shake || (!c.fx && i === last && last ? an("shake", a + 0.25, 0.5) : "");
-    return `<div class=sc style="${shake ? g(shake) : ""}"><img class=vimg src="a/img/${c.visual}.jpg" data-kb="${c.kb || KB[i % KB.length]}" style="${g(an("kb", a, len))}">${x.over}</div>`;
+    const moving = !!files.images[`a/img/${c.visual}.mp4`], x = effects(c.fx, a, b, tl, len), shake = x.shake || (!c.fx && i === last && last ? an("shake", a + 0.25, 0.5) : "");
+    return `<div class=sc style="${shake ? g(shake) : ""}"><div class=vart data-kb="${c.kb || (moving ? "1,1.05,0,0" : KB[i % KB.length])}" style="${g(an("kb", a, len))}"><img class=vimg src="a/img/${c.visual}.jpg">${moving ? `<video class=vimg id="vs${i}" src="a/img/${c.visual}.mp4" muted playsinline data-start="${r2(a)}" data-duration="${r2(i === last ? dur - a : tl.chapters[i].end - a)}" data-media-start="0" data-track-index="${60 + i}"></video>` : ""}</div>${x.over}</div>`;
   };
   const scenes = ch.map((c, i) => {
     const a = tl.chapters[i].start, b = i === last ? 0 : tl.chapters[i].end;
@@ -67,7 +67,7 @@ module.exports = (meta, tl, { skin, bed }, files) => {
   return {
     dur, sfx, cover: 0.6, coverHide: ".vsub,.vprog", files: files.images, body: scenes + end + brand + subs,
     audio: async (out) => { fs.writeFileSync(out + ".json", JSON.stringify(mix)); execFileSync(process.platform === "win32" ? "python" : "python3", [path.join(ROOT, "voice/mix.py"), out + ".json", out]); },
-    css: `.h mark,.h mark .w{text-shadow:none}.vimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.vshade{position:absolute;inset:0;background:linear-gradient(#000b 0,#0007 22%,#0000 40%,#0000 55%,#000a 70%,#0006 100%)}
+    css: `.vart{position:absolute;inset:0}.h mark,.h mark .w{text-shadow:none}.vimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.vshade{position:absolute;inset:0;background:linear-gradient(#000b 0,#0007 22%,#0000 40%,#0000 55%,#000a 70%,#0006 100%)}
     .vprog{position:absolute;top:224px;inset-inline:60px;display:flex;gap:12px;z-index:25}.vprog i{flex:1;height:10px;border-radius:6px;background:#ffffff4d;overflow:hidden;display:block}.vprog b{display:block;width:100%;height:100%;background:#F6C84C}
     .vsub{position:absolute;top:${LAYOUT.subTop}px;height:${LAYOUT.subHeight}px;inset-inline:${LAYOUT.subSide}px;display:flex;align-items:flex-end;justify-content:center;z-index:40}.vsub p{width:fit-content;max-width:100%;text-align:center;font-family:Rubik;font-weight:800;line-height:1.3;text-wrap:balance;color:#fff;background:#05070d59;border-radius:24px;padding:4px 14px 8px}.vw1{display:inline-block;border-radius:12px;padding:0 7px;color:#fff;text-shadow:0 0 6px #000,0 0 6px #000,0 3px 12px #000,2px 2px 0 #05070d,-2px 2px 0 #05070d,2px -2px 0 #05070d,-2px -2px 0 #05070d}
     .vh{position:absolute;top:1196px;inset-inline:0;text-align:center;z-index:35}.vh b{display:inline-block;direction:ltr;font-size:34px;color:#fff;background:#0b1324e0;border-radius:30px;padding:4px 24px 8px}

@@ -12,6 +12,12 @@
 4. תוך שעה-שעתיים הם בתור (ריל לדקה וחצי-שלוש). מה שלא התקבל נפתח כ-[תקלה](https://github.com/havruta-app/havruta-social/issues) עם הסיבה.
 5. שימו לב: הריפו ציבורי, אז גם ההקלטה הגולמית ציבורית. לא אומרים בה שמות או פרטים פרטיים, ובתמונות אין לוגואים, אנשים אמיתיים או מסכים אמיתיים. לבדיקה בלי פרסום: שם תיקייה שמתחיל ב-`_test`.
 
+## הדרך הקלה: לחיצה כפולה (בתיקייה C:\havruta-social)
+1. שמים ב-`inbox\<שם>` את `meta.json` (ג׳מיני כותב) ואת ההקלטה `voice.m4a`.
+2. `TEST-ONE.bat` — מוריד מה שחסר (פעם ראשונה כ-39GB), מצייר, ומנפיש קטע אחד לבדיקה.
+3. `MAKE-REEL.bat` — מצייר, מנפיש הכול ומצלם. הסרטון נפתח ב-`.out-voice`. **לא מפרסם.**
+4. ציור או תנועה לא טובים? מוחקים את `scene_2.png` (או `scene_2.mp4`) ומריצים שוב.
+
 ## על המחשב בבית (RTX 3060)
 
 1. פעם אחת: `git clone https://github.com/havruta-app/havruta-social`, ואז בתוך התיקייה `npm ci`, `npx playwright install chromium`, `pip install -r requirements-local.txt`. צריך גם Node, Python, Git, FFmpeg ו-[ComfyUI Portable](https://github.com/comfyanonymous/ComfyUI/releases) עם [flux1-schnell-fp8](https://huggingface.co/Comfy-Org/flux1-schnell/resolve/main/flux1-schnell-fp8.safetensors) בתיקייה `models/checkpoints`.

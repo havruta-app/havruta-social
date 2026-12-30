@@ -6,6 +6,8 @@
     "batch": "node scripts/render_batch.mjs",
     "test": "node scripts/self_test.mjs --fast",
     "test:full": "node scripts/self_test.mjs",
+    "models": "node scripts/get_models.mjs",
+    "studio": "node scripts/studio.mjs",
     "check:gpu": "node scripts/check_3060_env.mjs",
     "reels:local": "node scripts/reels_local.mjs"
   },

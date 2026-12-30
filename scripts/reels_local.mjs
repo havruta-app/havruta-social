@@ -8,6 +8,7 @@ const git = (...a) => run("git", a), pass = args.filter((x) => x !== "--preview"
 
 if (!preview) git("pull", "-q", "--rebase", "--autostash", "origin", "main");
 run(process.execPath, ["scripts/generate_scenes.mjs", ...pass]);
+run(process.execPath, ["scripts/animate_scenes.mjs"]);
 run(process.execPath, ["scripts/ingest_voice_reels.mjs", ...(preview ? ["--no-publish"] : [])]);
 if (preview) { console.log(`\nתצוגה מקדימה: הסרטונים בתיקייה ${path.join(ROOT, ".out-voice")}. לא נכנס לתור ולא פורסם.`); process.exit(0); }
 run(PY, ["voice/schedule.py"]); run(PY, ["algo/voice_report.py"]);

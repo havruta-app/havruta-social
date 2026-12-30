@@ -1,0 +1,48 @@
+{
+ "_": "What tools on the home computer download once (scripts/get_models.mjs), into comfy_dir\\models\\<folder>. COMFY_DIR in the environment wins over comfy_dir.",
+ "comfy_dir": "C:/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI",
+ "files": [
+  {
+   "folder": "diffusion_models",
+   "name": "z_image_turbo_bf16.safetensors",
+   "bytes": 12309866400,
+   "why": "drawing",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors"
+  },
+  {
+   "folder": "text_encoders",
+   "name": "qwen_3_4b.safetensors",
+   "bytes": 8044982048,
+   "why": "drawing",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors"
+  },
+  {
+   "folder": "vae",
+   "name": "ae.safetensors",
+   "bytes": 335304388,
+   "why": "drawing",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors"
+  },
+  {
+   "folder": "diffusion_models",
+   "name": "wan2.2_ti2v_5B_fp16.safetensors",
+   "bytes": 9999658848,
+   "why": "moving",
+   "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
+  },
+  {
+   "folder": "text_encoders",
+   "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "bytes": 6735906897,
+   "why": "moving",
+   "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+  },
+  {
+   "folder": "vae",
+   "name": "wan2.2_vae.safetensors",
+   "bytes": 1409400960,
+   "why": "moving",
+   "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors"
+  }
+ ]
+}
