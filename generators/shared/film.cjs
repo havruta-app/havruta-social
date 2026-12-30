@@ -29,6 +29,15 @@ const measure = (p, t, reel, still) => p.evaluate(([t, reel, still, Z]) => {
     if (e.dataset.fit && e.scrollHeight > +e.dataset.fit.split(",")[2] + 6) say("too long for its place");
     if (reel && !e.closest("[data-behind]") && (b.top < Z.top || b.bottom > Z.bottom || (b.right > Z.right && b.bottom > Z.right_from))) say("under Instagram's buttons");
   }
+  if (reel && document.querySelector(".ksub")) {
+    const seen = (e) => { if (getComputedStyle(e).visibility === "hidden") return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; return o > 0.6; };
+    const boxOf = (e) => { if (e.tagName === "IMG") return e.getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    const things = [...document.querySelectorAll("[data-t], .ksub b, [data-mascot] img")].filter(seen).map((e) => ({ e, b: boxOf(e), kind: e.closest(".ksub") ? "subtitle" : e.tagName === "IMG" ? "mascot" : e.closest("[data-mascot]") || e.parentElement.closest("[data-mascot]") ? "bubble" : "text", name: (e.textContent || "").trim().slice(0, 24) || "mascot" }));
+    for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) { const x = things[i], y = things[j];
+      if ((x.kind === "subtitle" && y.kind === "subtitle") || (x.kind === "mascot" && y.kind === "mascot") || x.e.contains(y.e) || y.e.contains(x.e)) continue;
+      if (x.b.left < y.b.right - 12 && x.b.right > y.b.left + 12 && x.b.top < y.b.bottom - 16 && x.b.bottom > y.b.top + 16) out.push(`overlap: ${x.kind} "${x.name}" on ${y.kind} "${y.name}" at ${t}s`); }
+    for (const x of things) if (x.kind === "text" && x.b.bottom > 1300) out.push(`below the stage: "${x.name}" at ${t}s`);
+  }
   // A part with its own times stays on when the scene around it is over, unless it has an end.
   const on = (e) => getComputedStyle(e).visibility !== "hidden", timed = (e) => e.style.getPropertyValue("--s");
   for (const e of document.querySelectorAll("#root [style]")) { if (!timed(e) || !on(e) || !e.textContent.trim() || e.closest(".again")) continue; let n = e.parentElement; while (n && !(n.style && timed(n))) n = n.parentElement; if (n && !on(n)) out.push(`left over from an earlier scene: ${e.textContent.trim().slice(0, 30)} at ${t}s`); }

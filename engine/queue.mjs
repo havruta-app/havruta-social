@@ -28,7 +28,7 @@ for (const slug of slugs) {
   const dur = +(+run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", `${OUT}/${id}.mp4`])).toFixed(1);
   const d = story.dna || {};
   fresh.push({ id, type: "reel", media: [`media/${id}.mp4`], cover: `media/${id}.jpg`, caption, status: "ready", origin: id, features: shown,
-    dna: { generation: 1, parent_id: null, source: "voice_story", track: d.track || "moodle_chaos", template: "voice_story", theme_skin: "havruta_midnight", style_id: story.style_used || "havruta-3d-navy", audio_bed: "none", has_live_clip: shown.length > 0,
+    dna: { generation: 1, parent_id: null, source: "voice_story", track: d.track || "moodle_chaos", template: "voice_story", theme_skin: "havruta_midnight", style_id: read("insights/performance.json")[slug]?.tags?.style_id || "havruta-3d-navy", audio_bed: "none", has_live_clip: shown.length > 0,
       topic: d.topic || slug, concept: id, title: story.title, hook_type: "voice_story", hook_formula: d.hook_formula || "absurd_problem", reel_archetype: d.reel_archetype || "student_survival", visual_style: "diagram_story", product_tie_in: d.product_tie_in || "mid_reveal", cta_trigger: d.cta_trigger || "share_friend",
       duration_sec: dur, duration_bucket: bucket(dur), post_hour: null, is_trial_reel: false } });
 }

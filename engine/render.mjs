@@ -6,10 +6,10 @@ import { createRequire } from "node:module";
 import { execFileSync, spawnSync } from "node:child_process";
 import { claims } from "../algo/lint_copy.mjs";
 import { direct } from "./director.mjs";
-import { produced } from "../insights/insights.mjs";
+import { produced, history, styleWeights } from "../insights/insights.mjs";
 
 const need = createRequire(import.meta.url), ROOT = path.resolve(import.meta.dirname, "..");
-const film_ = need("../generators/shared/film.cjs"), compose = need("./compose.cjs");
+const film_ = need("../generators/shared/film.cjs"), compose = need("./compose.cjs"), STYLES = need("./styles/index.cjs");
 const py = process.platform === "win32" ? "python" : "python3";
 const run = (c, a) => execFileSync(c, a, { encoding: "utf8", maxBuffer: 1e8, stdio: ["ignore", "pipe", "pipe"] });
 const VOICE = /^voice\.(m4a|mp3|wav|ogg|aac|opus|mp4)$/i;
@@ -28,12 +28,14 @@ export function probe(mp4) {
   return { seconds: +(+s.format.duration).toFixed(1), lufs, bad };
 }
 
-async function render(b, slug, check) {
+async function render(b, slug, check, forced) {
   const dir = path.join(ROOT, "stories", slug), work = path.join(ROOT, ".out", "story-" + slug);
   const voice = fs.readdirSync(dir).find((f) => VOICE.test(f));
   if (!voice) throw new Error("no voice.m4a in the folder");
-  if (!fs.existsSync(path.join(dir, "story.json"))) {
-    fs.writeFileSync(path.join(dir, "story.json"), JSON.stringify(direct(slug, fs.readFileSync(path.join(dir, "script.md"), "utf8")), null, 1));
+  // the fetched stories (numbers) are always built by rules, so a newer director builds them again
+  const json = path.join(dir, "story.json"), write = () => fs.writeFileSync(json, JSON.stringify(direct(slug, fs.readFileSync(path.join(dir, "script.md"), "utf8")), null, 1));
+  if (!fs.existsSync(json) || (/^\d\d$/.test(slug) && JSON.parse(fs.readFileSync(json, "utf8")).director !== 2)) {
+    write();
     console.log(`${slug}: story.json built from script.md`);
   }
   const story = JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"));
@@ -43,32 +45,36 @@ async function render(b, slug, check) {
   run(py, [path.join(ROOT, "voice/audio.py"), work, work]);
   const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`, "utf8"));
   const media = fs.existsSync(path.join(dir, "media")) ? path.join(dir, "media") : null;
-  const T = compose(story, tl, { voice: `${work}/voice.wav`, media });
+  const asked = forced || story.style || "auto", style = asked === "auto" ? STYLES.pick(slug, history(slug), styleWeights()) : asked;
+  // another style of a reel that exists is a preview beside it: the filmed (and maybe queued) one stays
+  const preview = forced && fs.existsSync(path.join(dir, "reel.mp4")) ? `preview-${forced.split("-")[0]}.mp4` : null;
+  const T = compose(story, tl, { voice: `${work}/voice.wav`, media }, style);
   for (const l of T.log) console.log(`${slug}: ${l}`);
   const made = await film_.reel(b, "reel", T, { skin: "havruta_midnight", bed: null }, work);
   if (made.bad.length) throw new Error(`layout: ${made.bad.join(" ; ")}`);
-  if (check) { fs.rmSync(made.dir, { recursive: true, force: true }); console.log(`${slug}: layout ok, ${T.dur}s, scenes at ${T.at.join(" ")}`); return; }
+  if (check) { fs.rmSync(made.dir, { recursive: true, force: true }); console.log(`${slug}: layout ok, ${style}, ${T.dur}s, scenes at ${T.at.join(" ")}`); return; }
   await film_.film("reel", made.dir, work, { fps: 60, crf: 19, max_mbps: 10, timeout: 3600000 });
-  const mp4 = path.join(dir, "reel.mp4");
+  const mp4 = path.join(dir, preview || "reel.mp4");
   fs.copyFileSync(`${work}/reel.mp4`, mp4);
+  if (preview) { const q = probe(mp4); console.log(`${slug}: ${q.bad.length ? "CHECK " + q.bad.join(", ") : "OK"} ${style} ${q.seconds}s ${q.lufs} LUFS → ${mp4}`); return; }
   run("ffmpeg", ["-v", "error", "-y", "-i", `${work}/reel.jpg`, path.join(dir, "cover.png")]);
   const caption = `${story.caption}\n\n${(story.tags || []).slice(0, 5).join(" ")}\n`;
   for (const c of claims(`${caption} ${tl.subtitles.flatMap((s) => s.words.map((w) => w[0])).join(" ")}`)) console.log(`${slug}: check before publishing: ${c}`);
   fs.writeFileSync(path.join(dir, "caption.txt"), caption); fs.writeFileSync(path.join(dir, "alt.txt"), story.alt + "\n");
   const p = probe(mp4);
   const gaps = T.at.map((a, i) => (T.at[i + 1] ?? T.dur) - a);
-  produced(slug, { hook_archetype: story.hook_archetype || story.scenes[0].type, scene_archetypes: story.scenes.map((s) => s.type), palette: story.palette || "default",
+  produced(slug, { style_id: style, hook_archetype: story.hook_archetype || story.scenes[0].type, scene_archetypes: story.scenes.map((s) => s.type), palette: story.palette || "default",
     cut_interval_sec: +(gaps.reduce((x, y) => x + y, 0) / gaps.length).toFixed(2), tempo: story.tempo || 1, duration_sec: p.seconds, cta_type: story.cta_type || "share_to_course", clip_id: story.scenes.find((s) => s.clip)?.clip || null });
-  console.log(`${slug}: ${p.bad.length ? "CHECK " + p.bad.join(", ") : "OK"} ${p.seconds}s ${p.lufs} LUFS → ${mp4}`);
+  console.log(`${slug}: ${p.bad.length ? "CHECK " + p.bad.join(", ") : "OK"} ${style} ${p.seconds}s ${p.lufs} LUFS → ${mp4}`);
   if (p.bad.length) process.exitCode = 1;
 }
 
-const args = process.argv.slice(2), check = args.includes("--check");
+const args = process.argv.slice(2), check = args.includes("--check"), forced = args.find((a) => a.startsWith("--style="))?.slice(8);
 const all = fs.readdirSync(path.join(ROOT, "stories"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 const slugs = args.includes("--batch") ? all.filter((s) => check || !fs.existsSync(path.join(ROOT, "stories", s, "reel.mp4"))) : args.filter((a) => !a.startsWith("--"));
 if (!slugs.length) console.log(args.includes("--batch") ? "nothing left to render" : `name a story: ${all.join(", ")}`);
 else {
   const b = await film_.chromium.launch();
-  for (const s of slugs) { try { await render(b, s, check); } catch (e) { console.log(`${s}: FAILED ${e.message}`); process.exitCode = 1; } }
+  for (const s of slugs) { try { await render(b, s, check, forced); } catch (e) { console.log(`${s}: FAILED ${e.message}`); process.exitCode = 1; } }
   await b.close();
 }

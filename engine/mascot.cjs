@@ -39,12 +39,13 @@ function sprite(who, { height, env, a, b, flip = false }) {
     `<div style="position:absolute;inset:0;transform-origin:50% 100%"${tw(...follow(env, a, b, (v, i) => ({ scaleY: r2(1 + v * 0.055), scaleX: r2(1 - v * 0.03), y: r2(Math.sin(i / 5) * 7 - v * 16) })))}><img src="a/mascot/${who}.webp" style="width:100%;height:100%;${flip ? "transform:scaleX(-1);" : ""}filter:drop-shadow(0 0 5px ${c}) drop-shadow(0 30px 34px #000a)"></div></div>`;
 }
 /** A character that springs in from a side edge during a beat, with a few words. p: {who: gold|blue|both, say} */
-function sidekick(p, a, len, env, height = 340) {
+function sidekick(p, a, len, env) {
+  const height = 232; // fits between the stage and the subtitles, at most 150px wide
   const list = p.who === "both" ? ["gold", "blue"] : [p.who || "gold"];
   return list.map((who, i) => {
-    const left = who === "gold", at = a + 0.25 + i * 0.15, floor = 1290;
-    const say = p.say && i === 0 ? `<div style="position:absolute;${left ? "left" : "right"}:${Math.round(height * 0.55)}px;top:${floor - Math.round(height * 0.8)}px;background:#fff;color:#101b33;border:7px solid ${GLOW[who]};border-radius:44px;padding:16px 34px 22px;font:900 50px Rubik;direction:rtl;white-space:nowrap;box-shadow:0 20px 40px #0008"${tw([at + 0.25, 0.3, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }, "back.out(2.2)"])}><span data-t>${esc(p.say)}</span></div>` : "";
-    return `<div style="position:absolute;${left ? "left:-10px" : "right:-10px"};top:${floor - height}px"${tw([at, 0.45, { x: left ? -420 : 420, rotation: left ? -24 : 24 }, { x: 0, rotation: left ? 6 : -6 }, "back.out(1.6)"])}>${sprite(who, { height, env, a: at, b: a + len })}</div>${say}`;
+    const left = who === "gold", at = a + 0.25 + i * 0.15, floor = 1298;
+    const say = p.say && i === 0 ? `<div style="position:absolute;${left ? "left" : "right"}:170px;top:${floor - 170}px;background:#fff;color:#101b33;border:7px solid ${GLOW[who]};border-radius:44px;padding:16px 34px 22px;font:900 50px Rubik;direction:rtl;white-space:nowrap;box-shadow:0 20px 40px #0008"${tw([at + 0.25, 0.3, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }, "back.out(2.2)"])}><span data-t>${esc(p.say)}</span></div>` : "";
+    return `<div data-mascot style="position:absolute;${left ? "left:20px" : "right:20px"};top:${floor - height}px"${tw([at, 0.45, { x: left ? -300 : 300, rotation: left ? -18 : 18 }, { x: 0, rotation: left ? 4 : -4 }, "back.out(1.6)"])}>${sprite(who, { height, env, a: at, b: a + len })}</div>${say}`;
   }).join("");
 }
 const files = () => Object.fromEntries(Object.keys(SIZE).map((w) => [`a/mascot/${w}.webp`, path.join(ROOT, `assets/mascot/${w}.webp`)]));

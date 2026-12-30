@@ -23,7 +23,146 @@
    "tempo": 1.12,
    "duration_sec": 36.7,
    "cta_type": "share_to_course",
-   "clip_id": "clip_course_files"
+   "clip_id": "clip_course_files",
+   "style_id": "havruta-3d-navy",
+   "made": 1
+  }
+ },
+ "02-flashlight": {
+  "tags": {
+   "style_id": "havruta-3d-navy",
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "kinetic-counter-crash",
+    "punch",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "punch",
+    "editorial-prop-3d",
+    "punch",
+    "editorial-prop-3d",
+    "punch",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "havruta-3d-device-reveal",
+    "editorial-prop-3d",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 2.13,
+   "tempo": 1,
+   "duration_sec": 34,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_share_link",
+   "made": 1798601475728
+  }
+ },
+ "03-casino": {
+  "tags": {
+   "style_id": "bold-pop-kinetic",
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "punch",
+    "editorial-prop-3d",
+    "kinetic-counter-crash",
+    "split-laser-wipe",
+    "editorial-prop-3d",
+    "punch",
+    "kinetic-counter-crash",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 2.64,
+   "tempo": 1,
+   "duration_sec": 34.3,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_what_if",
+   "made": 1798601732680
+  }
+ },
+ "04-a4-cheatsheet": {
+  "tags": {
+   "style_id": "bold-pop-kinetic",
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "punch",
+    "punch",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "grid-order-snap",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 2.81,
+   "tempo": 1.05,
+   "duration_sec": 33.8,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_cheat_sheet",
+   "made": 1798601986345
+  }
+ },
+ "05-hawthorne": {
+  "tags": {
+   "style_id": "swiss-clean-light",
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "kinetic-counter-crash",
+    "punch",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "kinetic-counter-crash",
+    "editorial-prop-3d",
+    "focus-lock-vignette",
+    "editorial-prop-3d",
+    "focus-lock-vignette",
+    "havruta-3d-device-reveal",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 2.51,
+   "tempo": 1,
+   "duration_sec": 32.7,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_study_room",
+   "made": 1798602192284
+  }
+ },
+ "07": {
+  "tags": {
+   "style_id": "cyber-hud-dark",
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "kinetic-counter-crash",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 3.79,
+   "tempo": 1,
+   "duration_sec": 30.4,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_course_files",
+   "made": 1798602388668
   }
  }
 }

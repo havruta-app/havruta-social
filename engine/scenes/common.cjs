@@ -5,7 +5,7 @@ const F = "font-family:Rubik;font-weight:800;color:#fff";
 /** A label on a solid plate, the way a creator titles a shot. */
 const plate = (text, { y, size = 92, bg = "#101b33", ink = "#fff", when, tilt = 0, width = 900 }) =>
   `<div style="position:absolute;left:${(1080 - width) / 2}px;width:${width}px;top:${y}px;text-align:center"${tw([when, 0.34, { opacity: 0, scale: 1.7, rotationX: -70, transformPerspective: 900 }, { opacity: 1, scale: 1, rotationX: 0 }, "back.out(1.7)"])}>` +
-  `<span data-t style="display:inline-block;background:${bg};color:${ink};font:900 ${size}px/1.18 Rubik;padding:12px 34px 18px;border-radius:26px;box-shadow:0 26px 60px #000a;rotate:${tilt}deg;max-width:${width}px">${esc(text)}</span></div>`;
+  `<span data-t class="kplate${bg === "#101b33" ? " kplate-d" : ""}" style="display:inline-block;background:${bg};color:${ink};font:900 ${size}px/1.18 Rubik;padding:12px 34px 18px;border-radius:26px;box-shadow:0 26px 60px #000a;rotate:${tilt}deg;max-width:${width}px">${esc(text)}</span></div>`;
 /** Flies in from deep in the frame, then keeps drifting and turning. */
 const fly = (when, len, html, { x, y, z = -2600, rx = 24, ry = -30, rz = 0, dx = 0, dy = -30, blur = 0 }) =>
   `<div style="position:absolute;left:${x}px;top:${y}px"${tw([when, 0.55, { opacity: 0, z, rotationX: rx * 3, rotationY: ry * 3, transformPerspective: 1100 }, { opacity: 1, z: 0, rotationX: rx, rotationY: ry, rotation: rz }, "expo.out"], [when + 0.55, Math.max(0.5, len - 0.55), { x: 0, y: 0, rotationY: ry }, { x: dx, y: dy, rotationY: -ry / 2 }, "sine.inOut"])}><div style="filter:blur(${blur}px)">${html}</div></div>`;

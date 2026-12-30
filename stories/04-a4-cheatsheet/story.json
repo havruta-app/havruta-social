@@ -1,0 +1,145 @@
+{
+ "id": "vs-reel-04-a4",
+ "title": "אגדת דף ה-A4 במבחן",
+ "tempo": 1.05,
+ "cta_type": "share_to_course",
+ "cover_at": 1.4,
+ "style": "auto",
+ "dna": {
+  "track": "study_tools",
+  "hook_formula": "absurd_problem",
+  "reel_archetype": "comedy_explainer",
+  "product_tie_in": "last_4s_punchline",
+  "cta_trigger": "bio_tool"
+ },
+ "chapters": [
+  {
+   "cue_phrase": "יש אגדת אינטרנט",
+   "text": "יש אגדת אינטרנט על מרצה שאמר לסטודנטים: תביאו למבחן כל מה שנכנס על דף A4. אז אחד מהם מביא סטודנט גאון מתואר שני, והעמיד אותו פיזית על הדף."
+  },
+  {
+   "cue_phrase": "רובנו לא כאלה",
+   "text": "רובנו לא כאלה חוצפנים, ואנחנו פשוט דוחסים 400 נוסחאות בפונט שלוש בוורד, ואז במבחן משחקים איפה אפי עם נוסחה אחת בזמן שהשעון נגמר."
+  },
+  {
+   "cue_phrase": "הטריק של המצטיינים",
+   "text": "הטריק של המצטיינים: שלוש עמודות קבועות לפי סוג שאלה, וכל נוסחה שלא הופיעה בשלושת המבחנים האחרונים עפה לפח."
+  },
+  {
+   "cue_phrase": "ובמקום להילחם",
+   "text": "ובמקום להילחם עם וורד שמתפרק מכל רווח, יש בונה דף נוסחאות מוכן להדפסה בחברותא. חינם בביו."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "editorial-prop-3d",
+   "prop": "a4-paper-zoom",
+   "title": "אגדת הדף"
+  },
+  {
+   "on": "תביאו",
+   "type": "editorial-prop-3d",
+   "prop": "book",
+   "title": "דף אחד",
+   "mood": "night"
+  },
+  {
+   "on": "והעמיד",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "ועמד",
+     "color": "WHITE",
+     "size": 170
+    },
+    {
+     "t": "על הדף",
+     "color": "GOLD",
+     "size": 180
+    }
+   ],
+   "mood": "gold",
+   "shake": true
+  },
+  {
+   "on": "חוצפנים",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "אנחנו לא.",
+     "color": "SIGN",
+     "size": 160
+    }
+   ],
+   "mascot": {
+    "who": "both"
+   }
+  },
+  {
+   "on": "דוחסים",
+   "type": "editorial-prop-3d",
+   "prop": "a4-paper-zoom",
+   "title": "פונט 3",
+   "mood": "alarm"
+  },
+  {
+   "on": "משחקים",
+   "type": "editorial-prop-3d",
+   "prop": "globe",
+   "title": "איפה אפי?"
+  },
+  {
+   "on": "שהשעון",
+   "type": "editorial-prop-3d",
+   "prop": "alarm-clock",
+   "title": "והשעון רץ",
+   "mood": "alarm"
+  },
+  {
+   "on": "שלוש",
+   "type": "grid-order-snap",
+   "title": "3 עמודות",
+   "columns": [
+    "חישוב",
+    "הוכחה",
+    "הגדרות"
+   ]
+  },
+  {
+   "on": "הופיעה",
+   "type": "editorial-prop-3d",
+   "prop": "browser-tabs-stack",
+   "title": "מה שלא נשאל: עף",
+   "mood": "alarm"
+  },
+  {
+   "on": "להילחם",
+   "type": "editorial-prop-3d",
+   "prop": "excel-glitch",
+   "title": "בלי וורד"
+  },
+  {
+   "on": "בונה",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_cheat_sheet",
+   "title": "בונה דף נוסחאות"
+  },
+  {
+   "on": "בביו",
+   "type": "end-card",
+   "lines": [
+    "שמרו",
+    "למבחן הבא"
+   ]
+  }
+ ],
+ "caption": "דף נוסחאות טוב לא נכתב בפונט שלוש. בחברותא יש בונה דף נוסחאות להדפסה.\n\nשמרו למבחן הבא ושלחו לקבוצה של הקורס. הקישור בביו @havrutaapp",
+ "tags": [
+  "#סטודנטים",
+  "#מבחנים",
+  "#דףנוסחאות",
+  "#אוניברסיטה",
+  "#חברותא"
+ ],
+ "alt": "דף נוסחאות למבחן: ריל מונפש על דף A4 צפוף ושלוש עמודות, ובונה דף נוסחאות בחברותא"
+}

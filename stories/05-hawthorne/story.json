@@ -1,0 +1,144 @@
+{
+ "id": "vs-reel-05-silent",
+ "title": "הבאג של מישהו שבוהה בך בשקט",
+ "tempo": 1.0,
+ "cta_type": "share_to_course",
+ "cover_at": 1.4,
+ "style": "auto",
+ "dna": {
+  "track": "community_privacy",
+  "hook_formula": "paradox_question",
+  "reel_archetype": "brain_science",
+  "product_tie_in": "last_4s_punchline",
+  "cta_trigger": "bio_tool"
+ },
+ "chapters": [
+  {
+   "cue_phrase": "יש באג הזוי",
+   "text": "יש באג הזוי במוח האנושי שגורם לך לעבוד פי ארבע יותר מהר, רק אם מישהו יושב לידך ושותק. קוראים לזה אפקט הות׳ורן."
+  },
+  {
+   "cue_phrase": "כשאתה לבד",
+   "text": "כשאתה לבד מול מסך, המוח שלך הוא ילד בלי השגחה: פותח מצגת, ותוך ארבע עשרה שניות בודק כמה עולה אלפקה ביד שתיים."
+  },
+  {
+   "cue_phrase": "ברגע שיש עוד",
+   "text": "ברגע שיש עוד בן אדם על אותו טיימר, הבושה השקטה נועלת אותך על המשימה, בלי שהוא אפילו ידבר איתך."
+  },
+  {
+   "cue_phrase": "בגלל זה בניתי",
+   "text": "בגלל זה בניתי בחברותא חדרי למידה שקטים בדפדפן, עם טיימר ולוח משותף. קישור אחד, זורקים לחבר, ונכנסים למצב מכונה. בביו."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "editorial-prop-3d",
+   "prop": "study-pair",
+   "title": "מי בוהה בך?"
+  },
+  {
+   "on": "מהר",
+   "type": "kinetic-counter-crash",
+   "from": 1,
+   "to": 4,
+   "pre": "×",
+   "gauge": true
+  },
+  {
+   "on": "ושותק",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "ושותק",
+     "color": "GOLD",
+     "size": 220
+    }
+   ],
+   "mood": "gold",
+   "mascot": {
+    "who": "gold"
+   }
+  },
+  {
+   "on": "אפקט",
+   "type": "editorial-prop-3d",
+   "prop": "brain-idea",
+   "title": "אפקט הות׳ורן"
+  },
+  {
+   "on": "מצגת",
+   "type": "editorial-prop-3d",
+   "prop": "browser-tabs-stack",
+   "title": "לבד מול המסך",
+   "mood": "night"
+  },
+  {
+   "on": "שניות",
+   "type": "kinetic-counter-crash",
+   "from": 0,
+   "to": 14,
+   "post": "שניות"
+  },
+  {
+   "on": "אלפקה",
+   "type": "editorial-prop-3d",
+   "prop": "alpaca",
+   "title": "כמה עולה?",
+   "mood": "gold"
+  },
+  {
+   "on": "אדם",
+   "type": "focus-lock-vignette",
+   "title": "עוד אחד",
+   "time": "25:00",
+   "friends": 2
+  },
+  {
+   "on": "הבושה",
+   "type": "editorial-prop-3d",
+   "prop": "pomodoro-tomato",
+   "title": "ננעלים",
+   "mood": "night"
+  },
+  {
+   "on": "ידבר",
+   "type": "focus-lock-vignette",
+   "title": "בלי מילה",
+   "time": "25:00",
+   "friends": 3
+  },
+  {
+   "on": "בגלל",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_study_room",
+   "title": "חדר למידה"
+  },
+  {
+   "on": "ולוח",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_board",
+   "title": "ולוח משותף"
+  },
+  {
+   "on": "זורקים",
+   "type": "end-card",
+   "lines": [
+    "שלחו למי",
+    "שלומדים איתכם"
+   ],
+   "note": "קישור אחד"
+  }
+ ],
+ "caption": "לפעמים כל מה שצריך כדי ללמוד זה עוד מישהו על אותו טיימר.\n\nשלחו למי שלומדים איתכם. הקישור בביו @havrutaapp",
+ "tags": [
+  "#סטודנטים",
+  "#לימודים",
+  "#פומודורו",
+  "#ריכוז",
+  "#חברותא"
+ ],
+ "alt": "לימוד משותף בשקט: ריל מונפש על ריכוז, ואפקט הות׳ורן, וחדר לימוד עם טיימר ולוח משותף בחברותא",
+ "claims_ok": [
+  "no time promises: תוך 14 שניות"
+ ]
+}

@@ -97,6 +97,45 @@
       }
     },
     {
+      "id": "vs-reel-04-a4",
+      "type": "reel",
+      "media": [
+        "media/vs-reel-04-a4.mp4"
+      ],
+      "cover": "media/vs-reel-04-a4.jpg",
+      "caption": "דף נוסחאות טוב לא נכתב בפונט שלוש. בחברותא יש בונה דף נוסחאות להדפסה.\n\nשמרו למבחן הבא ושלחו לקבוצה של הקורס. הקישור בביו @havrutaapp\n\n#סטודנטים #מבחנים #דףנוסחאות #אוניברסיטה #חברותא",
+      "status": "ready",
+      "origin": "vs-reel-04-a4",
+      "features": [
+        "cheat_sheet"
+      ],
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "study_tools",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "bold-pop-kinetic",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "04-a4-cheatsheet",
+        "concept": "vs-reel-04-a4",
+        "title": "אגדת דף ה-A4 במבחן",
+        "hook_type": "voice_story",
+        "hook_formula": "absurd_problem",
+        "reel_archetype": "comedy_explainer",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 33.8,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "publish_at": "2026-12-31T12:37:00+02:00"
+    },
+    {
       "id": "g4-np-sylvester",
       "type": "reel",
       "publish_at": "2026-12-31T19:37:00+02:00",
@@ -390,7 +429,7 @@
       ],
       "cover": "media/g1-db-server.jpg",
       "caption": "מי עוד רואה את הציונים שלכם? שאלה טובה לכל אתר חינמי, גם לנו.\n\nאין לחברותא שרת. הציונים נשמרים בדפדפן שלכם, והקוד פתוח וכל אחד יכול לקרוא אותו.\n\nההדגמה עובדת בלי להתחבר לכלום. הקישור בביו.\n\n#סטודנטים #פרטיות #קודפתוח #אוניברסיטה #מכללה",
-      "status": "ready",
+      "status": "reserve",
       "origin": "g1-db-server",
       "features": [
         "what_if"
@@ -414,6 +453,46 @@
         "post_hour": "morning_11_12",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "vs-reel-02-flashlight",
+      "type": "reel",
+      "media": [
+        "media/vs-reel-02-flashlight.mp4"
+      ],
+      "cover": "media/vs-reel-02-flashlight.jpg",
+      "caption": "כשמשהו חינם, שווה לשאול מי משלם. בחברותא אין שרת: מה שאתם מכניסים נשאר בדפדפן שלכם.\n\nשמרו ושלחו לקבוצה של הקורס. הקישור בביו @havrutaapp\n\n#סטודנטים #פרטיות #לימודים #אוניברסיטה #חברותא",
+      "status": "ready",
+      "origin": "vs-reel-02-flashlight",
+      "features": [
+        "zero_server",
+        "what_if"
+      ],
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "community_privacy",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "havruta-3d-navy",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "02-flashlight",
+        "concept": "vs-reel-02-flashlight",
+        "title": "התרמית של אפליקציית הפנס",
+        "hook_type": "voice_story",
+        "hook_formula": "paradox_question",
+        "reel_archetype": "student_survival",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 34,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "publish_at": "2027-01-03T12:37:00+02:00"
     },
     {
       "id": "g1-ed-miluim",
@@ -470,7 +549,7 @@
       ],
       "cover": "media/g3-lc-85.jpg",
       "caption": "כמה צריך במבחן כדי לסיים עם 85? רוב האנשים מנחשים נמוך מדי.\n\nתרגילים 20% עם 90, מבחן 80%: צריך 83.8. ואם התרגילים יצאו 60, כבר צריך 91.3.\n\nכתבו בתגובות מה ניחשתם. המחשבון חינם ובלי הרשמה, הקישור בביו.\n\n#סטודנטים #תקופתמבחנים #אוניברסיטה #מכללה #ציונים",
-      "status": "ready",
+      "status": "reserve",
       "origin": "g3-lc-85",
       "features": [
         "exam_calculator"
@@ -494,6 +573,45 @@
         "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "vs-reel-03-casino",
+      "type": "reel",
+      "media": [
+        "media/vs-reel-03-casino.mp4"
+      ],
+      "cover": "media/vs-reel-03-casino.jpg",
+      "caption": "לפני שניגשים למועד ב׳, מחשבים מה נפילה תעשה לממוצע.\n\nשמרו לתקופת המבחנים ושלחו למי שמתלבט. הקישור בביו @havrutaapp\n\n#סטודנטים #מועדב #ממוצע #מבחנים #חברותא",
+      "status": "ready",
+      "origin": "vs-reel-03-casino",
+      "features": [
+        "what_if"
+      ],
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "grades",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "bold-pop-kinetic",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "03-casino",
+        "concept": "vs-reel-03-casino",
+        "title": "הטריק של הקזינו בלאס וגאס",
+        "hook_type": "voice_story",
+        "hook_formula": "paradox_question",
+        "reel_archetype": "math_mythbuster",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 34.3,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "publish_at": "2027-01-03T19:37:00+02:00"
     },
     {
       "id": "g1-st-changes",
@@ -739,7 +857,7 @@
       ],
       "cover": "media/g2-np-room.jpg",
       "caption": "קבעתם ללמוד ביחד ב-20:00. ב-20:15 שלושה בדרך, אחד ישן.\n\nחדר לימוד בדפדפן: לוח משותף, שיחה וטיימר פומודורו אחד לכולם. נכנסים רק עם קישור הזמנה.\n\nשלחו לחברים ללימודים. הקישור בביו.\n\n#סטודנטים #לומדיםביחד #פומודורו #אוניברסיטה #מכללה",
-      "status": "ready",
+      "status": "reserve",
       "origin": "g2-np-room",
       "features": [
         "study_room"
@@ -763,6 +881,45 @@
         "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "vs-reel-05-silent",
+      "type": "reel",
+      "media": [
+        "media/vs-reel-05-silent.mp4"
+      ],
+      "cover": "media/vs-reel-05-silent.jpg",
+      "caption": "לפעמים כל מה שצריך כדי ללמוד זה עוד מישהו על אותו טיימר.\n\nשלחו למי שלומדים איתכם. הקישור בביו @havrutaapp\n\n#סטודנטים #לימודים #פומודורו #ריכוז #חברותא",
+      "status": "ready",
+      "origin": "vs-reel-05-silent",
+      "features": [
+        "study_room"
+      ],
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "community_privacy",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "swiss-clean-light",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "05-hawthorne",
+        "concept": "vs-reel-05-silent",
+        "title": "הבאג של מישהו שבוהה בך בשקט",
+        "hook_type": "voice_story",
+        "hook_formula": "paradox_question",
+        "reel_archetype": "brain_science",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 32.7,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "publish_at": "2027-01-05T19:37:00+02:00"
     },
     {
       "id": "g1-st-avg",

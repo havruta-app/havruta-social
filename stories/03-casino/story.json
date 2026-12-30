@@ -1,0 +1,166 @@
+{
+ "id": "vs-reel-03-casino",
+ "title": "הטריק של הקזינו בלאס וגאס",
+ "tempo": 1.0,
+ "cta_type": "share_to_course",
+ "cover_at": 1.4,
+ "style": "auto",
+ "dna": {
+  "track": "grades",
+  "hook_formula": "paradox_question",
+  "reel_archetype": "math_mythbuster",
+  "product_tie_in": "last_4s_punchline",
+  "cta_trigger": "bio_tool"
+ },
+ "chapters": [
+  {
+   "cue_phrase": "בקזינו בלאס וגאס",
+   "text": "בקזינו בלאס וגאס יש טריק פסיכולוגי שגורם לאנשים להפסיד בית שלם, וזה בדיוק מה שקורה לך במועד ב׳."
+  },
+  {
+   "cue_phrase": "קוראים לזה אשליית",
+   "text": "קוראים לזה אשליית המהמר. כשאתה מחזיק 76 ביד, המוח שלך לא מחשב את הסיכון, הוא רואה רק את ה-92 הדמיוני."
+  },
+  {
+   "cue_phrase": "הבעיה שבאוניברסיטה",
+   "text": "הבעיה שבאוניברסיטה הקזינו עוד יותר אכזרי, כי הציון האחרון מוחק את הקודם. שאלה אחת מהגיהנום וירדת ל-61. מהמרים מקצועיים לא יושבים לשולחן בלי לחשב נזק מראש."
+  },
+  {
+   "cue_phrase": "לפני שאתה מהמר",
+   "text": "לפני שאתה מהמר על הממוצע שלך, תבדוק בחמש שניות בסימולטור של חברותא כמה נפילה תעלה לך. חינם בביו."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "editorial-prop-3d",
+   "prop": "roulette-wheel",
+   "title": "טריק הקזינו"
+  },
+  {
+   "on": "להפסיד",
+   "type": "editorial-prop-3d",
+   "prop": "house",
+   "title": "מפסידים בית",
+   "mood": "alarm",
+   "color": "RED"
+  },
+  {
+   "on": "שקורה",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "וזה",
+     "color": "WHITE",
+     "size": 170
+    },
+    {
+     "t": "מועד ב׳",
+     "color": "RED",
+     "size": 220
+    }
+   ],
+   "mood": "alarm",
+   "shake": true
+  },
+  {
+   "on": "אשליית",
+   "type": "editorial-prop-3d",
+   "prop": "brain-idea",
+   "title": "אשליית המהמר",
+   "mood": "gold"
+  },
+  {
+   "on": "מחזיק",
+   "type": "kinetic-counter-crash",
+   "from": 0,
+   "to": 76
+  },
+  {
+   "on": "רואה",
+   "type": "split-laser-wipe",
+   "title": "המוח רואה",
+   "bad": [
+    "76"
+   ],
+   "good": [
+    "92"
+   ]
+  },
+  {
+   "on": "אכזרי",
+   "type": "editorial-prop-3d",
+   "prop": "excel-glitch",
+   "title": "אכזרי יותר",
+   "mood": "alarm",
+   "mascot": {
+    "who": "gold",
+    "say": "אוי"
+   }
+  },
+  {
+   "on": "האחרון",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "האחרון",
+     "color": "WHITE",
+     "size": 170
+    },
+    {
+     "t": "קובע!",
+     "color": "RED",
+     "size": 250
+    }
+   ],
+   "mood": "alarm",
+   "shake": true
+  },
+  {
+   "on": "וירדת",
+   "type": "kinetic-counter-crash",
+   "from": 76,
+   "to": 61,
+   "crash": true,
+   "gauge": true
+  },
+  {
+   "on": "מקצועיים",
+   "type": "editorial-prop-3d",
+   "prop": "money-coins",
+   "title": "לחשב נזק",
+   "mood": "gold",
+   "mascot": {
+    "who": "blue"
+   }
+  },
+  {
+   "on": "שאתה",
+   "type": "editorial-prop-3d",
+   "prop": "calendar-page",
+   "title": "לפני מועד ב׳"
+  },
+  {
+   "on": "תבדוק",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_what_if",
+   "title": "„מה אם”"
+  },
+  {
+   "on": "בביו",
+   "type": "end-card",
+   "lines": [
+    "שמרו",
+    "לתקופת המבחנים"
+   ]
+  }
+ ],
+ "caption": "לפני שניגשים למועד ב׳, מחשבים מה נפילה תעשה לממוצע.\n\nשמרו לתקופת המבחנים ושלחו למי שמתלבט. הקישור בביו @havrutaapp",
+ "tags": [
+  "#סטודנטים",
+  "#מועדב",
+  "#ממוצע",
+  "#מבחנים",
+  "#חברותא"
+ ],
+ "alt": "מועד ב׳ ואשליית המהמר: ריל מונפש על ציון 76, 92 ו-61, וסימולטור מה אם בחברותא"
+}

@@ -1,0 +1,190 @@
+{
+ "id": "vs-reel-02-flashlight",
+ "title": "התרמית של אפליקציית הפנס",
+ "tempo": 1.0,
+ "cta_type": "share_to_course",
+ "cover_at": 1.4,
+ "style": "auto",
+ "dna": {
+  "track": "community_privacy",
+  "hook_formula": "paradox_question",
+  "reel_archetype": "student_survival",
+  "product_tie_in": "last_4s_punchline",
+  "cta_trigger": "bio_tool"
+ },
+ "chapters": [
+  {
+   "cue_phrase": "פעם, אפליקציית פנס",
+   "text": "פעם, אפליקציית פנס פשוטה באייפון עשתה מיליוני דולרים. מפנס! איך לעזאזל?"
+  },
+  {
+   "cue_phrase": "כי היא שאבה",
+   "text": "כי היא שאבה את המיקום של המשתמשים ומכרה אותו למפרסמים. ככה עובד כמעט כל חינם באינטרנט:"
+  },
+  {
+   "cue_phrase": "יש שרתים שעולים",
+   "text": "יש שרתים שעולים הון, אז או שמוכרים אותך, או שתוקעים חומת תשלום ברגע הכי לחוץ."
+  },
+  {
+   "cue_phrase": "כשהקמתי את חברותא",
+   "text": "כשהקמתי את חברותא, עקפתי את המשחק. אין לנו שרת. הכול יושב מקומית בדפדפן שלך, ואפילו כשמשתפים קוויז בוואטסאפ, השאלות מקופלות בתוך הלינק. אפס שרתים שווה אפס סיבה לגבות ממך שקל, ואין לי אפילו דרך לראות שנכשלת בחדו״א. חינם בביו."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "editorial-prop-3d",
+   "prop": "flashlight-beam",
+   "title": "תרמית הפנס"
+  },
+  {
+   "on": "מיליוני",
+   "type": "kinetic-counter-crash",
+   "title": "מפנס.",
+   "from": 0,
+   "to": 10,
+   "post": "מיליון+"
+  },
+  {
+   "on": "לעזאזל",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "איך?",
+     "color": "GOLD",
+     "size": 260
+    }
+   ],
+   "mascot": {
+    "who": "blue"
+   }
+  },
+  {
+   "on": "שאבה",
+   "type": "editorial-prop-3d",
+   "prop": "whatsapp-phone",
+   "title": "המיקום שלכם",
+   "mood": "alarm"
+  },
+  {
+   "on": "ומכרה",
+   "type": "editorial-prop-3d",
+   "prop": "money-coins",
+   "title": "ונמכר",
+   "mood": "gold"
+  },
+  {
+   "on": "חינם",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "„חינם”",
+     "color": "GOLD",
+     "size": 220
+    }
+   ],
+   "mood": "gold"
+  },
+  {
+   "on": "שרתים",
+   "type": "editorial-prop-3d",
+   "prop": "server-off",
+   "title": "שרתים עולים",
+   "mood": "terminal"
+  },
+  {
+   "on": "שמוכרים",
+   "type": "punch",
+   "lines": [
+    {
+     "t": "אז מוכרים",
+     "color": "WHITE",
+     "size": 150
+    },
+    {
+     "t": "אותך.",
+     "color": "RED",
+     "size": 260
+    }
+   ],
+   "mood": "alarm",
+   "shake": true
+  },
+  {
+   "on": "שתוקעים",
+   "type": "editorial-prop-3d",
+   "prop": "alarm-clock",
+   "title": "או מנוי",
+   "mood": "alarm"
+  },
+  {
+   "on": "כשהקמתי",
+   "type": "punch",
+   "mood": "win",
+   "lines": [
+    {
+     "t": "0",
+     "color": "SIGN",
+     "size": 420
+    },
+    {
+     "t": "שרתים",
+     "color": "SIGN",
+     "size": 190
+    }
+   ],
+   "mascot": {
+    "who": "both"
+   }
+  },
+  {
+   "on": "מקומית",
+   "type": "editorial-prop-3d",
+   "prop": "house",
+   "title": "הכול אצלכם",
+   "mood": "win"
+  },
+  {
+   "on": "קוויז",
+   "type": "editorial-prop-3d",
+   "prop": "browser-tabs-stack",
+   "title": "בתוך הלינק"
+  },
+  {
+   "on": "מקופלות",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_share_link",
+   "title": "שולחים בקישור"
+  },
+  {
+   "on": "אפס",
+   "type": "editorial-prop-3d",
+   "prop": "lock-shield",
+   "title": "0 ₪",
+   "mood": "win"
+  },
+  {
+   "on": "ואין",
+   "type": "havruta-3d-device-reveal",
+   "clip": "clip_what_if",
+   "title": "הציונים שלכם"
+  },
+  {
+   "on": "בביו",
+   "type": "end-card",
+   "lines": [
+    "שלחו לקבוצה",
+    "של הקורס"
+   ],
+   "note": "אפס שרתים"
+  }
+ ],
+ "caption": "כשמשהו חינם, שווה לשאול מי משלם. בחברותא אין שרת: מה שאתם מכניסים נשאר בדפדפן שלכם.\n\nשמרו ושלחו לקבוצה של הקורס. הקישור בביו @havrutaapp",
+ "tags": [
+  "#סטודנטים",
+  "#פרטיות",
+  "#לימודים",
+  "#אוניברסיטה",
+  "#חברותא"
+ ],
+ "alt": "אפליקציית פנס, מיקום ופרטיות: ריל מונפש על אפליקציות חינמיות, וחברותא, אפליקציית לימודים בלי שרת"
+}
