@@ -1,6 +1,7 @@
 {
   "name": "havruta-social",
   "private": true,
+  "engines": { "node": ">=22.12" },
   "type": "commonjs",
   "scripts": {
     "batch": "node scripts/render_batch.mjs",
@@ -14,6 +15,8 @@
     "reel:batch": "node engine/render.mjs --batch",
     "stories:fetch": "node engine/fetch.mjs",
     "clips:record": "node clips-library/record.mjs",
+    "clips:verify": "node scripts/verify_clips.mjs",
+    "visuals:verify": "node scripts/verify_visuals.mjs",
     "insights:log": "node insights/insights.mjs log",
     "reels:learn": "node insights/insights.mjs learn",
     "reels:status": "node engine/registry.mjs status",
@@ -21,6 +24,7 @@
     "reels:next": "node engine/autopilot.mjs"
   },
   "dependencies": {
+    "@tabler/icons": "3.64.0",
     "ajv": "^8.21.0",
     "gsap": "3.14.2",
     "hyperframes": "0.10.81",

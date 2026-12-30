@@ -37,7 +37,6 @@
 | **לעצור הכול עכשיו** | [Variables](https://github.com/havruta-app/havruta-social/settings/variables/actions) | `PUBLISH_ENABLED` ל-`false` |
 | **פיצ׳ר עלה לאתר** (מיזוג ל-main) | [product_truth.json](config/product_truth.json) | `"status": "dev"` ל-`"status": "live"`, ומעדכנים `app_version` |
 | **פיצ׳ר ירד מהאתר** | [product_truth.json](config/product_truth.json) | `"status": "off"`. גם מה שכבר בתור ומראה אותו לא יעלה |
-| **יומן Google תוקן** | [product_truth.json](config/product_truth.json) | מוחקים את השורה הראשונה ב-`banned_claims` |
 | **אוניברסיטה חדשה נבדקה** | [product_truth.json](config/product_truth.json) | מוסיפים ל-`moodle_line`, ומוחקים את השם שלה מ-`banned_claims` |
 | **Trial Reels** | [studio.json](config/studio.json) | `"trial_reels_enabled": true`. רק אחרי שהאפשרות מופיעה באפליקציה של אינסטגרם |
 | **לכבות נושא** | [tracks.json](config/tracks.json) | `"enabled": false` ליד המסלול |

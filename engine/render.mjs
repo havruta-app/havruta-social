@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { execFileSync, spawnSync } from "node:child_process";
 import { claims } from "../algo/lint_copy.mjs";
 import { direct } from "./director.mjs";
+import { withClips } from "./clips.mjs";
 import { produced, history, styleWeights } from "../insights/insights.mjs";
 
 const need = createRequire(import.meta.url), ROOT = path.resolve(import.meta.dirname, "..");
@@ -36,11 +37,11 @@ export async function renderStory(b, slug, { check = false, style: forced, fresh
   if (!voice) throw new Error("no voice.m4a in the folder");
   // the fetched stories (numbers) are always built by rules, so a newer director builds them again
   const json = path.join(dir, "story.json"), write = () => fs.writeFileSync(json, JSON.stringify(direct(slug, fs.readFileSync(path.join(dir, "script.md"), "utf8")), null, 1));
-  if (!fs.existsSync(json) || (/^\d\d$/.test(slug) && JSON.parse(fs.readFileSync(json, "utf8")).director !== 3)) {
+  if (!fs.existsSync(json) || (/^\d\d$/.test(slug) && JSON.parse(fs.readFileSync(json, "utf8")).director !== 5)) {
     write();
     console.log(`${slug}: story.json built from script.md`);
   }
-  const story = variant(JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8")), settings);
+  const story = variant(withClips(slug, JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"))), settings);
   fs.rmSync(work, { recursive: true, force: true }); fs.mkdirSync(work, { recursive: true });
   fs.copyFileSync(path.join(dir, voice), path.join(work, voice));
   fs.writeFileSync(`${work}/meta.json`, JSON.stringify({ tempo: story.tempo || 1, chapters: story.chapters }));
@@ -63,7 +64,6 @@ export async function renderStory(b, slug, { check = false, style: forced, fresh
   run("ffmpeg", ["-v", "error", "-y", "-i", `${work}/reel.jpg`, path.join(dir, "cover.png")]);
   const caption = `${story.caption}\n\n${(story.tags || []).slice(0, 5).join(" ")}\n`;
   const warnings = claims(`${caption} ${tl.subtitles.flatMap((s) => s.words.map((w) => w[0])).join(" ")}`).map((c) => `check before publishing: ${c}`);
-  for (const s of story.scenes.filter((s) => s.any_clip)) warnings.push(`the app clip (${s.clip}) does not show what the script names ("${s.clip_note || "-"}"): there is no recording of it`);
   for (const w of warnings) console.log(`${slug}: ${w}`);
   fs.writeFileSync(path.join(dir, "caption.txt"), caption); fs.writeFileSync(path.join(dir, "alt.txt"), story.alt + "\n");
   const p = probe(mp4);

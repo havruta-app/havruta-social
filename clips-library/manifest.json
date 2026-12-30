@@ -57,16 +57,141 @@
  {
   "id": "clip_share_link",
   "seconds": 2.53,
-  "shows": ""
+  "shows": "the cheat sheet is shared as a link"
  },
  {
   "id": "clip_study_room",
   "seconds": 3.33,
-  "shows": ""
+  "shows": "a live study room is entered"
  },
  {
   "id": "clip_cheat_sheet",
   "seconds": 3.27,
-  "shows": ""
+  "shows": "the cheat sheet builder"
+ },
+ {
+  "id": "clip_deadlines",
+  "seconds": 3.27,
+  "shows": "the home screen: every submission, by date"
+ },
+ {
+  "id": "clip_syllabus_scan",
+  "seconds": 3.17,
+  "shows": "a syllabus is read and the grade breakdown found is shown"
+ },
+ {
+  "id": "clip_appeal",
+  "seconds": 2.43,
+  "shows": "the appeal generator is filled in"
+ },
+ {
+  "id": "clip_calendar_sync",
+  "seconds": 3.37,
+  "shows": "the calendar, then copying it to Google Calendar on the phone"
+ },
+ {
+  "id": "clip_cloud_backup",
+  "seconds": 3,
+  "shows": "the backup choices: Drive, OneDrive, Dropbox, a folder"
+ },
+ {
+  "id": "clip_prep_board",
+  "seconds": 3,
+  "shows": "the group's task board: to do, writing, review, done"
+ },
+ {
+  "id": "clip_pdf_notes",
+  "seconds": 4.93,
+  "shows": "a line of a PDF is quoted into the note with its page"
+ },
+ {
+  "id": "clip_split_view",
+  "seconds": 3.43,
+  "shows": "a wide screen: the PDF and the notebook side by side"
+ },
+ {
+  "id": "clip_reminders",
+  "seconds": 3.13,
+  "shows": "reminder settings: the phone warns before a submission"
+ },
+ {
+  "id": "clip_focus",
+  "seconds": 3.03,
+  "shows": "the focus timer starts and counts down"
+ },
+ {
+  "id": "clip_lock",
+  "seconds": 4.4,
+  "shows": "a code is typed to create the encrypted vault"
+ },
+ {
+  "id": "clip_search",
+  "seconds": 2.8,
+  "shows": "Ctrl+K: a word is typed and results appear"
+ },
+ {
+  "id": "clip_share_deck",
+  "seconds": 2.97,
+  "shows": "flashcards are shared as a link, on WhatsApp"
+ },
+ {
+  "id": "clip_course_notes",
+  "seconds": 2.53,
+  "shows": "the course's notes, listed by unit"
+ },
+ {
+  "id": "clip_concept_map",
+  "seconds": 3.53,
+  "shows": "the concept map of a course"
+ },
+ {
+  "id": "clip_schedule_builder",
+  "seconds": 2.4,
+  "shows": "building a weekly timetable from real courses"
+ },
+ {
+  "id": "clip_readiness",
+  "seconds": 3.27,
+  "shows": "topics, readiness percent and days to the exam"
+ },
+ {
+  "id": "clip_grades_average",
+  "seconds": 3.27,
+  "shows": "the grades screen with the average"
+ },
+ {
+  "id": "clip_partner",
+  "seconds": 3.27,
+  "shows": "pair work on an assignment: a shared task list"
+ },
+ {
+  "id": "clip_pairing",
+  "seconds": 3.2,
+  "shows": "the card that moves the connections to the phone by QR"
+ },
+ {
+  "id": "clip_feed",
+  "seconds": 3.27,
+  "shows": "the course feed: summaries and questions"
+ },
+ {
+  "id": "clip_group",
+  "seconds": 3.27,
+  "shows": "an encrypted study group"
+ },
+ {
+  "id": "clip_past_exams",
+  "seconds": 3.27,
+  "shows": "past exams and solutions found in the course files"
+ },
+ {
+  "id": "clip_mail",
+  "seconds": 3.27,
+  "shows": "mail tagged by course"
+ },
+ {
+  "id": "clip_study_plan",
+  "seconds": 4.3,
+  "shows": "a two-week study plan is proposed"
  }
 ]
