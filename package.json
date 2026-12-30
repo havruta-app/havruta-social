@@ -14,6 +14,7 @@
     "reel:batch": "node engine/render.mjs --batch",
     "stories:fetch": "node engine/fetch.mjs",
     "clips:record": "node clips-library/record.mjs",
+    "clips:verify": "node scripts/verify_clips.mjs",
     "insights:log": "node insights/insights.mjs log",
     "reels:learn": "node insights/insights.mjs learn",
     "reels:status": "node engine/registry.mjs status",

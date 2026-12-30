@@ -8,7 +8,7 @@ import { slots, dayIn } from "./schedule.mjs";
 import { learn } from "../insights/insights.mjs";
 
 const need = createRequire(import.meta.url), ROOT = path.resolve(import.meta.dirname, "..");
-const STYLES = need("./styles/index.cjs"), { hooks, MASCOTS, GENERAL } = need("./variant.cjs");
+const STYLES = need("./styles/index.cjs"), { hooks, MASCOTS } = need("./variant.cjs");
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch { return d; } };
 const TEMPOS = [1, 1.06, 1.12];
 /** 3 of every 10 reels try something: the 3rd, 6th and 9th. */
@@ -25,10 +25,10 @@ export function choose(options, weights, used, explore) {
 /** The next N stories and what each will look like. No two in a row with the same clip or style, batch to batch too. */
 export function plan(reg, n, { root = ROOT, weights = read("insights/weights.json", {}), except = [], after = null } = {}) {
   const made = Object.values(reg.stories).filter((e) => e.style_id).sort((a, b) => String(a.scheduled || "").localeCompare(String(b.scheduled || "")));
-  const used = { style: made.map((e) => e.style_id), hook: made.map((e) => e.hook_archetype), mascot: made.map((e) => e.mascot), clip: made.map((e) => e.clip_id), tempo: made.map((e) => e.tempo) };
+  const used = { style: made.map((e) => e.style_id), hook: made.map((e) => e.hook_archetype), mascot: made.map((e) => e.mascot), tempo: made.map((e) => e.tempo) };
   let prev = after || made.at(-1) || {};
   const pool = Object.keys(reg.stories).filter((s) => reg.stories[s].status === "waiting" && !except.includes(s) && ready(s, root)).sort(order)
-    .map((slug) => { try { const story = storyOf(slug, root); return { slug, story, clip: clipOf(story) }; } catch (e) { return { slug, error: e.message }; } });
+    .map((slug) => { try { const story = storyOf(slug, root); return { slug, story, clip: clipOf(slug, root) }; } catch (e) { return { slug, error: e.message }; } });
   const picks = [], problems = pool.filter((p) => p.error).map((p) => `${p.slug}: ${p.error}`);
   const open = pool.filter((p) => p.story);
   while (picks.length < n && open.length) {
@@ -38,16 +38,13 @@ export function plan(reg, n, { root = ROOT, weights = read("insights/weights.jso
     if (i < 0) i = open.findIndex(fits);
     if (i < 0) { problems.push(`only stories with ${prev.clip_id} are left, one of them would follow itself: ${open.map((p) => p.slug).join(" ")}`); break; }
     const [p] = open.splice(i, 1), explore = explores(used.style.length);
-    const any = p.story.scenes.some((s) => s.any_clip);
-    const clip = any ? choose(GENERAL.filter((c) => c !== prev.clip_id), weights.clip || {}, used.clip, explore) : p.clip;
     const style = choose(Object.keys(STYLES.styles).filter((s) => s !== prev.style_id), weights.style || {}, used.style, explore);
     const hook = choose(hooks(p.story), weights.hook || {}, used.hook, explore);
     const mascot = p.story.director ? choose(MASCOTS, weights.mascot || {}, used.mascot, explore) : undefined;
     const best = weights.tempo || 1, tempo = !p.story.director ? p.story.tempo || 1 : explore ? choose(TEMPOS.filter((t) => t !== best), {}, used.tempo, true) : best;
-    const pick = { slug: p.slug, title: p.story.title, style_id: style, hook_archetype: hook, mascot, tempo, clip_id: clip, any_clip: any, explore };
+    const pick = { slug: p.slug, title: p.story.title, style_id: style, hook_archetype: hook, mascot, tempo, clip_id: p.clip, explore };
     picks.push(pick); prev = pick;
     for (const k of ["style", "hook", "mascot", "tempo"]) used[k].push(pick[k === "style" ? "style_id" : k === "hook" ? "hook_archetype" : k]);
-    used.clip.push(clip);
   }
   return { picks, problems };
 }
@@ -95,7 +92,7 @@ async function main(args) {
       const plain = { ...pick, hook_archetype: hooks(storyOf(pick.slug))[0], mascot: pick.mascot && "none" };
       let done = null, why = "";
       for (const t of [pick, plain, { ...plain, style_id: other }]) {
-        try { done = { ...t, ...await renderStory(b, t.slug, { style: t.style_id, fresh: true, settings: { tempo: t.tempo, hook: t.hook_archetype, mascot: t.mascot, clip: t.clip_id }, tags: { mascot: t.mascot, explore: t.explore } }) }; break; }
+        try { done = { ...t, ...await renderStory(b, t.slug, { style: t.style_id, fresh: true, settings: { tempo: t.tempo, hook: t.hook_archetype, mascot: t.mascot }, tags: { mascot: t.mascot, explore: t.explore } }) }; break; }
         catch (e) { why = e.message; console.log(`${t.slug}: ${why}`); }
       }
       if (!done) { failed.push({ slug: pick.slug, why }); continue; }

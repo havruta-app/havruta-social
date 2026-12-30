@@ -1,7 +1,8 @@
 // stories/queue.json: where every story stands. npm run reels:status · npm run reels:mark -- <slug> [<slug>...] <status>
 import fs from "node:fs";
 import path from "node:path";
-import { parseScript, direct } from "./director.mjs";
+import { direct } from "./director.mjs";
+import { entry } from "./clips.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 export const STATUSES = ["waiting", "rendered", "queued", "published", "skipped"];
@@ -16,11 +17,11 @@ export function storyOf(slug, root = ROOT) {
   const dir = path.join(root, "stories", slug), md = path.join(dir, "script.md"), json = path.join(dir, "story.json");
   const s = fs.existsSync(json) ? JSON.parse(fs.readFileSync(json, "utf8")) : null;
   // the fetched stories (numbers) built by an older director are built again by the renderer
-  if (s && !(/^\d\d$/.test(slug) && fs.existsSync(md) && s.director !== 3)) return s;
+  if (s && !(/^\d\d$/.test(slug) && fs.existsSync(md) && s.director !== 4)) return s;
   return fs.existsSync(md) ? direct(slug, fs.readFileSync(md, "utf8")) : null;
 }
-/** The clip the story has to show. null: none, or any general one will do. */
-export const clipOf = (story) => story?.scenes.find((s) => s.clip && !s.any_clip)?.clip || null;
+/** The screen the story shows (stories/clip-map.json). Throws when it has none. */
+export const clipOf = (slug, root = ROOT) => entry(slug, root).clip_id;
 export const ready = (slug, root = ROOT) => {
   const dir = path.join(root, "stories", slug);
   return fs.existsSync(dir) && fs.readdirSync(dir).some((f) => VOICE.test(f)) && (fs.existsSync(path.join(dir, "story.json")) || fs.existsSync(path.join(dir, "script.md")));

@@ -24,7 +24,7 @@ test("every story uses scenes and clips that exist, and its words are in its scr
 test("the director makes the same story twice", () => {
   const md = "# ריל 9: בדיקה\n\nקליפ סיום: סימולטור מה אם\n\nבשנת 1969 המחשב קרס. אקסל הפך גנים לתאריכים.\n\nבחברותא רואים מה אם. חינם בביו.";
   assert.deepEqual(direct("x", md), direct("x", md));
-  assert.equal(direct("x", md).scenes.find((s) => s.clip).clip, "clip_what_if");
+  assert.ok(direct("x", md).scenes.some((s) => s.type === "havruta-3d-device-reveal"));
 });
 test("what did well is weighted up", () => {
   const tags = (scene) => ({ hook_archetype: scene, scene_archetypes: [scene], palette: "default", cut_interval_sec: 3, tempo: 1.1, duration_sec: 30, cta_type: "share", clip_id: null });
@@ -43,6 +43,8 @@ function fake(stories, files = {}) {
     fs.writeFileSync(path.join(d, "voice.m4a"), "x");
     fs.writeFileSync(path.join(d, "script.md"), `# ריל: סיפור ${slug}\n\nקליפ סיום: ${clipNote}\n\nמשהו קרה פעם. ואז קרה עוד משהו.\n\nבחברותא זה מסודר. חינם בביו.`);
   }
+  const CLIP = { "מה אם": "clip_what_if", "קבצי ZIP": "clip_course_files", "כרטיסיות": "clip_flashcards" };
+  files = { "stories/clip-map.json": Object.fromEntries(Object.entries(stories).map(([s, n]) => [s, { feature: n, clip_id: CLIP[n] || "clip_quota" }])), ...files };
   for (const [f, v] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), JSON.stringify(v)); }
   return root;
 }
@@ -58,7 +60,7 @@ test("the registry finds folders, skips a twin and follows the publisher", () =>
   assert.deepEqual(R.sync(root).fresh, []);
 });
 test("the autopilot takes only waiting stories, and never the same clip or style twice in a row", () => {
-  const notes = ["מה אם", "מה אם", "מה אם", "קבצי ZIP", "משהו שאין לו קליפ", "עוד משהו", "כרטיסיות", "מה אם"];
+  const notes = ["מה אם", "מה אם", "מה אם", "קבצי ZIP", "משהו", "עוד משהו", "כרטיסיות", "מה אם"];
   const root = fake(Object.fromEntries(notes.map((n, i) => [String(10 + i), n])));
   const { reg } = R.sync(root);
   reg.stories["13"].status = "queued";
@@ -78,4 +80,10 @@ test("one reel every two days, in the evening, not on Shabbat or a taken day", (
     assert.ok(s.time >= "19:30" && s.time <= "20:30" && s.weekday !== "fri" && s.day !== "2027-01-07" && !S.blocked(s.day, s.time, windows), JSON.stringify(s));
     if (i) assert.ok(Date.parse(s.day) - Date.parse(out[i - 1].day) >= 2 * 86400000);
   }
+});
+test("a story without a screen in the map fails, and nothing else is shown instead", async () => {
+  const C = await import("../engine/clips.mjs");
+  const root = fake({ "50": "מה אם" }, { "stories/clip-map.json": {} });
+  assert.throws(() => C.withClips("50", direct("50", "# x\n\nמשהו. ובחברותא זה. חינם בביו."), root), /no clip/);
+  assert.ok(A.plan(R.sync(root).reg, 1, { root }).problems[0].includes("clip-map"));
 });

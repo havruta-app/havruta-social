@@ -1,7 +1,6 @@
 // The autopilot's choices laid over a story: pace, how it opens, which mascot. story.json on disk is not changed.
 const HOOKS = ["editorial-prop-3d", "punch", "3d-era-portal"];
 const MASCOTS = ["none", "gold", "blue", "both"];
-const GENERAL = ["clip_what_if", "clip_quota", "clip_course_files", "clip_flashcards"];
 const words = (s) => String(s).split(/\s+/).filter((w) => /[0-9a-zא-ת]/i.test(w));
 const year = (s) => /(?<!\d)(1[0-9]{3}|20[0-4]\d)(?!\d)/.exec(s)?.[1];
 
@@ -21,9 +20,8 @@ function opening(story, hook) {
   if (hook === "3d-era-portal") return { type: "3d-era-portal", year: year(story.chapters[0].text), title: first.title };
   return first;
 }
-function variant(story, { tempo, hook, mascot, clip } = {}) {
+function variant(story, { tempo, hook, mascot } = {}) {
   const s = structuredClone(story);
-  if (clip) for (const x of s.scenes) if (x.any_clip) x.clip = clip;
   if (tempo) s.tempo = tempo;
   if (hook && s.director && hooks(s).includes(hook)) { s.scenes[0] = opening(s, hook); s.hook_archetype = hook; }
   if (mascot && s.director) {
@@ -35,4 +33,4 @@ function variant(story, { tempo, hook, mascot, clip } = {}) {
   }
   return s;
 }
-module.exports = { variant, hooks, MASCOTS, GENERAL };
+module.exports = { variant, hooks, MASCOTS };
