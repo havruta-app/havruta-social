@@ -1,5 +1,23 @@
 {
-  "snapshots": [],
+  "snapshots": [
+    {
+      "id": "story-01-find",
+      "type": "story",
+      "slot": "20h",
+      "age_h": 21.3,
+      "at": "2026-12-30T14:22:15+00:00",
+      "metrics": {},
+      "unavailable": {
+        "views": "(#10) Not enough viewers for the media to show insights",
+        "reach": "(#10) Not enough viewers for the media to show insights",
+        "shares": "(#10) Not enough viewers for the media to show insights",
+        "replies": "(#10) Not enough viewers for the media to show insights",
+        "navigation": "(#10) Not enough viewers for the media to show insights",
+        "follows": "(#10) Not enough viewers for the media to show insights",
+        "profile_visits": "(#10) Not enough viewers for the media to show insights"
+      }
+    }
+  ],
   "baseline": [
     {
       "id": "old-040969",
