@@ -1,6 +1,7 @@
 {
  "01-lamborghini": {
   "tags": {
+   "style_id": "havruta-3d-navy",
    "hook_archetype": "editorial-prop-3d",
    "scene_archetypes": [
     "editorial-prop-3d",
@@ -24,7 +25,6 @@
    "duration_sec": 36.7,
    "cta_type": "share_to_course",
    "clip_id": "clip_course_files",
-   "style_id": "havruta-3d-navy",
    "made": 1
   }
  },
