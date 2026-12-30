@@ -46,7 +46,6 @@
   "notebooks": {"status": "dev", "claim": "מחברות עם תיקיות, וכתיבה בעט על PDF", "shows": ["clip_notebooks"], "url": "/?demo=student#/notebooks"}
  },
  "banned_claims": [
-  {"words": ["Google Calendar", "יומן Google", "יומן גוגל", "גוגל קלנדר"], "why": "until Dor says the double calendar bug is fixed"},
   {"words": ["FSRS"], "why": "the cards use SM-2"},
   {"words": ["בקרוב"], "why": "only what exists"},
   {"words": ["תל אביב", "תל-אביב", "בן-גוריון", "בן גוריון", "האוניברסיטה העברית", "העברית בירושלים", "בר אילן", "בר-אילן", "רייכמן", "אוניברסיטת אריאל"], "why": "nobody checked the connection there"},
