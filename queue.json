@@ -283,7 +283,7 @@
       ],
       "cover": "media/g2-cc-free.jpg",
       "caption": "ההגשה מחר ב-23:55, ועוד לא מצאתם שעה להיפגש? 47 הודעות על ״מתי כולם יכולים״.\n\nכל אחד שולח קישור עם השעות הפנויות שלו, ורואים את השעות של כולם יחד. בקישור אין שמות קורסים ואין ציונים.\n\nשלחו לקבוצה של הפרויקט. הקישור בביו.\n\n#סטודנטים #עבודהבקבוצה #אוניברסיטה #מכללה #פרויקט",
-      "status": "ready",
+      "status": "reserve",
       "origin": "g2-cc-free",
       "features": [
         "free_hours"
@@ -307,6 +307,46 @@
         "post_hour": "evening_19_20",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "vs-reel-01-lamborghini",
+      "type": "reel",
+      "media": [
+        "media/vs-reel-01-lamborghini.mp4"
+      ],
+      "cover": "media/vs-reel-01-lamborghini.jpg",
+      "caption": "למבורגיני נולדה מעצבים על פרארי. חברותא נולדה מעצבים על מודל.\n\nשלחו לקבוצה של הקורס, לפני ההגשה הבאה. ההדגמה פתוחה, הקישור בביו @havrutaapp\n\n#סטודנטים #מודל #לימודים #אוניברסיטה #חברותא",
+      "status": "ready",
+      "origin": "vs-reel-01-lamborghini",
+      "features": [
+        "course_files",
+        "what_if"
+      ],
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "moodle_chaos",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "havruta-3d-navy",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "01-lamborghini",
+        "concept": "vs-reel-01-lamborghini",
+        "title": "הנקמה של למבורגיני",
+        "hook_type": "voice_story",
+        "hook_formula": "absurd_problem",
+        "reel_archetype": "moodle_roast",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 36.7,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "publish_at": "2027-01-02T20:37:00+02:00"
     },
     {
       "id": "g3-st-pen",
