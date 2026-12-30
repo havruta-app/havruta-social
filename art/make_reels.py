@@ -229,4 +229,6 @@ if __name__ == "__main__":
                 "payoff": {"title": pay, "clip": clip, "badge": "חינם בביו"},
                 "dna": {"source": "voice_story", "generation": 1, "track": track, "reel_archetype": arch, "hook_formula": hook, "visual_style": "ai_comic_3plus1",
                         "product_tie_in": "last_4s_punchline", "cta_trigger": "bio_tool", "theme_skin": "havruta_midnight", "audio_bed": "bed_clean_groove"}}
+        if name == "reel-05":
+            meta["claims_ok"] = ["no time promises: תוך 14 שניות"]  # Dor, 30.12: part of the story
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

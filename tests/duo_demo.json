@@ -1,0 +1,8 @@
+{"title": "דוגמת דו-שיח", "scenes": [
+ {"type": "duo-dialogue", "title": "לילה לפני מבחן", "dialogue": [
+  {"speaker": "gold", "text": "איפה הקובץ של הרצאה 3?!", "mood": "panic"},
+  {"speaker": "blue", "text": "הורדתם אותו 8 פעמים", "mood": "smug"},
+  {"speaker": "gold", "text": "ועדיין לא מוצאים", "mood": "shock"},
+  {"speaker": "blue", "text": "כל הקורס ב-ZIP אחד", "mood": "win"}]},
+ {"on": "-", "type": "havruta-3d-device-reveal", "clip": "clip_course_files", "title": "בחברותא"}
+]}

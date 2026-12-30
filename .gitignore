@@ -12,3 +12,12 @@ models/
 ComfyUI/
 *.safetensors
 *.gguf
+# the story runner: voice notes and what was rendered stay on the computer (the repo is public)
+stories/*/voice.*
+stories/*/*.mp4
+stories/*/cover.png
+stories/*/caption.txt
+stories/*/alt.txt
+stories/*/media/
+# fetched by npm run stories:fetch; only hand-made stories are kept in git
+stories/[0-9][0-9]/

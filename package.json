@@ -9,7 +9,13 @@
     "models": "node scripts/get_models.mjs",
     "studio": "node scripts/studio.mjs",
     "check:gpu": "node scripts/check_3060_env.mjs",
-    "reels:local": "node scripts/reels_local.mjs"
+    "reels:local": "node scripts/reels_local.mjs",
+    "reel:render": "node engine/render.mjs",
+    "reel:batch": "node engine/render.mjs --batch",
+    "stories:fetch": "node engine/fetch.mjs",
+    "clips:record": "node clips-library/record.mjs",
+    "insights:log": "node insights/insights.mjs log",
+    "reels:learn": "node insights/insights.mjs learn"
   },
   "dependencies": {
     "ajv": "^8.21.0",

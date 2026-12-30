@@ -8,6 +8,7 @@ const page = (body, css, w, h, dur, audio, loop, fit) => `<!doctype html><html l
 async function project(html, extra = {}) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "hv-")); fs.mkdirSync(d + "/a/clips", { recursive: true });
   for (const f of ["logo.svg", "motion.js", "grain.png", "fonts"]) fs.cpSync(path.join(__dirname, f), `${d}/a/${f}`, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "assets/duo.webp"), `${d}/a/duo.webp`);
   for (const [, f] of html.matchAll(/a\/shots\/([\w.-]+\.jpg)/g)) { fs.mkdirSync(d + "/a/shots", { recursive: true }); fs.copyFileSync(path.join(__dirname, "shots", f), `${d}/a/shots/${f}`); }
   for (const f of new Map([...html.matchAll(/a\/clips\/([\w-]+)-end\.jpg/g)].map((m) => [m[1], 1])).keys()) { fs.copyFileSync(path.join(ROOT, `assets/clips/${f}.mp4`), `${d}/a/clips/${f}.mp4`); await exec("ffmpeg", ["-v", "error", "-y", "-sseof", "-0.2", "-i", `${d}/a/clips/${f}.mp4`, "-update", "1", "-q:v", "2", `${d}/a/clips/${f}-end.jpg`]); }
   for (const [to, from] of Object.entries(extra)) { fs.mkdirSync(path.dirname(`${d}/${to}`), { recursive: true }); fs.copyFileSync(from, `${d}/${to}`); }
@@ -67,8 +68,8 @@ async function reel(b, id, T, { skin, bed }, out) {
 const browser = () => { const full = chromium.executablePath(), root = process.env.PLAYWRIGHT_BROWSERS_PATH || path.resolve(full, "../../.."); try { for (const d of fs.readdirSync(root).filter((x) => /^chromium_headless_shell-\d/.test(x)).sort().reverse()) for (const s of fs.readdirSync(path.join(root, d))) for (const n of ["chrome-headless-shell", "headless_shell"]) if (fs.existsSync(path.join(root, d, s, n))) return path.join(root, d, s, n); } catch {} return full; };
 async function film(id, dir, out, o = {}) {
   const env = { ...process.env, DO_NOT_TRACK: "1", HYPERFRAMES_RENDER_LOCK: "off", HYPERFRAMES_BROWSER_PATH: browser() };
-  await exec(process.execPath, [path.join(ROOT, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", dir, "-o", `${dir}/raw.mp4`, "-f", String(V.fps), "--crf", "14", "--keyframe-interval", "2", "-w", "4", "--strict", "--quiet"], { maxBuffer: 1e8, timeout: o.timeout || 300000, env });
-  await exec("ffmpeg", ["-v", "error", "-y", "-i", dir + "/raw.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", String(o.crf || V.crf), "-maxrate", `${o.max_mbps || V.max_mbps}M`, "-bufsize", `${(o.max_mbps || V.max_mbps) * 2}M`, "-pix_fmt", "yuv420p", "-g", String(V.fps * 2), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-use_editlist", "0", "-movflags", "+faststart", `${out}/${id}.mp4`]);
+  await exec(process.execPath, [path.join(ROOT, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", dir, "-o", `${dir}/raw.mp4`, "-f", String(o.fps || V.fps), "--crf", "14", "--keyframe-interval", "2", "-w", "4", "--strict", "--quiet"], { maxBuffer: 1e8, timeout: o.timeout || 300000, env });
+  await exec("ffmpeg", ["-v", "error", "-y", "-i", dir + "/raw.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", String(o.crf || V.crf), "-maxrate", `${o.max_mbps || V.max_mbps}M`, "-bufsize", `${(o.max_mbps || V.max_mbps) * 2}M`, "-pix_fmt", "yuv420p", "-g", String((o.fps || V.fps) * 2), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-use_editlist", "0", "-movflags", "+faststart", `${out}/${id}.mp4`]);
   fs.rmSync(dir, { recursive: true, force: true });
 }
 async function stills(b, id, T, { skin }, w, h, out) {

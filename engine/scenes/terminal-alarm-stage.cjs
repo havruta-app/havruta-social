@@ -1,0 +1,10 @@
+// A glowing telemetry screen with scanlines, radar and a warning. p: title, code, lines, label
+const { U, plate, tw, esc } = require("./common.cjs");
+module.exports = { mood: "terminal", sfx: [["glitch", 0], ["tick", 0.5], ["tick", 0.9], ["buzzer_soft", 1.2]], draw: (p, a, len) => {
+  const G = "#7CFFB2";
+  return `<div style="position:absolute;left:90px;top:390px;width:900px;height:740px;border-radius:48px;border:4px solid ${G}88;background:#02120d;box-shadow:0 0 90px ${G}55,0 50px 100px #000c;overflow:hidden"${tw([a, 0.5, { scaleY: 0.02, opacity: 0, transformPerspective: 1200 }, { scaleY: 1, opacity: 1, rotationX: 6 }, "power4.out"], [a + 0.5, len, { rotationY: -5 }, { rotationY: 5 }, "sine.inOut"])}>` +
+    `<svg width=900 height=740 style="position:absolute;left:0;top:0">${[120, 220, 320].map((r) => `<circle cx=450 cy=390 r=${r} fill=none stroke="${G}33" stroke-width=4 />`).join("")}<g${tw([a, len, { rotation: 0, svgOrigin: "450 390" }, { rotation: 620, svgOrigin: "450 390" }, "none"])}><path d="M450 390L770 390A320 320 0 0 0 727 230Z" fill="${G}44"/></g></svg>` +
+    `<div style="position:absolute;left:0;width:100%;top:70px;text-align:center;font:900 ${String(p.code).length > 8 ? 110 : 160}px Rubik;color:${U.GOLD};text-shadow:0 0 40px ${U.GOLD}"${tw([a + 0.4, 0.15, { opacity: 0 }, { opacity: 1 }, "steps(2)"], [a + 0.9, 0.12, { opacity: 1 }, { opacity: 0.25 }, "steps(1)"], [a + 1.05, 0.12, { opacity: 0.25 }, { opacity: 1 }, "steps(1)"])} dir=ltr><span data-t>${esc(p.code)}</span></div>` +
+    (p.lines || []).map((t, i) => `<div style="position:absolute;right:60px;top:${360 + i * 92}px;font:700 44px Rubik;color:${G};direction:rtl"${tw([a + 0.6 + i * 0.35, 0.3, { opacity: 0, x: 60 }, { opacity: 1, x: 0 }])}><span data-t>${esc(t)}</span></div>`).join("") +
+    `<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 5px,#0006 5px 8px)"></div></div>` + (p.title ? plate(p.title, { y: 236, when: a }) : "") + (p.label ? plate(p.label, { y: 1060, size: 56, bg: U.RED, when: a + Math.min(1.4, len * 0.6) }) : "");
+} };

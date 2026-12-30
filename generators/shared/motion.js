@@ -28,6 +28,8 @@
     root.append(again);
   }
   const tl = gsap.timeline({ paused: true });
+  // Any movement, written where the thing is: data-tw='[[at, seconds, from, to, ease]]' (kinetic reels).
+  root.querySelectorAll("[data-tw]").forEach((e) => JSON.parse(e.dataset.tw).forEach(([at, d, from, to, ease], i) => tl.fromTo(e, from, { ...to, duration: d, ease: ease || "power2.out", immediateRender: i === 0 && at <= 0.02 }, Math.max(0, at))));
   const M = {
     // A still picture that is never still (voice_story): data-kb says which way the camera goes.
     kb: (e, a, d) => { const [s0, s1, x, y] = e.dataset.kb.split(",").map(Number); tl.fromTo(e, { scale: s0, xPercent: 0, yPercent: 0 }, { scale: s1, xPercent: x, yPercent: y, duration: d, ease: "sine.inOut" }, a); },

@@ -1,0 +1,29 @@
+{
+ "01-lamborghini": {
+  "tags": {
+   "hook_archetype": "editorial-prop-3d",
+   "scene_archetypes": [
+    "editorial-prop-3d",
+    "editorial-prop-3d",
+    "ui-chaos-simulator",
+    "punch",
+    "kinetic-counter-crash",
+    "punch",
+    "punch",
+    "ui-chaos-simulator",
+    "ui-chaos-simulator",
+    "punch",
+    "ui-chaos-simulator",
+    "havruta-3d-device-reveal",
+    "havruta-3d-device-reveal",
+    "end-card"
+   ],
+   "palette": "default",
+   "cut_interval_sec": 2.62,
+   "tempo": 1.12,
+   "duration_sec": 36.7,
+   "cta_type": "share_to_course",
+   "clip_id": "clip_course_files"
+  }
+ }
+}

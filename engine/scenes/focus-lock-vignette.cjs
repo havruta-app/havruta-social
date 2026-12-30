@@ -1,0 +1,9 @@
+// The room goes quiet around one ring. p: title, time, friends, label
+const { U, plate, tw, esc } = require("./common.cjs");
+module.exports = { mood: "night", sfx: [["heart", 0.2], ["heart", 1.1], ["chime", 1.6]], draw: (p, a, len) => {
+  const halo = [0, 1, 2].map((i) => `<div style="position:absolute;left:${540 - 300 - i * 70}px;top:${720 - 300 - i * 70}px;width:${600 + i * 140}px;height:${600 + i * 140}px;border-radius:50%;border:6px solid ${U.GREEN}${["88", "55", "33"][i]}"${tw([a + i * 0.15, 1, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1 }, "power2.out"], [a + 1.2, Math.max(0.4, len - 1.2), { scale: 1 }, { scale: 1.08 }, "sine.inOut"])}></div>`).join("");
+  return halo + U.svg(290, 470, 500, 500, `<circle cx="250" cy="250" r="210" fill="#0b1428"/><circle cx="250" cy="250" r="210" fill="none" stroke="${U.GREEN}" stroke-width="30" pathLength="1" stroke-dasharray="1" transform="rotate(-90 250 250)"${tw([a, len, { strokeDashoffset: 0.02 }, { strokeDashoffset: 0.6 }, "none"])}/>`, "0 0 500 500") +
+    `<div style="position:absolute;left:0;width:1080px;top:650px;text-align:center;font:900 130px Rubik;color:#fff" dir=ltr><span data-t>${esc(p.time || "25:00")}</span></div>` +
+    Array.from({ length: p.friends ?? 2 }, (_, i) => `<div style="position:absolute;left:${[60, 830, 445][i % 3]}px;top:${i === 2 ? 1000 : 640}px;width:190px;height:190px;filter:drop-shadow(0 0 40px ${["#7CC4FA", U.GREEN, "#B79CED"][i % 3]})"${tw([a + 0.4 + i * 0.35, 0.5, { x: i ? 500 : -500, opacity: 0 }, { x: 0, opacity: 1 }, "back.out(1.5)"])}>${U.PERSON(["#7CC4FA", U.GREEN, "#B79CED"][i % 3])}</div>`).join("") +
+    `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 30%,#000b 80%)"${tw([a, 0.8, { opacity: 0 }, { opacity: 1 }])}></div>` + (p.title ? plate(p.title, { y: 236, when: a }) : "") + (p.label ? plate(p.label, { y: 1050, size: 62, bg: U.GOLD, ink: "#101b33", when: a + 1 }) : "");
+} };

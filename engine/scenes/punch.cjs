@@ -1,0 +1,12 @@
+// Words that hit: the hook, the turn, the punchline. p: lines [{t, color, size}], shake
+const { U, plate } = require("./common.cjs");
+module.exports = { mood: "night", sfx: [["hit", 0]], draw: (p, a, len) => {
+  let y = p.y || 420;
+  const out = (p.lines || []).map((l, i) => {
+    const size = l.size || 130, html = l.plate ? plate(l.t, { y, size, bg: { RED: U.RED, GOLD: U.GOLD, GREEN: U.GREEN }[l.color] || "#101b33", ink: l.color === "GOLD" || l.color === "GREEN" ? "#101b33" : "#fff", when: a + i * 0.28, tilt: i % 2 ? 2 : -2 })
+      : U.title(l.t, { y, size, color: { RED: U.RED, GOLD: U.GOLD, GREEN: U.GREEN, SIGN: "sign" }[l.color] || "#fff", at: a + i * 0.28, x: 80, w: 920 });
+    y += size * 1.45 + 24;
+    return html;
+  }).join("");
+  return `<div style="position:absolute;inset:0"${p.shake ? U.shake(a + 0.1, 0.5) : ""}>${out}</div>` + (p.shake ? U.flash(a) : "");
+} };

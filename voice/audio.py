@@ -40,12 +40,12 @@ def seconds(f):
         return w.getnframes() / w.getframerate()
 
 
-def clean(src, out):
+def clean(src, out, tempo=1.0):
     """Light noise removal, even loudness, and every pause longer than 0.18s cut to 0.12s."""
     stop, keep, db = CFG["cut_pauses_longer_than"], CFG["leave_pause"], CFG["silence_db"]
     tmp = str(out) + ".raw.wav"
-    ffmpeg("-i", str(src), "-vn", "-ac", "1", "-ar", "48000", "-af", "highpass=f=70,afftdn=nr=10:nf=-30,loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", tmp)
-    ffmpeg("-i", tmp, "-af", f"silenceremove=start_periods=1:start_threshold={db}dB:start_silence=0.05:stop_periods=-1:stop_duration={stop}:stop_threshold={db}dB:stop_silence={keep}",
+    ffmpeg("-i", str(src), "-vn", "-ac", "1", "-ar", "48000", "-af", "highpass=f=80,afftdn=nr=10:nf=-30,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", tmp)
+    ffmpeg("-i", tmp, "-af", f"silenceremove=start_periods=1:start_threshold={db}dB:start_silence=0.05:stop_periods=-1:stop_duration={stop}:stop_threshold={db}dB:stop_silence={keep}" + (f",atempo={tempo}" if tempo != 1 else ""),
            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out))
     os.remove(tmp)
 
@@ -227,7 +227,7 @@ if __name__ == "__main__":
     folder, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8-sig"))
-    clean(voice_file(folder), out / "voice.wav")
+    clean(voice_file(folder), out / "voice.wav", float(meta.get("tempo", 1)))
     dur = seconds(out / "voice.wav")
     if not CFG["min_seconds"] <= dur <= CFG["max_seconds"]:
         raise SystemExit(f"the voice is {dur:.0f} seconds after cutting the pauses; allowed {CFG['min_seconds']} to {CFG['max_seconds']}")

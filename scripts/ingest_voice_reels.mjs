@@ -51,7 +51,7 @@ async function make(dir, name, b, OUT, film_) {
   const id = `vs-${m.id.replace(/_/g, "-")}`, said = [m.title, m.caption, m.payoff?.title, ...(m.hashtags || []), ...m.chapters.flatMap((c) => [c.label, c.text, c.chart_data && JSON.stringify(c.chart_data)])].filter(Boolean).join("\n").replace(/\[\[|\]\]/g, "");
   const test = name.startsWith("_test"), taken = [...read("queue.json").items, ...read("published.json").items, ...read("voice_ready.json").items];
   if (!test && taken.some((i) => i.id === id)) throw new Error(`there is already a piece called ${id}: give meta.json a new id`);
-  bad = claims(said); if (bad.length) throw new Error("not true or not allowed: " + bad.join("; "));
+  bad = claims(said).filter((x) => !(m.claims_ok || []).includes(x)); if (bad.length) throw new Error("not true or not allowed: " + bad.join("; "));
   const work = path.join(OUT, "work", id); fs.mkdirSync(work, { recursive: true });
   const files = { images: {}, puppets, voice: path.join(work, "voice.wav") };
   for (const [k, f] of Object.entries(images)) { run("ffmpeg", ["-v", "error", "-y", "-i", path.join(dir, f), "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-frames:v", "1", "-q:v", "3", `${work}/${k}.jpg`]); files.images[`a/img/${k}.jpg`] = `${work}/${k}.jpg`; }
@@ -64,7 +64,8 @@ async function make(dir, name, b, OUT, film_) {
     files.images[`a/img/${k}.mp4`] = `${work}/${k}.mp4`;
   }
   console.log(`${id}: ${run("python3", ["voice/audio.py", dir, work]).split("\n").join(" | ")}`);
-  const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`)); bad = claims(tl.transcript);
+  // meta.claims_ok: exact findings Dor read and accepted for this piece (a line of a story, not a promise about the site).
+  const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`)); bad = claims(tl.transcript).filter((x) => !(m.claims_ok || []).includes(x));
   // A preview never leaves this computer, so it is filmed and the problem is only said; anything bound for the queue stops here.
   if (bad.length && args.includes("--no-publish")) console.log(`${id}: NOT FOR PUBLISHING as it is, said in the recording: ${bad.join("; ")}`);
   else if (bad.length) throw new Error("said in the recording: " + bad.join("; "));

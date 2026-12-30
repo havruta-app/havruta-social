@@ -1,0 +1,72 @@
+[
+ {
+  "id": "clip_exam_grade",
+  "seconds": 2.93,
+  "shows": "the public calculator: numbers are typed and the needed exam grade changes to 83.8"
+ },
+ {
+  "id": "clip_what_if",
+  "seconds": 2.97,
+  "shows": "a new grade is typed in the demo and the average jumps"
+ },
+ {
+  "id": "clip_moodle_diff",
+  "seconds": 3.73,
+  "shows": "the list of what changed in the courses opens"
+ },
+ {
+  "id": "clip_course_files",
+  "seconds": 3.8,
+  "shows": "18 course files are chosen and go into one ZIP"
+ },
+ {
+  "id": "clip_flashcards",
+  "seconds": 3.8,
+  "shows": "a flashcard turns over and gets a mark"
+ },
+ {
+  "id": "clip_miluim",
+  "seconds": 3.47,
+  "shows": "service dates are entered, missed lessons appear"
+ },
+ {
+  "id": "clip_timetable",
+  "seconds": 3.53,
+  "shows": "the weekly timetable opens on a lesson"
+ },
+ {
+  "id": "clip_board",
+  "seconds": 3.57,
+  "shows": "two axes are drawn on the shared whiteboard"
+ },
+ {
+  "id": "clip_quota",
+  "seconds": 3.73,
+  "shows": "8 of 10 is written down, and the count appears"
+ },
+ {
+  "id": "clip_free",
+  "seconds": 3.27,
+  "shows": "busy hours are marked for a common free time"
+ },
+ {
+  "id": "clip_notebooks",
+  "seconds": 4.4,
+  "shows": "a PDF in the notebooks, marked with a highlighter and a pen (next version only)"
+ },
+ {
+  "id": "clip_share_link",
+  "seconds": 2.53,
+  "shows": ""
+ },
+ {
+  "id": "clip_study_room",
+  "seconds": 3.33,
+  "shows": ""
+ },
+ {
+  "id": "clip_cheat_sheet",
+  "seconds": 3.27,
+  "shows": ""
+ }
+]

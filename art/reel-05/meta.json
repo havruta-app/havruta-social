@@ -255,5 +255,8 @@
     "cta_trigger": "bio_tool",
     "theme_skin": "havruta_midnight",
     "audio_bed": "bed_clean_groove"
-  }
+  },
+  "claims_ok": [
+    "no time promises: תוך 14 שניות"
+  ]
 }

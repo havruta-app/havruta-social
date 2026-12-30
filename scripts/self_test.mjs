@@ -47,6 +47,7 @@ await test("the radar never suggests a comment on a sensitive post", async () =>
 });
 await test("voice reels: meta.json, cue alignment, priority, report", () => [...run("python3", "tests/test_voice.py"), ...run("node", "--test", "tests/test_voice.mjs")]);
 await test("home computer: style, ComfyUI, safe zones, voice samples", () => [...run("python3", "tests/test_dataset.py"), ...run("node", "--test", "tests/test_local.mjs")]);
+await test("story engine: scenes, director, insights", () => run("node", "--test", "tests/test_engine.mjs"));
 await test("the queue", () => run("python3", "bot/check_queue.py"));
 await test("no secrets, no media in main", () => {
   const files = spawnSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).stdout.trim().split("\n").filter((f) => fs.existsSync(path.join(ROOT, f))), out = [];
