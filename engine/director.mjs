@@ -54,9 +54,11 @@ export function direct(slug, md) {
   });
   const last = sentences.slice(reveal).join(" ");
   const clips = CLIPS.filter(([re]) => re.test(clipNote + " " + last)).map(([, c]) => c);
-  scenes.push({ on: words(sentences[reveal])[0].replace(/[^0-9a-zא-ת]/gi, ""), type: "havruta-3d-device-reveal", clip: clips[0] || "clip_what_if", title: "בחברותא" });
+  scenes.push({ on: words(sentences[reveal])[0].replace(/[^0-9a-zא-ת]/gi, ""), type: "havruta-3d-device-reveal", clip: clips[0] || "clip_what_if", title: "בחברותא",
+    // no recording shows what this script names: the autopilot may show any general one, and says so
+    ...(clips.length ? {} : { any_clip: true, clip_note: clipNote }) });
   scenes.push({ on: "בביו", type: "end-card", lines: ["שלחו לקבוצה", "של הקורס"] });
   const chapters = paragraphs.map((t) => ({ cue_phrase: words(t).slice(0, 3).join(" "), text: t }));
-  return { director: 2, title, style: "auto", tempo: w.tempo || 1, hook_archetype: "editorial-prop-3d", cta_type: "share_to_course",
+  return { director: 3, title, style: "auto", tempo: w.tempo || 1, hook_archetype: "editorial-prop-3d", cta_type: "share_to_course",
     chapters, scenes, caption: `${title}.\n\nשלחו לקבוצה של הקורס. הקישור בביו @havrutaapp`, tags: ["#סטודנטים", "#לימודים", "#אוניברסיטה", "#מבחנים", "#חברותא"], alt: `${title}: ריל מונפש לסטודנטים, ובסופו חברותא, אפליקציית לימודים חינמית` };
 }

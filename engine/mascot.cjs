@@ -44,7 +44,7 @@ function sidekick(p, a, len, env) {
   const list = p.who === "both" ? ["gold", "blue"] : [p.who || "gold"];
   return list.map((who, i) => {
     const left = who === "gold", at = a + 0.25 + i * 0.15, floor = 1298;
-    const say = p.say && i === 0 ? `<div style="position:absolute;${left ? "left" : "right"}:170px;top:${floor - 170}px;background:#fff;color:#101b33;border:7px solid ${GLOW[who]};border-radius:44px;padding:16px 34px 22px;font:900 50px Rubik;direction:rtl;white-space:nowrap;box-shadow:0 20px 40px #0008"${tw([at + 0.25, 0.3, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }, "back.out(2.2)"])}><span data-t>${esc(p.say)}</span></div>` : "";
+    const say = p.say && i === 0 ? `<div data-bubble style="position:absolute;${left ? "left" : "right"}:170px;top:${floor - 170}px;background:#fff;color:#101b33;border:7px solid ${GLOW[who]};border-radius:44px;padding:16px 34px 22px;font:900 50px Rubik;direction:rtl;white-space:nowrap;box-shadow:0 20px 40px #0008"${tw([at + 0.25, 0.3, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }, "back.out(2.2)"])}><span data-t>${esc(p.say)}</span></div>` : "";
     return `<div data-mascot style="position:absolute;${left ? "left:20px" : "right:20px"};top:${floor - height}px"${tw([at, 0.45, { x: left ? -300 : 300, rotation: left ? -18 : 18 }, { x: 0, rotation: left ? 4 : -4 }, "back.out(1.6)"])}>${sprite(who, { height, env, a: at, b: a + len })}</div>${say}`;
   }).join("");
 }

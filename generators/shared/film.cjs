@@ -32,11 +32,23 @@ const measure = (p, t, reel, still) => p.evaluate(([t, reel, still, Z]) => {
   if (reel && document.querySelector(".ksub")) {
     const seen = (e) => { if (getComputedStyle(e).visibility === "hidden") return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; return o > 0.6; };
     const boxOf = (e) => { if (e.tagName === "IMG") return e.getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
-    const things = [...document.querySelectorAll("[data-t], .ksub b, [data-mascot] img")].filter(seen).map((e) => ({ e, b: boxOf(e), kind: e.closest(".ksub") ? "subtitle" : e.tagName === "IMG" ? "mascot" : e.closest("[data-mascot]") || e.parentElement.closest("[data-mascot]") ? "bubble" : "text", name: (e.textContent || "").trim().slice(0, 24) || "mascot" }));
+    const things = [...document.querySelectorAll("[data-t], .ksub b, [data-mascot] img")].filter(seen).map((e) => ({ e, b: boxOf(e), kind: e.closest(".ksub") ? "subtitle" : e.tagName === "IMG" ? "mascot" : e.closest("[data-mascot], [data-bubble]") ? "bubble" : "text", name: (e.textContent || "").trim().slice(0, 24) || "mascot" }));
     for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) { const x = things[i], y = things[j];
       if ((x.kind === "subtitle" && y.kind === "subtitle") || (x.kind === "mascot" && y.kind === "mascot") || x.e.contains(y.e) || y.e.contains(x.e)) continue;
       if (x.b.left < y.b.right - 12 && x.b.right > y.b.left + 12 && x.b.top < y.b.bottom - 16 && x.b.bottom > y.b.top + 16) out.push(`overlap: ${x.kind} "${x.name}" on ${y.kind} "${y.name}" at ${t}s`); }
     for (const x of things) if (x.kind === "text" && x.b.bottom > 1300) out.push(`below the stage: "${x.name}" at ${t}s`);
+    // Story reels: the stage is y 220 to 1050, the mascot's band is below it, the words are 400 to 435 from the bottom.
+    for (const x of things) {
+      const beat = x.e.closest("[data-beat]");
+      if (x.kind === "text" && beat && t - beat.dataset.from >= 0.9 && (x.b.bottom > 1062 || x.b.top < 200)) out.push(`outside the stage: "${x.name}" [${Math.round(x.b.top)},${Math.round(x.b.bottom)}] at ${t}s`);
+      if (x.kind === "mascot" && x.b.width > 220) out.push(`mascot wider than 220px at ${t}s`);
+    }
+    for (const e of document.querySelectorAll("[data-stage]")) {
+      const beat = e.closest("[data-beat]"); if (!beat || t - beat.dataset.from < 0.9 || !seen(e)) continue;
+      const b = e.getBoundingClientRect(); if (b.bottom > 1062 || b.top < 200) out.push(`picture outside the stage: ${e.dataset.stage} [${Math.round(b.top)},${Math.round(b.bottom)}] at ${t}s`);
+    }
+    const beats = new Set(things.map((x) => x.e.closest("[data-beat]")).filter(Boolean)); if (beats.size > 1) out.push(`text of two scenes at once at ${t}s`);
+    for (const e of document.querySelectorAll(".ksub")) { if (getComputedStyle(e).visibility === "hidden") continue; const low = H - e.getBoundingClientRect().bottom; if (low < 400 || low > 435) out.push(`subtitles ${Math.round(low)}px from the bottom at ${t}s`); }
   }
   // A part with its own times stays on when the scene around it is over, unless it has an end.
   const on = (e) => getComputedStyle(e).visibility !== "hidden", timed = (e) => e.style.getPropertyValue("--s");
@@ -68,9 +80,11 @@ async function reel(b, id, T, { skin, bed }, out) {
   // A template with its own sound and length (voice_story: Dor's voice) says so; the rest are mixed here.
   if (T.audio) await T.audio(dir + "/a/s.wav"); else { fs.writeFileSync(dir + "/s.json", JSON.stringify({ dur: T.dur, sfx: [...T.sfx, [T.dur - V.loop_seconds, "whoosh"]].filter(([t]) => t >= 0 && t < T.dur), bed, mix: studio.audio })); await exec(PY, [path.join(__dirname, "sound.py"), dir + "/s.json", dir + "/a/s.wav"]); }
   if (!T.audio && (T.dur < V.min_seconds || T.dur > V.max_seconds)) bad.add(`${T.dur}s long, allowed ${V.min_seconds} to ${V.max_seconds}: ${T.dur > V.max_seconds ? "fewer or shorter texts" : "more texts"}`);
-  for (let t = 0; t < T.dur - V.loop_seconds; t += 0.25) (await measure(p, K.r2(t), true)).forEach((x) => bad.add(x));
+  const times = [...(T.at || []).flatMap((a) => [a - 0.02, a + 0.02])];
+  for (let t = 0; t < T.dur - V.loop_seconds; t += 0.25) times.push(t);
+  for (const t of times) if (t >= 0 && t < T.dur - V.loop_seconds) (await measure(p, K.r2(t), true)).forEach((x) => bad.add(x));
   const [gap, from] = await pace(p, T.dur - V.loop_seconds); if (!T.audio && gap > V.longest_beat_seconds) bad.add(`nothing new for ${gap.toFixed(1)}s from ${from.toFixed(1)}s`);
-  if (!bad.size) { await p.evaluate(forGrid, T.cover ?? 0.6); if (T.coverHide) await p.addStyleTag({ content: `${T.coverHide}{display:none}` }); await p.screenshot({ path: `${out}/${id}.jpg`, type: "jpeg", quality: 92 }); }
+  if (!bad.size && !T.noCover) { await p.evaluate(forGrid, T.cover ?? 0.6); if (T.coverHide) await p.addStyleTag({ content: `${T.coverHide}{display:none}` }); await p.screenshot({ path: `${out}/${id}.jpg`, type: "jpeg", quality: 92 }); }
   await p.close(); if (bad.size) fs.rmSync(dir, { recursive: true, force: true }); return { bad: [...bad].slice(0, 6), dir };
 }
 /** The small headless Chrome films a third faster. Without it, the ordinary one does the job. */

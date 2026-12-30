@@ -34,3 +34,48 @@ test("what did well is weighted up", () => {
   I.produced("a", tags("good"));
   assert.equal(JSON.parse(fs.readFileSync(path.join(process.env.HAVRUTA_INSIGHTS, "performance.json"))).a.insights.views, 1000);
 });
+
+const R = await import("../engine/registry.mjs"), A = await import("../engine/autopilot.mjs"), S = await import("../engine/schedule.mjs");
+function fake(stories, files = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "reels-"));
+  for (const [slug, clipNote] of Object.entries(stories)) {
+    const d = path.join(root, "stories", slug); fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, "voice.m4a"), "x");
+    fs.writeFileSync(path.join(d, "script.md"), `# ריל: סיפור ${slug}\n\nקליפ סיום: ${clipNote}\n\nמשהו קרה פעם. ואז קרה עוד משהו.\n\nבחברותא זה מסודר. חינם בביו.`);
+  }
+  for (const [f, v] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), JSON.stringify(v)); }
+  return root;
+}
+test("the registry finds folders, skips a twin and follows the publisher", () => {
+  const root = fake({ "02": "x", "02-flashlight": "x", "05-hawthorne": "x", "06": "x" }, { "queue.json": { items: [{ id: "vs-05-hawthorne", publish_at: "2027-01-05T19:37:00+02:00", status: "ready" }] } });
+  const { reg } = R.sync(root);
+  assert.equal(reg.stories["02"].status, "skipped");
+  assert.equal(reg.stories["05-hawthorne"].status, "queued");
+  R.mark(reg, ["06", "02-flashlight"], "published");
+  assert.throws(() => R.mark(reg, ["99"], "queued"));
+  R.save(reg, root);
+  assert.equal(R.sync(root).reg.stories["06"].status, "published");
+  assert.deepEqual(R.sync(root).fresh, []);
+});
+test("the autopilot takes only waiting stories, and never the same clip or style twice in a row", () => {
+  const notes = ["מה אם", "מה אם", "מה אם", "קבצי ZIP", "משהו שאין לו קליפ", "עוד משהו", "כרטיסיות", "מה אם"];
+  const root = fake(Object.fromEntries(notes.map((n, i) => [String(10 + i), n])));
+  const { reg } = R.sync(root);
+  reg.stories["13"].status = "queued";
+  const { picks } = A.plan(reg, 7, { root, weights: { style: { "editorial-paper": 1.8 } } });
+  assert.equal(picks.length, 7);
+  assert.ok(!picks.some((p) => p.slug === "13"));
+  for (let i = 1; i < picks.length; i++) for (const k of ["style_id", "clip_id"]) assert.notEqual(picks[i][k], picks[i - 1][k], `${k} at ${i}`);
+  const best = picks.filter((p) => !p.explore && p.style_id === "editorial-paper").length;
+  assert.ok(best >= 2 && picks.some((p) => p.explore), JSON.stringify(picks.map((p) => [p.style_id, p.explore])));
+  assert.equal([...Array(10).keys()].filter(A.explores).length, 3);
+});
+test("one reel every two days, in the evening, not on Shabbat or a taken day", () => {
+  const windows = need("../config/calendar_moments.json").hard_blackout_windows;
+  const out = S.slots(8, { now: new Date("2027-01-06T10:00:00Z"), taken: ["2027-01-07"], windows });
+  assert.ok(out[0].day > "2027-01-07");
+  for (const [i, s] of out.entries()) {
+    assert.ok(s.time >= "19:30" && s.time <= "20:30" && s.weekday !== "fri" && s.day !== "2027-01-07" && !S.blocked(s.day, s.time, windows), JSON.stringify(s));
+    if (i) assert.ok(Date.parse(s.day) - Date.parse(out[i - 1].day) >= 2 * 86400000);
+  }
+});

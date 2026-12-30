@@ -1,4 +1,4 @@
-// What every scene draws with: ui.cjs and a few 3D pieces. Scenes keep their content between y 220 and 1180.
+// What every scene draws with: ui.cjs and a few 3D pieces. Scenes keep their content between y 220 and 1050; mark a big picture with data-stage.
 const U = require("../ui.cjs");
 const { r2, tw, esc } = U;
 const F = "font-family:Rubik;font-weight:800;color:#fff";
