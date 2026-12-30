@@ -39,6 +39,28 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-30T14:12:17+00:00"
+    },
+    {
+      "id": "g1-wa-exam85",
+      "type": "reel",
+      "media_id": "18168395527435401",
+      "dna": {
+        "generation": 1,
+        "track": "grades",
+        "parent_id": "old-272503",
+        "source": "mutation",
+        "template": "whatsapp_drama",
+        "topic": "exam_grade",
+        "concept": "need_on_exam",
+        "hook_type": "question_debate",
+        "hook_formula": "verbatim_question",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 10.2,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-30T17:42:55+00:00"
     }
   ]
 }
