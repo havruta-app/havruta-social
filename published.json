@@ -61,6 +61,28 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-30T17:42:55+00:00"
+    },
+    {
+      "id": "g1-st-battery",
+      "type": "story",
+      "media_id": "17962562619282719",
+      "dna": {
+        "generation": 1,
+        "track": "israeli_student",
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "story",
+        "topic": "student_humor",
+        "concept": "battery",
+        "hook_type": "relatable_pov",
+        "hook_formula": "cold_open_demo",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-30T19:11:51+00:00"
     }
   ]
 }
