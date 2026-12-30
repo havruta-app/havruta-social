@@ -17,6 +17,28 @@
         "cta_type": "none",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "g1-ed-dict",
+      "type": "carousel",
+      "media_id": "18160289068529776",
+      "dna": {
+        "generation": 1,
+        "track": "israeli_student",
+        "parent_id": null,
+        "source": "wildcard",
+        "template": "editorial_guide",
+        "topic": "student_humor",
+        "concept": "dictionary",
+        "hook_type": "relatable_pov",
+        "hook_formula": "callout",
+        "cta_trigger": "tag_friend",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "afternoon_16",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-30T14:12:17+00:00"
     }
   ]
 }
