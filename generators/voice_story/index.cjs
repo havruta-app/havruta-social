@@ -5,8 +5,8 @@ const K = require("../shared/kit.cjs"), { ROOT, studio, read, clips } = require(
 const { g, an, scene, head, phone, esc, r2 } = K, V = () => read("config/voice.json");
 /** Where the words sit, in the 1080x1920 picture: above Instagram's own buttons (which begin at 1540), under the art. */
 const LAYOUT = { subTop: 1338, subHeight: 182, subSide: 150, subFont: [58, 40] };
-// Nothing is written over the pictures: the stage is above, then the headline, then the words.
-const STAGE = { top: 236, h: 880, x: 30, w: 1020 }, HEAD = { top: 1136, h: 180 };
+// Full screen. Words sit as low as Instagram allows (safe zone ends at 1545), the headline at the top.
+const LOW = { top: 1360, h: 184 }, HEAD = { top: 232, h: 180 }, LIFT = 170, FOCUS = 860, APP = 900;
 const sc = (from, to, html, extra = "") => `<div class=sc ${from ? "" : "data-open"} style="--s:${r2(from)} ${to ? r2(to) : 0};${extra}">${html}</div>`;
 const KB = ["1.04,1.16,0,-1.5", "1.18,1.05,1.5,0", "1.05,1.17,-1.5,1", "1.16,1.06,0,1.5"];
 
@@ -48,18 +48,18 @@ function staged(meta, tl, { bed }, files) {
     });
     list.forEach((s, k) => shots.push({ ...s, a: at[k], b: r2(k === list.length - 1 ? to : at[k + 1]), chapter: i }));
   });
-  const MOVE = { in: "1,1.1,0,0", punch: "1.14,1.02,0,0", left: "1.1,1.1,2.5,0", right: "1.1,1.1,-2.5,0", up: "1.1,1.1,0,-2.5" }, IN = ["zoomin", "", "whip", "", "", "shake"];
+  const MOVE = { in: "1,1.06,0,0", punch: "1.07,1,0,0", left: "1.05,1.05,1.5,0", right: "1.05,1.05,-1.5,0", up: "1.05,1.05,0,-1.5" }, IN = ["zoomin", "", "whip", "", "", "shake"];
   const sfx = [[0.02, "click"]];
-  const view = (s) => { const w = s.w, h = (w * STAGE.h) / STAGE.w, x = Math.min(Math.max(0, s.x - w / 2), 1080 - w), y = Math.min(Math.max(0, s.y - h / 2), 1920 - h); return `${r2(x)} ${r2(y)} ${r2(w)} ${r2(h)}`; };
+  // A gentle step closer, never a tight crop: the whole drawing stays on the screen.
+  const view = (s) => { const z = Math.min(1.22, 1 + (1080 / s.w - 1) * 0.28), w = 1080 / z, h = 1920 / z, x = Math.min(Math.max(0, s.x - w / 2), 1080 - w), y = Math.min(Math.max(0, s.y - LIFT - FOCUS / z), 1920 - h); return `${r2(x)} ${r2(y)} ${r2(w)} ${r2(h)}`; };
   const pictures = shots.map((s, n) => {
     const len = Math.max(0.5, s.b - s.a), enter = n ? IN[n % IN.length] : "";
     if (n) sfx.push([Math.max(0, s.a - 0.08), enter === "whip" ? "whoosh" : enter === "shake" ? "hit" : n % 2 ? "click" : "wa_pop"]);
     let inner;
     if (s.art.startsWith("clip_")) {
-      // The live site, large: the part that matters fills the stage. x = 1: the same clip, closer.
-      const c = clips[s.art], close = s.x === 1, w = close ? 1500 : STAGE.w, h = (w * 844) / 390, cy = (c.look[1] + c.look[3] / 2) * h, cx = (c.look[0] + c.look[2] / 2) * w;
-      const top = Math.min(0, Math.max(STAGE.h - h, STAGE.h / 2 - cy)), left = Math.min(0, Math.max(STAGE.w - w, STAGE.w / 2 - cx)), place = `position:absolute;width:${w}px;height:${r2(h)}px;left:${r2(left)}px;top:${r2(top)}px`;
-      inner = `<div class=vart data-kb="${close ? "1,1.06,0,0" : "1.08,1,0,0"}" style="${g(an("kb", s.a, len))}"><img src="a/clips/${s.art}-dark-end.jpg" style="${place}"><video id="vc${n}" src="a/clips/${s.art}-dark.mp4" muted playsinline data-start="${r2(s.a)}" data-duration="${r2(Math.min(c.dur, len))}" data-media-start="0" data-track-index="${60 + n}" style="${place}"></video></div>`;
+      // The live site, the whole screen of the phone: nothing of it is cut at the sides or enlarged.
+      const c = clips[s.art], h = (APP * 844) / 390, place = `position:absolute;width:${APP}px;height:${r2(h)}px;left:${(1080 - APP) / 2}px;top:${r2((1920 - h) / 2)}px;border-radius:40px`;
+      inner = `<div class=vart><img src="a/clips/${s.art}-dark-end.jpg" style="${place}"><video id="vc${n}" src="a/clips/${s.art}-dark.mp4" muted playsinline data-start="${r2(s.a)}" data-duration="${r2(Math.min(c.dur, len))}" data-media-start="${r2(Math.max(0, c.dur - len))}" data-track-index="${60 + n}" style="${place}"></video></div>`;
     } else {
       const svg = puppet(files.puppets[s.art], `s${n}`, s.a, len).replace(/viewBox="0 0 1080 1920"/, `viewBox="${view(s)}" preserveAspectRatio="xMidYMid slice"`);
       inner = `<div class=vart data-kb="${MOVE[s.move] || MOVE.in}" style="${g(an("kb", s.a, len))}">${svg}</div>`;
@@ -67,16 +67,20 @@ function staged(meta, tl, { bed }, files) {
     const shake = enter === "shake" ? an("shake", s.a + 0.02, 0.4) : "";
     return sc(s.a, n === shots.length - 1 ? 0 : s.b, `<div class=sc style="${enter && !shake ? g(an(enter, s.a, 0.24)) : shake ? g(shake) : ""}">${inner}</div>`);
   }).join("");
-  const badgeAt = r2(Math.max(0.5, Math.min(tl.seconds - 2.6, shots[shots.length - 1].a)));
+  // Never over the app's screen: the button waits for the last shot of it to end.
+  const badgeAt = r2(Math.max(0.5, Math.min(tl.seconds - 2.6, shots[shots.length - 1].a), ...shots.filter((s) => s.art.startsWith("clip_")).map((s) => s.b)));
   const badge = meta.payoff?.badge || "חינם בביו";
-  const title = sc(0, badgeAt, head(meta.title, { top: HEAD.top, h: HEAD.h, max: 92, min: 50, inset: 90, css: "color:#fff;" }));
-  const brand = `<div class=vend style="top:${HEAD.top + 24}px;${g(an("pop", badgeAt, 0.35))}"><b data-t>${esc(badge)} · <bdi dir=ltr>@havrutaapp</bdi></b></div>`;
   const still = (h) => h.replace(/ data-open/g, "");
+  // The headline and the button leave the top free while the app's own screen is shown.
+  const free = [[0, badgeAt]];
+  for (const s of shots.filter((s) => s.art.startsWith("clip_"))) { const [from, to] = free.pop(); free.push(...[[from, Math.min(to, s.a)], [Math.max(from, s.b), to]].filter(([a, b]) => b - a > 0.3)); }
+  const title = free.map(([a, b]) => sc(a, b, `<div class=vtop></div>` + head(meta.title, { top: HEAD.top, h: HEAD.h, max: 92, min: 50, inset: 90, css: "color:#fff;" }))).join("");
+  const brand = `<div class=vend style="top:${HEAD.top + 24}px;${g(an("pop", badgeAt, 0.35))}"><b data-t>${esc(badge)} · <bdi dir=ltr>@havrutaapp</bdi></b></div>`;
   return {
-    dur, sfx, cover: 0.6, coverHide: ".vsub", files: files.images, body: `<div class=vbg></div><div class=vstage>${still(pictures)}</div>${still(title)}${brand}${subtitles(tl, dur, loop)}`,
+    dur, sfx, cover: 0.6, coverHide: ".vsub", files: files.images, body: `<div class=vbg></div>${still(pictures)}${still(title)}${brand}${subtitles(tl, dur, loop)}`,
     audio: mixer({ dur, voice: files.voice, sfx, bed, mix: { ...studio.audio, bed_db: cfg.bed_db, sfx_db: cfg.sfx_db } }),
     css: `${CSS()}.vbg{position:absolute;inset:0;background:linear-gradient(180deg,#0b1324,#131c38 60%,#070b16)}
-    .vstage{position:absolute;top:${STAGE.top}px;left:${STAGE.x}px;width:${STAGE.w}px;height:${STAGE.h}px;overflow:hidden;border-radius:44px;background:#0b1324;box-shadow:0 30px 80px #000a,0 0 0 3px #ffffff26}.vstage .vimg{width:100%;height:100%}
+    .vtop{position:absolute;inset:0 0 auto;height:520px;background:linear-gradient(#000c 30%,#0000)}.vart svg{width:100%;height:100%}.vsub{top:${LOW.top}px;height:${LOW.h}px;align-items:flex-end}
     .vend{position:absolute;inset-inline:0;text-align:center;z-index:35}.vend b{display:inline-block;font-family:Rubik;font-weight:800;font-size:52px;color:#0b0d12;background:#F6C84C;border-radius:40px;padding:22px 44px 26px}`,
   };
 }
