@@ -81,7 +81,7 @@
         "media/g1-st-battery.jpg"
       ],
       "caption": "",
-      "status": "ready",
+      "status": "publishing",
       "origin": "g1-st-battery",
       "dna": {
         "generation": 1,
@@ -98,7 +98,9 @@
         "duration_bucket": null,
         "post_hour": "evening_19_20",
         "is_trial_reel": false
-      }
+      },
+      "container": "18197563009406855",
+      "started": "2026-12-30T19:11:45+00:00"
     },
     {
       "id": "vs-reel-04-a4",
