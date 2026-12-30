@@ -36,7 +36,7 @@ export function score(e) {
   const i = e.insights, views = Math.max(1, i.views || 1), dur = e.tags?.duration_sec || 30;
   return +(0.35 * ((i.hold_3s_pct || 0) / 60) + 0.25 * Math.min(1.5, (i.avg_watch_sec || 0) / dur / 0.5) + 0.2 * Math.min(3, (i.shares || 0) / views / 0.01) + 0.2 * Math.min(3, (i.saves || 0) / views / 0.01)).toFixed(3);
 }
-export function learn() {
+export function learn({ write = true } = {}) {
   const all = Object.entries(load()).filter(([, e]) => e.tags && e.insights).map(([slug, e]) => ({ slug, ...e, score: score(e) }));
   const mean = all.reduce((s, e) => s + e.score, 0) / (all.length || 1);
   const by = (field, get) => {
@@ -46,10 +46,11 @@ export function learn() {
     return Object.fromEntries(Object.entries(m).map(([v, s]) => [v, +Math.max(0.4, Math.min(1.8, (s.reduce((a, b) => a + b, 0) / mean + 2) / (s.length + 2))).toFixed(2)]));
   };
   const pace = all.filter((e) => e.score >= mean).map((e) => e.tags.tempo);
-  const w = { samples: all.length, style: by("style", (t) => t.style_id), scene: by("scene", (t) => t.scene_archetypes), hook: by("hook", (t) => t.hook_archetype), palette: by("palette", (t) => t.palette), cta: by("cta", (t) => t.cta_type), clip: by("clip", (t) => t.clip_id),
-    tempo: all.length >= 3 && pace.length ? +(pace.reduce((a, b) => a + b, 0) / pace.length).toFixed(2) : 1, exploration: 0.2 };
+  const w = { samples: all.length, style: by("style", (t) => t.style_id), scene: by("scene", (t) => t.scene_archetypes), hook: by("hook", (t) => t.hook_archetype), palette: by("palette", (t) => t.palette), cta: by("cta", (t) => t.cta_type), clip: by("clip", (t) => t.clip_id), mascot: by("mascot", (t) => t.mascot),
+    tempo: all.length >= 3 && pace.length ? +(pace.reduce((a, b) => a + b, 0) / pace.length).toFixed(2) : 1, exploration: 0.3 };
+  if (!write) return w;
   save("weights.json", w);
-  const flat = ["style", "scene", "hook", "palette", "cta", "clip"].flatMap((f) => Object.entries(w[f]).map(([v, x]) => ({ t: `${f}: ${v}`, x }))).sort((a, b) => b.x - a.x);
+  const flat = ["style", "scene", "hook", "palette", "cta", "clip", "mascot"].flatMap((f) => Object.entries(w[f]).map(([v, x]) => ({ t: `${f}: ${v}`, x }))).sort((a, b) => b.x - a.x);
   const cut = all.filter((e) => e.score >= mean).map((e) => e.tags.cut_interval_sec);
   const board = Object.keys(STYLES.styles).map((id) => { const s = all.filter((e) => e.tags.style_id === id); return { id, n: s.length, x: w.style[id] ?? 1, avg: s.length ? +(s.reduce((a, e) => a + e.score, 0) / s.length).toFixed(2) : "-" }; }).sort((a, b) => b.x - a.x);
   const next = [...board].sort((a, b) => a.n - b.n)[0];

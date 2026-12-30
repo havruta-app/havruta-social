@@ -59,8 +59,8 @@ module.exports = (story, tl, files, styleId = "havruta-3d-navy") => {
     for (const [n, o] of sc.sfx) if (a + o < dur - 0.4 && o < len) sfx.push([r2(a + o), style.sfx.swap[n] || n]);
     const light = (x, y, c, dx, dy) => `<i style="left:${x}px;top:${y}px;background:radial-gradient(closest-side,${c}${style.lights},transparent)"${tw([a, len, { x: 0, y: 0 }, { x: dx, y: dy }, "sine.inOut"])}></i>`;
     back += `<div class="sc kmood" data-behind style="--s:${a} ${i + 1 < at.length ? end + 0.2 : 0};background:linear-gradient(170deg,${c1},${c2} 55%,${style.floor})"${tw([a, i ? 0.22 : 0.01, { opacity: i ? 0 : 1 }, { opacity: 1 }])}>${light(420, -420, l1, -260, 220)}${light(-460, 380, l2, 380, -160)}${light(-420, 1150, l3, 300, -240)}</div>`;
-    // the camera: every scene pushes in and turns a little, so nothing ever stands still
-    body += `<div class="sc" style="--s:${a} ${i + 1 < at.length ? end : 0};position:absolute;inset:0"><div style="position:absolute;inset:0;transform-origin:540px 250px"${tw([a, len, { scale: 1 }, { scale: 1.07 }, "none"])}>${sc.draw(s, a, len, i, clips, env)}</div>${s.mascot ? M.sidekick(s.mascot, a, len, env) : ""}</div>`;
+    // the camera: every scene pushes in a little, so nothing ever stands still. It ends at 1, never past what the scene drew.
+    body += `<div class="sc" data-beat="${i}" data-from="${a}" style="--s:${a} ${i + 1 < at.length ? end : 0};position:absolute;inset:0"><div style="position:absolute;inset:0;transform-origin:540px 250px"${tw([a, len, { scale: 0.94 }, { scale: 1 }, "none"])}>${sc.draw(s, a, len, i, clips, env)}</div>${s.mascot ? M.sidekick(s.mascot, a, len, env) : ""}</div>`;
     if (s.mascot?.say) sfx.push([r2(a + 0.5), "wa_pop"]);
   });
   back += style.deco(tw, dur);

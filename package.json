@@ -15,7 +15,10 @@
     "stories:fetch": "node engine/fetch.mjs",
     "clips:record": "node clips-library/record.mjs",
     "insights:log": "node insights/insights.mjs log",
-    "reels:learn": "node insights/insights.mjs learn"
+    "reels:learn": "node insights/insights.mjs learn",
+    "reels:status": "node engine/registry.mjs status",
+    "reels:mark": "node engine/registry.mjs mark",
+    "reels:next": "node engine/autopilot.mjs"
   },
   "dependencies": {
     "ajv": "^8.21.0",
