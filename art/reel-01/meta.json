@@ -22,7 +22,41 @@
       "text": "למבורגיני קיימת היום רק בגלל שאנזו פרארי העליב בעל מפעל טרקטורים ואמר לו: \"אחי, תחזור לנהוג בטרקטור.\"",
       "kb": "1.02,1.2,3,-1",
       "scene_prompt": "A 1960s Italian sports car showroom in golden afternoon light. On the left an arrogant older man with slicked silver hair, black sunglasses and a sharp black suit waves his hand dismissively beside a sleek crimson sports car. On the right a furious sturdy mechanic with a dark moustache in a blue work jacket grips a wrench. A vintage tractor is visible through the big window behind them",
-      "motion": "The man in sunglasses waves his hand dismissively and smirks, the mechanic shakes with anger and lifts his wrench, his eyebrows drop."
+      "motion": "The man in sunglasses waves his hand dismissively and smirks, the mechanic shakes with anger and lifts his wrench, his eyebrows drop.",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "insult",
+          "x": 540,
+          "y": 790,
+          "w": 1080,
+          "word": "שאנזו",
+          "move": "in"
+        },
+        {
+          "art": "scene_1",
+          "x": 790,
+          "y": 680,
+          "w": 560,
+          "word": "העליב",
+          "move": "punch"
+        },
+        {
+          "art": "insult",
+          "x": 370,
+          "y": 660,
+          "w": 640,
+          "word": "אחי",
+          "move": "right"
+        }
+      ]
     },
     {
       "cue_phrase": "הבחור התעצבן כל כך",
@@ -35,7 +69,57 @@
         "glow"
       ],
       "scene_prompt": "A dark midnight industrial garage full of golden welding sparks and glowing steam. The furious moustached mechanic in a blue work jacket yanks a dark tarp off a gleaming golden yellow low 1960s supercar with blazing headlights",
-      "motion": "The mechanic pulls the tarp off the car with both hands, welding sparks fly, steam drifts, the headlights flare."
+      "motion": "The mechanic pulls the tarp off the car with both hands, welding sparks fly, steam drifts, the headlights flare.",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 790,
+          "y": 690,
+          "w": 480,
+          "word": "",
+          "move": "punch"
+        },
+        {
+          "art": "build",
+          "x": 540,
+          "y": 820,
+          "w": 1080,
+          "word": "הלך",
+          "move": "in"
+        },
+        {
+          "art": "scene_2",
+          "x": 540,
+          "y": 850,
+          "w": 1080,
+          "word": "רק",
+          "move": "left"
+        },
+        {
+          "art": "scene_2",
+          "x": 270,
+          "y": 700,
+          "w": 560,
+          "word": "להשפיל",
+          "move": "punch"
+        },
+        {
+          "art": "fuel",
+          "x": 540,
+          "y": 760,
+          "w": 1080,
+          "word": "כי",
+          "move": "in"
+        },
+        {
+          "art": "fuel",
+          "x": 400,
+          "y": 630,
+          "w": 620,
+          "word": "הדלק",
+          "move": "punch"
+        }
+      ]
     },
     {
       "cue_phrase": "עכשיו אני לא למבורגיני",
@@ -47,13 +131,105 @@
         "shake@נשבר"
       ],
       "scene_prompt": "A dark bedroom at 2 AM. An exhausted university student in a hoodie clutches his head in a comic meltdown at a laptop, while a chaotic glowing red whirlwind of identical blank red document icons and red error windows with X marks bursts out of the screen. Coffee mugs and textbooks on the desk",
-      "motion": "The student grabs his head and shakes it in panic, document icons and error windows fly out of the laptop and spin, red light flickers."
+      "motion": "The student grabs his head and shakes it in panic, document icons and error windows fly out of the laptop and spin, red light flickers.",
+      "shots": [
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 800,
+          "w": 900,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "kicked",
+          "x": 540,
+          "y": 780,
+          "w": 1080,
+          "word": "ברגע",
+          "move": "right"
+        },
+        {
+          "art": "kicked",
+          "x": 330,
+          "y": 660,
+          "w": 600,
+          "word": "זרק",
+          "move": "punch"
+        },
+        {
+          "art": "pileup",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "והוריד",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 700,
+          "w": 560,
+          "word": "משהו",
+          "move": "punch"
+        }
+      ]
     },
     {
       "cue_phrase": "אז במקום לבכות",
       "visual": "clip",
       "clip_id": "auto_pick_moodle_zip_pdf_grades",
-      "text": "אז במקום לבכות בקבוצה של הקורס, בניתי את חברותא. שכבה נורמלית בדפדפן שמתלבשת על מודל, פותחת PDF בטאב, מורידה את כל הקורס ב-ZIP אחד ומחשבת ציונים. תבדקו בחינם בביו, לפני שמודל שוב מנתק אתכם."
+      "text": "אז במקום לבכות בקבוצה של הקורס, בניתי את חברותא. שכבה נורמלית בדפדפן שמתלבשת על מודל, פותחת PDF בטאב, מורידה את כל הקורס ב-ZIP אחד ומחשבת ציונים. תבדקו בחינם בביו, לפני שמודל שוב מנתק אתכם.",
+      "shots": [
+        {
+          "art": "crying",
+          "x": 540,
+          "y": 790,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "hero",
+          "x": 540,
+          "y": 750,
+          "w": 1080,
+          "word": "בניתי",
+          "move": "punch"
+        },
+        {
+          "art": "clip_course_files",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "שכבה",
+          "move": ""
+        },
+        {
+          "art": "clip_course_files",
+          "x": 1,
+          "y": 0,
+          "w": 0,
+          "word": "פותחת",
+          "move": ""
+        },
+        {
+          "art": "clip_what_if",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "ומחשבת",
+          "move": ""
+        },
+        {
+          "art": "hero",
+          "x": 540,
+          "y": 660,
+          "w": 760,
+          "word": "תבדקו",
+          "move": "punch"
+        }
+      ]
     }
   ],
   "dna": {

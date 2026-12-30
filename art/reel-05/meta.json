@@ -18,7 +18,57 @@
       "visual": "scene_1",
       "text": "יש באג הזוי במוח האנושי שגורם לך לעבוד פי ארבע יותר מהר, רק אם מישהו יושב לידך ושותק. קוראים לזה אפקט הות׳ורן.",
       "scene_prompt": "A student types furiously at a laptop while a calm person sits beside and silently stares",
-      "motion": "The hands type very fast, pages fly, the other person only blinks"
+      "motion": "The hands type very fast, pages fly, the other person only blinks",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 540,
+          "y": 790,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "stare",
+          "x": 540,
+          "y": 780,
+          "w": 1080,
+          "word": "במוח",
+          "move": "punch"
+        },
+        {
+          "art": "scene_1",
+          "x": 380,
+          "y": 780,
+          "w": 640,
+          "word": "ארבע",
+          "move": "punch"
+        },
+        {
+          "art": "scene_1",
+          "x": 830,
+          "y": 690,
+          "w": 520,
+          "word": "מישהו",
+          "move": "punch"
+        },
+        {
+          "art": "stare",
+          "x": 540,
+          "y": 780,
+          "w": 820,
+          "word": "ושותק",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "קוראים",
+          "move": "left"
+        }
+      ]
     },
     {
       "visual": "scene_2",
@@ -28,7 +78,57 @@
         "glow"
       ],
       "scene_prompt": "A dreamy student stares at a giant phone showing a cute fluffy alpaca, little hearts around",
-      "motion": "The alpaca bobs and hearts pulse, the student smiles"
+      "motion": "The alpaca bobs and hearts pulse, the student smiles",
+      "shots": [
+        {
+          "art": "alone",
+          "x": 540,
+          "y": 830,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "alone",
+          "x": 440,
+          "y": 760,
+          "w": 560,
+          "word": "ילד",
+          "move": "punch"
+        },
+        {
+          "art": "tabs",
+          "x": 540,
+          "y": 830,
+          "w": 1080,
+          "word": "פותח",
+          "move": "in"
+        },
+        {
+          "art": "tabs",
+          "x": 540,
+          "y": 700,
+          "w": 700,
+          "word": "ותוך",
+          "move": "up"
+        },
+        {
+          "art": "scene_2",
+          "x": 540,
+          "y": 820,
+          "w": 1080,
+          "word": "בודק",
+          "move": "in"
+        },
+        {
+          "art": "scene_2",
+          "x": 750,
+          "y": 760,
+          "w": 620,
+          "word": "אלפקה",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "scene_3",
@@ -38,13 +138,105 @@
         "shake@נועלת"
       ],
       "scene_prompt": "Two students study quietly side by side under a big tomato timer, a padlock below",
-      "motion": "The timer hand turns, both type calmly, the padlock clicks into place"
+      "motion": "The timer hand turns, both type calmly, the padlock clicks into place",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 830,
+          "y": 800,
+          "w": 640,
+          "word": "",
+          "move": "right"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 680,
+          "w": 760,
+          "word": "טיימר",
+          "move": "punch"
+        },
+        {
+          "art": "stare",
+          "x": 540,
+          "y": 780,
+          "w": 1080,
+          "word": "הבושה",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 760,
+          "w": 1080,
+          "word": "נועלת",
+          "move": "punch"
+        },
+        {
+          "art": "scene_3",
+          "x": 280,
+          "y": 740,
+          "w": 520,
+          "word": "בלי",
+          "move": "right"
+        },
+        {
+          "art": "scene_3",
+          "x": 800,
+          "y": 740,
+          "w": 520,
+          "word": "ידבר",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "clip",
       "text": "בגלל זה בניתי בחברותא חדרי למידה שקטים בדפדפן, עם טיימר ולוח משותף. קישור אחד, זורקים לחבר, ונכנסים למצב מכונה. בביו.",
       "cue_phrase": "בגלל זה בניתי",
-      "clip_id": "clip_study_room"
+      "clip_id": "clip_study_room",
+      "shots": [
+        {
+          "art": "invite",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "clip_study_room",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "חדרי",
+          "move": ""
+        },
+        {
+          "art": "clip_study_room",
+          "x": 1,
+          "y": 0,
+          "w": 0,
+          "word": "עם",
+          "move": ""
+        },
+        {
+          "art": "invite",
+          "x": 540,
+          "y": 650,
+          "w": 720,
+          "word": "קישור",
+          "move": "punch"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "ונכנסים",
+          "move": "in"
+        }
+      ]
     }
   ],
   "payoff": {

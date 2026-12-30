@@ -45,7 +45,8 @@ async function make(dir, name, b, OUT, film_) {
   normalize(m);
   // meta.art: drawings of the channel's own (art/<name>/scene_N.svg) that move, in place of pictures.
   const puppets = {};
-  for (const n of [1, 2, 3]) if (m.art && fs.existsSync(path.join(ROOT, "art", path.basename(m.art), `scene_${n}.svg`))) puppets[`scene_${n}`] = path.join(ROOT, "art", path.basename(m.art), `scene_${n}.svg`);
+  const artDir = m.art && path.join(ROOT, "art", path.basename(m.art));
+  if (artDir && fs.existsSync(artDir)) for (const f of fs.readdirSync(artDir).filter((f) => f.endsWith(".svg"))) puppets[f.slice(0, -4)] = path.join(artDir, f);
   let bad = checkMeta(m, { ...clips, ...images, ...puppets }); if (bad.length) throw new Error(bad.join("; "));
   const id = `vs-${m.id.replace(/_/g, "-")}`, said = [m.title, m.caption, m.payoff?.title, ...(m.hashtags || []), ...m.chapters.flatMap((c) => [c.label, c.text, c.chart_data && JSON.stringify(c.chart_data)])].filter(Boolean).join("\n").replace(/\[\[|\]\]/g, "");
   const test = name.startsWith("_test"), taken = [...read("queue.json").items, ...read("published.json").items, ...read("voice_ready.json").items];

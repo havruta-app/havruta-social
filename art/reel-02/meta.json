@@ -18,7 +18,41 @@
       "visual": "scene_1",
       "text": "פעם, אפליקציית פנס פשוטה באייפון עשתה מיליוני דולרים. מפנס! איך לעזאזל?",
       "scene_prompt": "A surprised student in a dark room holds a glowing phone flashlight while gold coins rain down",
-      "motion": "The student looks at the phone in disbelief, coins keep falling, the light beam flickers"
+      "motion": "The student looks at the phone in disbelief, coins keep falling, the light beam flickers",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 540,
+          "y": 790,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "keys",
+          "x": 560,
+          "y": 780,
+          "w": 1080,
+          "word": "באייפון",
+          "move": "right"
+        },
+        {
+          "art": "scene_1",
+          "x": 540,
+          "y": 620,
+          "w": 640,
+          "word": "מיליוני",
+          "move": "punch"
+        },
+        {
+          "art": "keys",
+          "x": 420,
+          "y": 680,
+          "w": 640,
+          "word": "איך",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "scene_2",
@@ -28,7 +62,41 @@
         "shake@ומכרה"
       ],
       "scene_prompt": "A sly man in a black hat and coat pulls red map pins out of a phone into a money sack",
-      "motion": "Map pins fly out of the phone into the sack, the man grins and rubs his hands"
+      "motion": "Map pins fly out of the phone into the sack, the man grins and rubs his hands",
+      "shots": [
+        {
+          "art": "scene_2",
+          "x": 420,
+          "y": 790,
+          "w": 900,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "scene_2",
+          "x": 790,
+          "y": 660,
+          "w": 560,
+          "word": "ומכרה",
+          "move": "punch"
+        },
+        {
+          "art": "tag",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "ככה",
+          "move": "in"
+        },
+        {
+          "art": "tag",
+          "x": 620,
+          "y": 750,
+          "w": 780,
+          "word": "חינם",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "scene_3",
@@ -39,13 +107,129 @@
         "shake@לחוץ"
       ],
       "scene_prompt": "A stressed student at night grabs his head as a tall wall with a golden padlock rises from the desk",
-      "motion": "The wall with the padlock slams up, the student panics, the clock shakes"
+      "motion": "The wall with the padlock slams up, the student panics, the clock shakes",
+      "shots": [
+        {
+          "art": "servers",
+          "x": 540,
+          "y": 830,
+          "w": 1080,
+          "word": "",
+          "move": "up"
+        },
+        {
+          "art": "tag",
+          "x": 540,
+          "y": 620,
+          "w": 600,
+          "word": "אז",
+          "move": "punch"
+        },
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 790,
+          "w": 1080,
+          "word": "או",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 330,
+          "y": 700,
+          "w": 540,
+          "word": "הכי",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "clip",
       "text": "כשהקמתי את חברותא, עקפתי את המשחק. אין לנו שרת. הכול יושב מקומית בדפדפן שלך, ואפילו כשמשתפים קוויז בוואטסאפ, השאלות מקופלות בתוך הלינק. אפס שרתים שווה אפס סיבה לגבות ממך שקל, ואין לי אפילו דרך לראות שנכשלת בחדו״א. חינם בביו.",
       "cue_phrase": "כשהקמתי את חברותא",
-      "clip_id": "clip_share_link"
+      "clip_id": "clip_share_link",
+      "shots": [
+        {
+          "art": "shield",
+          "x": 540,
+          "y": 730,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "shield",
+          "x": 780,
+          "y": 560,
+          "w": 720,
+          "word": "שרת",
+          "move": "punch"
+        },
+        {
+          "art": "shield",
+          "x": 430,
+          "y": 830,
+          "w": 880,
+          "word": "הכול",
+          "move": "left"
+        },
+        {
+          "art": "quizlink",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "ואפילו",
+          "move": "in"
+        },
+        {
+          "art": "quizlink",
+          "x": 540,
+          "y": 680,
+          "w": 700,
+          "word": "בוואטסאפ",
+          "move": "punch"
+        },
+        {
+          "art": "clip_share_link",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "השאלות",
+          "move": ""
+        },
+        {
+          "art": "shield",
+          "x": 540,
+          "y": 760,
+          "w": 1080,
+          "word": "אפס",
+          "move": "in"
+        },
+        {
+          "art": "tag",
+          "x": 540,
+          "y": 780,
+          "w": 800,
+          "word": "שקל",
+          "move": "punch"
+        },
+        {
+          "art": "clip_what_if",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "ואין",
+          "move": ""
+        },
+        {
+          "art": "shield",
+          "x": 280,
+          "y": 720,
+          "w": 660,
+          "word": "חינם",
+          "move": "punch"
+        }
+      ]
     }
   ],
   "payoff": {

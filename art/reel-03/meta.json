@@ -21,7 +21,49 @@
         "shake@בית"
       ],
       "scene_prompt": "A casino with a spinning roulette wheel and chips, a shocked player watches a small house fly away",
-      "motion": "The roulette spins, the house floats away, the player waves his arms"
+      "motion": "The roulette spins, the house floats away, the player waves his arms",
+      "shots": [
+        {
+          "art": "scene_1",
+          "x": 540,
+          "y": 830,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "slot",
+          "x": 560,
+          "y": 800,
+          "w": 1080,
+          "word": "טריק",
+          "move": "right"
+        },
+        {
+          "art": "scene_1",
+          "x": 850,
+          "y": 640,
+          "w": 540,
+          "word": "בית",
+          "move": "punch"
+        },
+        {
+          "art": "scene_1",
+          "x": 330,
+          "y": 720,
+          "w": 600,
+          "word": "וזה",
+          "move": "punch"
+        },
+        {
+          "art": "seesaw",
+          "x": 540,
+          "y": 700,
+          "w": 1080,
+          "word": "במועד",
+          "move": "in"
+        }
+      ]
     },
     {
       "visual": "scene_2",
@@ -31,7 +73,49 @@
         "glow"
       ],
       "scene_prompt": "A happy student holds an exam paper with a red 76 while dreaming of a golden 92 in a big thought bubble",
-      "motion": "The thought bubble grows and sparkles, the student smiles dreamily"
+      "motion": "The thought bubble grows and sparkles, the student smiles dreamily",
+      "shots": [
+        {
+          "art": "slot",
+          "x": 680,
+          "y": 730,
+          "w": 640,
+          "word": "",
+          "move": "punch"
+        },
+        {
+          "art": "scene_2",
+          "x": 540,
+          "y": 820,
+          "w": 1080,
+          "word": "כשאתה",
+          "move": "in"
+        },
+        {
+          "art": "seesaw",
+          "x": 230,
+          "y": 880,
+          "w": 560,
+          "word": "76",
+          "move": "punch"
+        },
+        {
+          "art": "scene_2",
+          "x": 420,
+          "y": 880,
+          "w": 640,
+          "word": "המוח",
+          "move": "left"
+        },
+        {
+          "art": "scene_2",
+          "x": 720,
+          "y": 560,
+          "w": 640,
+          "word": "92",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "scene_3",
@@ -42,13 +126,121 @@
         "shake@ירדת"
       ],
       "scene_prompt": "A grinning professor spins a huge roulette wheel, a red 61 drops down and the student sinks in panic",
-      "motion": "The wheel spins, the number 61 slams down, the student panics"
+      "motion": "The wheel spins, the number 61 slams down, the student panics",
+      "shots": [
+        {
+          "art": "scene_3",
+          "x": 540,
+          "y": 800,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 790,
+          "y": 620,
+          "w": 520,
+          "word": "אכזרי",
+          "move": "punch"
+        },
+        {
+          "art": "scene_3",
+          "x": 300,
+          "y": 1070,
+          "w": 560,
+          "word": "מוחק",
+          "move": "punch"
+        },
+        {
+          "art": "seesaw",
+          "x": 540,
+          "y": 710,
+          "w": 1080,
+          "word": "שאלה",
+          "move": "in"
+        },
+        {
+          "art": "scene_3",
+          "x": 310,
+          "y": 580,
+          "w": 620,
+          "word": "וירדת",
+          "move": "punch"
+        },
+        {
+          "art": "pro",
+          "x": 540,
+          "y": 780,
+          "w": 1080,
+          "word": "מהמרים",
+          "move": "in"
+        },
+        {
+          "art": "pro",
+          "x": 560,
+          "y": 700,
+          "w": 620,
+          "word": "בלי",
+          "move": "punch"
+        },
+        {
+          "art": "pro",
+          "x": 700,
+          "y": 1030,
+          "w": 560,
+          "word": "נזק",
+          "move": "punch"
+        }
+      ]
     },
     {
       "visual": "clip",
       "text": "לפני שאתה מהמר על הממוצע שלך, תבדוק בחמש שניות בסימולטור של חברותא כמה נפילה תעלה לך. חינם בביו.",
       "cue_phrase": "לפני שאתה מהמר",
-      "clip_id": "clip_what_if"
+      "clip_id": "clip_what_if",
+      "shots": [
+        {
+          "art": "seesaw",
+          "x": 540,
+          "y": 700,
+          "w": 1080,
+          "word": "",
+          "move": "in"
+        },
+        {
+          "art": "pro",
+          "x": 540,
+          "y": 830,
+          "w": 1080,
+          "word": "תבדוק",
+          "move": "left"
+        },
+        {
+          "art": "clip_what_if",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "word": "בסימולטור",
+          "move": ""
+        },
+        {
+          "art": "clip_what_if",
+          "x": 1,
+          "y": 0,
+          "w": 0,
+          "word": "כמה",
+          "move": ""
+        },
+        {
+          "art": "scene_2",
+          "x": 500,
+          "y": 800,
+          "w": 980,
+          "word": "חינם",
+          "move": "in"
+        }
+      ]
     }
   ],
   "payoff": {

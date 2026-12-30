@@ -1,10 +1,12 @@
 // Voice Story: Dor tells it, three illustrations (or a chart, or the live app) move under the words.
 // Everything is timed by voice/audio.py's timeline.json; nothing here is written per video.
 const path = require("path"), { execFileSync } = require("child_process"), fs = require("fs");
-const K = require("../shared/kit.cjs"), { ROOT, studio, read } = require("../shared/config.cjs");
+const K = require("../shared/kit.cjs"), { ROOT, studio, read, clips } = require("../shared/config.cjs");
 const { g, an, scene, head, phone, esc, r2 } = K, V = () => read("config/voice.json");
 /** Where the words sit, in the 1080x1920 picture: above Instagram's own buttons (which begin at 1540), under the art. */
-const LAYOUT = { subTop: 1305, subHeight: 200, subSide: 150, subFont: [58, 42] };
+const LAYOUT = { subTop: 1338, subHeight: 182, subSide: 150, subFont: [58, 40] };
+// Nothing is written over the pictures: the stage is above, then the headline, then the words.
+const STAGE = { top: 236, h: 880, x: 30, w: 1020 }, HEAD = { top: 1136, h: 180 };
 const sc = (from, to, html, extra = "") => `<div class=sc ${from ? "" : "data-open"} style="--s:${r2(from)} ${to ? r2(to) : 0};${extra}">${html}</div>`;
 const KB = ["1.04,1.16,0,-1.5", "1.18,1.05,1.5,0", "1.05,1.17,-1.5,1", "1.16,1.06,0,1.5"];
 
@@ -31,7 +33,63 @@ function chart(c, at) {
   return `<div class=vct style="top:520px"><span data-t>${esc(c.title)}</span></div>` + c.items.map((it, k) => `<div class=vrow style="top:${640 + k * 170}px"><div class=vrl data-t>${esc(it[0])}</div><div class=vbar><i style="width:${r2((it[1] / top) * 100)}%;background:${color[it[2] || "plain"]};${g(an("wide", at + 0.25 + k * 0.45, 0.6))}"></i></div><b class=num data-t>${esc(it[1])}${esc(c.unit || "")}</b></div>`).join("");
 }
 
+/** Meta with shots (drawings of the channel's own): cuts on words, many angles, a framed stage. */
+function staged(meta, tl, { bed }, files) {
+  const cfg = V(), dur = r2(tl.seconds + cfg.tail_seconds), loop = studio.video.loop_seconds, ch = meta.chapters, words = tl.subtitles.flatMap((s) => s.words);
+  const shots = [];
+  ch.forEach((c, i) => {
+    const from = tl.chapters[i].start, to = i === ch.length - 1 ? dur : tl.chapters[i].end, list = c.shots || [];
+    let last = from;
+    const at = list.map((s, k) => {
+      if (!k) return from;
+      const hit = words.find(([w, t]) => t > last + 0.45 && t < to - 0.4 && w.includes(s.word));
+      last = hit ? hit[1] - 0.08 : Math.min(to - 0.4, Math.max(last + 0.9, from + ((to - from) * k) / list.length));
+      return r2(last);
+    });
+    list.forEach((s, k) => shots.push({ ...s, a: at[k], b: r2(k === list.length - 1 ? to : at[k + 1]), chapter: i }));
+  });
+  const MOVE = { in: "1,1.1,0,0", punch: "1.14,1.02,0,0", left: "1.1,1.1,2.5,0", right: "1.1,1.1,-2.5,0", up: "1.1,1.1,0,-2.5" }, IN = ["zoomin", "", "whip", "", "", "shake"];
+  const sfx = [[0.02, "click"]];
+  const view = (s) => { const w = s.w, h = (w * STAGE.h) / STAGE.w, x = Math.min(Math.max(0, s.x - w / 2), 1080 - w), y = Math.min(Math.max(0, s.y - h / 2), 1920 - h); return `${r2(x)} ${r2(y)} ${r2(w)} ${r2(h)}`; };
+  const pictures = shots.map((s, n) => {
+    const len = Math.max(0.5, s.b - s.a), enter = n ? IN[n % IN.length] : "";
+    if (n) sfx.push([Math.max(0, s.a - 0.08), enter === "whip" ? "whoosh" : enter === "shake" ? "hit" : n % 2 ? "click" : "wa_pop"]);
+    let inner;
+    if (s.art.startsWith("clip_")) {
+      // The live site, large: the part that matters fills the stage. x = 1: the same clip, closer.
+      const c = clips[s.art], close = s.x === 1, w = close ? 1500 : STAGE.w, h = (w * 844) / 390, cy = (c.look[1] + c.look[3] / 2) * h, cx = (c.look[0] + c.look[2] / 2) * w;
+      const top = Math.min(0, Math.max(STAGE.h - h, STAGE.h / 2 - cy)), left = Math.min(0, Math.max(STAGE.w - w, STAGE.w / 2 - cx)), place = `position:absolute;width:${w}px;height:${r2(h)}px;left:${r2(left)}px;top:${r2(top)}px`;
+      inner = `<div class=vart data-kb="${close ? "1,1.06,0,0" : "1.08,1,0,0"}" style="${g(an("kb", s.a, len))}"><img src="a/clips/${s.art}-dark-end.jpg" style="${place}"><video id="vc${n}" src="a/clips/${s.art}-dark.mp4" muted playsinline data-start="${r2(s.a)}" data-duration="${r2(Math.min(c.dur, len))}" data-media-start="0" data-track-index="${60 + n}" style="${place}"></video></div>`;
+    } else {
+      const svg = puppet(files.puppets[s.art], `s${n}`, s.a, len).replace(/viewBox="0 0 1080 1920"/, `viewBox="${view(s)}" preserveAspectRatio="xMidYMid slice"`);
+      inner = `<div class=vart data-kb="${MOVE[s.move] || MOVE.in}" style="${g(an("kb", s.a, len))}">${svg}</div>`;
+    }
+    const shake = enter === "shake" ? an("shake", s.a + 0.02, 0.4) : "";
+    return sc(s.a, n === shots.length - 1 ? 0 : s.b, `<div class=sc style="${enter && !shake ? g(an(enter, s.a, 0.24)) : shake ? g(shake) : ""}">${inner}</div>`);
+  }).join("");
+  const badgeAt = r2(Math.max(0.5, Math.min(tl.seconds - 2.6, shots[shots.length - 1].a)));
+  const badge = meta.payoff?.badge || "חינם בביו";
+  const title = sc(0, badgeAt, head(meta.title, { top: HEAD.top, h: HEAD.h, max: 92, min: 50, inset: 90, css: "color:#fff;" }));
+  const brand = `<div class=vend style="top:${HEAD.top + 24}px;${g(an("pop", badgeAt, 0.35))}"><b data-t>${esc(badge)} · <bdi dir=ltr>@havrutaapp</bdi></b></div>`;
+  const still = (h) => h.replace(/ data-open/g, "");
+  return {
+    dur, sfx, cover: 0.6, coverHide: ".vsub", files: files.images, body: `<div class=vbg></div><div class=vstage>${still(pictures)}</div>${still(title)}${brand}${subtitles(tl, dur, loop)}`,
+    audio: mixer({ dur, voice: files.voice, sfx, bed, mix: { ...studio.audio, bed_db: cfg.bed_db, sfx_db: cfg.sfx_db } }),
+    css: `${CSS()}.vbg{position:absolute;inset:0;background:linear-gradient(180deg,#0b1324,#131c38 60%,#070b16)}
+    .vstage{position:absolute;top:${STAGE.top}px;left:${STAGE.x}px;width:${STAGE.w}px;height:${STAGE.h}px;overflow:hidden;border-radius:44px;background:#0b1324;box-shadow:0 30px 80px #000a,0 0 0 3px #ffffff26}.vstage .vimg{width:100%;height:100%}
+    .vend{position:absolute;inset-inline:0;text-align:center;z-index:35}.vend b{display:inline-block;font-family:Rubik;font-weight:800;font-size:52px;color:#0b0d12;background:#F6C84C;border-radius:40px;padding:22px 44px 26px}`,
+  };
+}
+const mixer = (mix) => async (out) => { fs.writeFileSync(out + ".json", JSON.stringify(mix)); execFileSync(process.platform === "win32" ? "python" : "python3", [path.join(ROOT, "voice/mix.py"), out + ".json", out]); };
+const subtitles = (tl, dur, loop) => tl.subtitles.map((s, i) => {
+  const next = tl.subtitles[i + 1]?.start ?? dur, to = r2(Math.min(next, s.end + 0.35, dur - loop));
+  return to <= s.start ? "" : `<div class=vsub style="--s:${r2(s.start)} ${to}"><p data-fit="${LAYOUT.subFont},${LAYOUT.subHeight}">${s.words.map(([w, a, b], k) => `<span data-t data-behind class=vw1 style="${g(an("lit", Math.max(0, a), Math.max(0.12, (s.words[k + 1]?.[1] ?? b) - a)))}"><bdi>${esc(w)}</bdi></span>`).join(" ")}</p></div>`;
+}).join("");
+const CSS = () => `.vart{position:absolute;inset:0}.h mark,.h mark .w{text-shadow:none}.vimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+    .vsub{position:absolute;top:${LAYOUT.subTop}px;height:${LAYOUT.subHeight}px;inset-inline:${LAYOUT.subSide}px;display:flex;align-items:center;justify-content:center;z-index:40}.vsub p{width:fit-content;max-width:100%;text-align:center;font-family:Rubik;font-weight:800;line-height:1.3;text-wrap:balance;color:#fff;background:#05070d59;border-radius:24px;padding:4px 14px 8px}.vw1{display:inline-block;border-radius:12px;padding:0 7px;color:#fff;text-shadow:0 0 6px #000,0 0 6px #000,0 3px 12px #000,2px 2px 0 #05070d,-2px 2px 0 #05070d,2px -2px 0 #05070d,-2px -2px 0 #05070d}`;
+
 module.exports = (meta, tl, { skin, bed }, files) => {
+  if (files.puppets && meta.chapters.every((c) => c.shots?.length)) return staged(meta, tl, { bed }, files);
   const cfg = V(), dur = r2(tl.seconds + cfg.tail_seconds), loop = studio.video.loop_seconds, ch = meta.chapters, tie = meta.dna.product_tie_in;
   const own = ch.findIndex((c) => c.visual === "clip"), last = ch.length - 1;
   const pay = tie !== "subtle_brand_only" && own !== last && !(tie === "mid_reveal" && own >= 0), payAt = r2(Math.max(tl.chapters[last].start + 0.8, tl.seconds - cfg.payoff_seconds));
@@ -55,8 +113,7 @@ module.exports = (meta, tl, { skin, bed }, files) => {
     const a = tl.chapters[i].start, b = i === last ? 0 : tl.chapters[i].end;
     if (i) sfx.push([Math.max(0, a - 0.12), "whoosh"]);
     const title = i ? "" : head(meta.title, { top: 330, h: 260, max: 108, min: 56, inset: 76, css: "color:#fff;text-shadow:0 6px 30px #000c;" });
-    const bar = `<div class=vprog>${ch.map((_, k) => `<i>${k < i ? "<b></b>" : k === i ? `<b style="${g(an("fill", Math.max(0.02, a), Math.max(0.5, tl.chapters[i].end - a)))}"></b>` : ""}</i>`).join("")}</div>`;
-    const body = picture(c, i) + (c.visual === "clip" ? "" : `<div class=vshade></div>`) + title + bar;
+    const body = picture(c, i) + (c.visual === "clip" ? "" : `<div class=vshade></div>`) + title;
     return sc(a, b, i ? `<div class=sc style="${g(an("zoomin", a, 0.35))}">${body}</div>` : body);
   }).join("");
   let end = "";
@@ -67,19 +124,14 @@ module.exports = (meta, tl, { skin, bed }, files) => {
   }
   const brandAt = r2(Math.max(0.5, pay ? payAt + 0.6 : own === last ? tl.chapters[last].start + 0.6 : tl.seconds - 3));
   const badge = meta.payoff?.badge, brand = `<div class="vh${badge ? " big" : ""}" style="${g(an("pop", brandAt, 0.35))}"><b data-t>${badge ? `${esc(badge)} · <bdi dir=ltr>@havrutaapp</bdi>` : "@havrutaapp"}</b></div>`;
-  const subs = tl.subtitles.map((s, i) => {
-    const next = tl.subtitles[i + 1]?.start ?? dur, to = r2(Math.min(next, s.end + 0.35, dur - loop));
-    return to <= s.start ? "" : `<div class=vsub style="--s:${r2(s.start)} ${to}"><p data-fit="${LAYOUT.subFont},${LAYOUT.subHeight}">${s.words.map(([w, a, b], k) => `<span data-t data-behind class=vw1 style="${g(an("lit", Math.max(0, a), Math.max(0.12, (s.words[k + 1]?.[1] ?? b) - a)))}"><bdi>${esc(w)}</bdi></span>`).join(" ")}</p></div>`;
-  }).join("");
+  const subs = subtitles(tl, dur, loop);
   const mix = { dur, voice: files.voice, sfx, bed, mix: { ...studio.audio, bed_db: cfg.bed_db, sfx_db: cfg.sfx_db } };
   return {
-    dur, sfx, cover: 0.6, coverHide: ".vsub,.vprog", files: files.images, body: scenes + end + brand + subs,
-    audio: async (out) => { fs.writeFileSync(out + ".json", JSON.stringify(mix)); execFileSync(process.platform === "win32" ? "python" : "python3", [path.join(ROOT, "voice/mix.py"), out + ".json", out]); },
-    css: `.vart{position:absolute;inset:0}.h mark,.h mark .w{text-shadow:none}.vimg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.vshade{position:absolute;inset:0;background:linear-gradient(#000b 0,#0007 22%,#0000 40%,#0000 55%,#000a 70%,#0006 100%)}
-    .vprog{position:absolute;top:224px;inset-inline:60px;display:flex;gap:12px;z-index:25}.vprog i{flex:1;height:10px;border-radius:6px;background:#ffffff4d;overflow:hidden;display:block}.vprog b{display:block;width:100%;height:100%;background:#F6C84C}
-    .vsub{position:absolute;top:${LAYOUT.subTop}px;height:${LAYOUT.subHeight}px;inset-inline:${LAYOUT.subSide}px;display:flex;align-items:flex-end;justify-content:center;z-index:40}.vsub p{width:fit-content;max-width:100%;text-align:center;font-family:Rubik;font-weight:800;line-height:1.3;text-wrap:balance;color:#fff;background:#05070d59;border-radius:24px;padding:4px 14px 8px}.vw1{display:inline-block;border-radius:12px;padding:0 7px;color:#fff;text-shadow:0 0 6px #000,0 0 6px #000,0 3px 12px #000,2px 2px 0 #05070d,-2px 2px 0 #05070d,2px -2px 0 #05070d,-2px -2px 0 #05070d}
-    .vh{position:absolute;top:1196px;inset-inline:0;text-align:center;z-index:35}.vh b{display:inline-block;direction:ltr;font-size:34px;color:#fff;background:#0b1324e0;border-radius:30px;padding:4px 24px 8px}
-    .vh.big{top:1168px}.vh.big b{direction:rtl;font-family:Rubik;font-weight:800;font-size:44px;color:#0b0d12;background:#F6C84C;padding:10px 34px 14px}
+    dur, sfx, cover: 0.6, coverHide: ".vsub", files: files.images, body: scenes + end + brand + subs,
+    audio: mixer(mix),
+    css: `${CSS()}.vshade{position:absolute;inset:0;background:linear-gradient(#000b 0,#0007 22%,#0000 40%,#0000 55%,#000a 70%,#0006 100%)}
+    .vh{position:absolute;top:1236px;inset-inline:0;text-align:center;z-index:35}.vh b{display:inline-block;direction:ltr;font-size:34px;color:#fff;background:#0b1324e0;border-radius:30px;padding:4px 24px 8px}
+    .vh.big{top:1208px}.vh.big b{direction:rtl;font-family:Rubik;font-weight:800;font-size:44px;color:#0b0d12;background:#F6C84C;padding:10px 34px 14px}
     .vspark{position:absolute;width:12px;height:12px;border-radius:6px;background:#ffd45e;box-shadow:0 0 18px 6px #ff9d2ecc}.vglow{position:absolute;left:640px;top:850px;width:520px;height:420px;border-radius:50%;background:radial-gradient(closest-side,#fff3c2cc,#ffb32e55,#0000)}.vpulse{position:absolute;inset:0;box-shadow:inset 0 0 260px 90px #c62839}
     .vct{position:absolute;inset-inline:80px;text-align:center;font-family:Rubik;font-size:64px;font-weight:900;color:#fff}.vrow{position:absolute;inset-inline:80px 80px;display:grid;grid-template-columns:260px 1fr 170px;align-items:center;gap:24px;color:#fff;font-size:42px;font-weight:700}.vbar{height:74px;border-radius:20px;background:#ffffff1f;overflow:hidden}.vbar i{display:block;height:100%;border-radius:20px}.vrow b{font-family:Rubik;font-size:56px;text-align:end}`,
   };
