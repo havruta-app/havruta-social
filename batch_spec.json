@@ -1,134 +1,33 @@
 {
- "generation": 4,
- "drop": [
-  "g2-wa-sheet",
-  "g2-db-quota"
+ "generation": 5,
+ "learned": [
+  "Gen 5: one story slot, ready backlog piece g3-st-recall tests contrarian_flip (0 tries)."
  ],
  "items": [
   {
-   "id": "g4-np-sylvester",
-   "type": "reel",
-   "at": "2026-12-31T19:37",
-   "track": "moodle_chaos",
-   "template": "notification_panic",
-   "topic": "deadlines",
-   "concept": "sylvester_deadline",
-   "hook_type": "relatable_pov",
-   "hook_formula": "deadline",
-   "cta_trigger": "tag_friend",
-   "source": "wildcard",
-   "parent_id": null,
-   "moment": "sylvester",
-   "theme_skin": "havruta_midnight",
-   "audio_bed": "bed_urgent_tick",
-   "caption": "23:55 בסילבסטר. כולם סופרים לאחור, ואתם עוד מעלים PDF.\n\nכל ההגשות מהמודל ברשימה אחת, אז לפחות תדעו מראש מה מחכה לכם בחצות. החיבור למודל נבדק בטכניון ובאוניברסיטת חיפה.\n\nתייגו את מי שמגיש היום ב-23:59. הקישור בביו.\n\n#סילבסטר #סטודנטים #אוניברסיטה #מכללה #מודל",
-   "p": {
-    "clock": "23:55",
-    "date": "יום חמישי, 31 בדצמבר",
-    "wallpaper": "blue",
-    "hook": "כולם סופרים לאחור. [[ההגשה ב-23:59]]",
-    "alerts": [
-     {
-      "app": "group",
-      "title": "דנה: עשר! תשע! שמונה!"
-     },
-     {
-      "app": "moodle",
-      "title": "תרגיל 4",
-      "text": "ההגשה היום ב-23:59"
-     },
-     {
-      "app": "group",
-      "title": "עומר: מישהו פתר את שאלה 3?"
-     },
-     {
-      "app": "mom",
-      "title": "שנה טובה! איפה אתם?"
-     }
-    ],
-    "turn": "שנה חדשה. [[אותו דדליין.]]",
-    "payoff": {
-     "screen": "tasks",
-     "title": "כל ההגשות, [[ברשימה אחת]]"
-    },
-    "cta": "תייגו את מי שמגיש בחצות"
-   }
-  },
-  {
-   "id": "g4-cc-resolution",
-   "type": "reel",
-   "at": "2027-01-01T11:07",
-   "track": "grades",
-   "template": "chaos_vs_calm",
-   "topic": "gpa_credits",
-   "concept": "resolution_no_excel",
-   "hook_type": "relatable_pov",
+   "id": "g3-st-recall",
+   "type": "story",
+   "track": "study_tools",
+   "template": "story",
+   "topic": "cram_cards",
+   "concept": "recall",
+   "hook_type": "myth_bust",
    "hook_formula": "contrarian_flip",
-   "cta_trigger": "share_to_group",
+   "cta_trigger": "link_in_bio",
    "source": "wildcard",
    "parent_id": null,
-   "moment": "new_year",
-   "theme_skin": "editorial_cream",
-   "audio_bed": "bed_clean_groove",
-   "caption": "החלטה ל-2027: מפסיקים לחשב ממוצע באקסל.\n\nמקלידים ציון שעוד לא קיבלתם, ורואים מה הוא עושה לממוצע. בלי נוסחאות ובלי v7_סופי.\n\nשלחו לחבר עם הגיליון. ההדגמה פתוחה, הקישור בביו.\n\n#2027 #סטודנטים #ממוצע #אוניברסיטה #מכללה",
+   "theme_skin": "kinetic_contrast",
    "p": {
-    "hook": "החלטה ל-2027: [[בלי אקסל ממוצעים]]",
-    "cuts": [
-     {
-      "kind": "files",
-      "label": "החלטה מ-2026",
-      "items": [
-       "ממוצע.xlsx",
-       "ממוצע_חדש.xlsx",
-       "ממוצע_סופי.xlsx",
-       "ממוצע_סופי_v7.xlsx"
-      ]
-     },
-     {
-      "kind": "sheet",
-      "label": "מי שבר את הנוסחה?",
-      "head": "ממוצע_סופי_v7.xlsx",
-      "rows": [
-       [
-        "קורס",
-        "נ״ז",
-        "ציון"
-       ],
-       [
-        "אינפי",
-        "5",
-        "78"
-       ],
-       [
-        "פיזיקה",
-        "4",
-        "?"
-       ],
-       [
-        "ממוצע",
-        "#REF!",
-        ""
-       ]
-      ]
-     },
-     {
-      "kind": "chat",
-      "label": "בקבוצה:",
-      "items": [
-       "איך מחשבים משוקלל?",
-       "לפי נקודות זכות",
-       "אז למה יצא 104?"
-      ]
-     }
+    "kicker": "רגע לפני שבוע חדש",
+    "title": "לקרוא שוב [[זה לא לזכור]]",
+    "body": [
+     "סגרו את הסיכום. מה אתם זוכרים ממנו?",
+     "זה מה שיהיה אתכם במבחן."
     ],
-    "calm": [
-     {
-      "clip": "clip_what_if",
-      "title": "מקלידים ציון, [[רואים ממוצע]]"
-     }
-    ],
-    "cta": "שלחו לחבר עם הגיליון"
-   }
+    "icon": "file",
+    "foot": "כרטיסיות חינם, הקישור בביו"
+   },
+   "at": "2027-01-09T21:37"
   }
  ]
 }

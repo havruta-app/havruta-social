@@ -1308,6 +1308,37 @@
         "post_hour": "morning_11_12",
         "is_trial_reel": false
       }
+    },
+    {
+      "id": "g3-st-recall",
+      "type": "story",
+      "publish_at": "2027-01-09T21:37:00+02:00",
+      "media": [
+        "media/g3-st-recall.jpg"
+      ],
+      "caption": "",
+      "status": "ready",
+      "origin": "g3-st-recall",
+      "features": [],
+      "dna": {
+        "generation": 3,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "study_tools",
+        "template": "story",
+        "theme_skin": "kinetic_contrast",
+        "audio_bed": "none",
+        "has_live_clip": false,
+        "topic": "cram_cards",
+        "concept": "recall",
+        "hook_type": "myth_bust",
+        "hook_formula": "contrarian_flip",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      }
     }
   ]
 }

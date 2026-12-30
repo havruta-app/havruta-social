@@ -1,7 +1,7 @@
 # What works
 
 <!-- scores:start -->
-Updated 2026-12-29T20:44 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
+Updated 2026-12-30T07:09 UTC. Generation 1: **open** (4 reels above 100 views, leader 4.8x the median). Mutation shock: off.
 Next batch: 80% explore, 20% crossover.
 
 Cold start: **on**, every track gets the same share until it has its first reels measured at +72h. Share of the next slots: grades 20%, moodle_chaos 20%, study_tools 20%, israeli_student 20%, community_privacy 20%.
@@ -101,3 +101,7 @@ First fair reading: +72 hours after each post, from 2 January 2027.
 ## Generation 3, 2026-12-29
 
 - The old look was one template in many colours; this batch tests four skins, live clips and music beds on the same ideas.
+
+## Generation 5, 2026-12-30
+
+- Gen 5: one story slot, ready backlog piece g3-st-recall tests contrarian_flip (0 tries).

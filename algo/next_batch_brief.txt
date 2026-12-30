@@ -1,9 +1,9 @@
 PLATEAU_SHOCK: off
-GENERATION: 4
-SLOTS: none, the queue is full. Do nothing.
+GENERATION: 5
+SLOTS story: 2027-01-09 21:37 study_tools/explore
 TRACKS (cold start: even split until each has its first measured reels): grades 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; moodle_chaos 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; study_tools 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; israeli_student 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet; community_privacy 0 reels measured, 0 views, 0 shares, 0 saves, watch none yet
 TOPICS of each track: grades: exam_grade, moed_b, gpa_credits, magen, drop_lowest; moodle_chaos: moodle_pain, grade_posted, deadlines, submission_quota, inline_pdf; study_tools: cram_cards, exam_night_panic, cheat_sheet, notion_import, pdf_notes; israeli_student: miluim, student_humor, appeal, partner, recording_chapters, timetable, free_windows; community_privacy: zero_server, study_room, starter_pack
-LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 01-03, battery 12-30, cheat_sheet 12-31, room_timer 12-31, four_hours 01-01, skip_assignments 01-01, friday 01-08, free_windows 01-02, pen_on_pdf 01-02, zero_server 01-03, miluim 01-07, changes 01-03, cram_mode 01-04, grade_traps 01-04, download_all 01-04, find 01-04, open_code 01-04, appeal_letter 01-05, study_room 01-05, what_if 01-05, gpa_credits 01-06, group_protocol 01-06, notion_import 01-06, quota_screen 01-06, grade_posted 01-07, sheet_guide 01-07, magen_takef 01-07, starter_pack 01-08
+LAST USE of an idea (again only 3 days later): dictionary 12-30, need_on_exam 12-30, battery 12-30, vs-reel-04-a4 12-31, sylvester_deadline 12-31, room_timer 12-31, four_hours 01-01, resolution_no_excel 01-01, friday 01-08, vs-reel-01-lamborghini 01-02, pen_on_pdf 01-02, vs-reel-02-flashlight 01-03, miluim 01-07, vs-reel-03-casino 01-03, changes 01-03, cram_mode 01-04, grade_traps 01-04, download_all 01-04, find 01-04, open_code 01-04, appeal_letter 01-05, vs-reel-05-silent 01-05, what_if 01-05, gpa_credits 01-06, group_protocol 01-06, notion_import 01-06, quota_screen 01-06, grade_posted 01-07, sheet_guide 01-07, magen_takef 01-07, starter_pack 01-08
 WINNERS (parent_id for exploit and crossover):
   old-272503 reel score 61, 153 views: exam_grade / question_debate
   old-525606 reel score 59, 142 views: zero_server / question_debate
@@ -17,6 +17,8 @@ GENES, best first (value, mean score, times tried; 0 = never tried):
   hook_type: myth_bust 50/2, panic_alert 50/4, before_after 49/3, number_shock 48/4, question_debate 52/18, relatable_pov 49/12
   hook_formula: before_after 50/0, callout 50/0, cold_open_demo 50/0, contrarian_flip 50/0, deadline 50/0, flop_record 50/0, head_to_head 50/0
   cta_trigger: comment_number 50/0, save_for_finals 50/0, share_to_group 50/0, tag_friend 50/0, link_in_bio 50/43
-  duration_bucket: short_11_15s 50/0, ultra_short_7_10s 50/0, mid_16_22s 49/5, long_over_22s 51/13
+  duration_bucket: short_11_15s 50/0, ultra_short_7_10s 50/0, mid_16_22s 49/5
 DEPRECATED (never use): none
-BACKLOG, ready pieces in algo/backlog.json (copy one into batch_spec.json with `at`): g1-db-moedb (grades, reel), g1-st-sheet (study_tools, story), g1-np-grade (moodle_chaos, reel), g1-wa-night (study_tools, reel), g1-np-2359 (moodle_chaos, reel), g1-db-types (israeli_student, reel), g1-st-pomodoro (study_tools, story), g2-homework-100 (grades, reel), g2-gpa-credits-guide (grades, carousel), g2-downloads-to-zip (moodle_chaos, reel), g2-aim-75 (grades, reel), g2-moed-b-78 (grades, reel), g2-st-chapters (israeli_student, story), g2-st-pack (community_privacy, story), g3-st-recall (study_tools, story)
+TIMELY MOMENTS & CAMPUS PULSE (1 or 2 slots of the batch, where the track fits; the facts stay the same):
+  campus pages talk about: אירועים (3), סמסטר (2), מבחנים (2)
+BACKLOG, ready pieces in algo/backlog.json (copy one into batch_spec.json with `at`): g1-db-moedb (grades, reel), g1-st-sheet (study_tools, story), g1-np-grade (moodle_chaos, reel), g1-wa-night (study_tools, reel), g1-np-2359 (moodle_chaos, reel), g1-db-types (israeli_student, reel), g1-st-pomodoro (study_tools, story), g2-homework-100 (grades, reel), g2-gpa-credits-guide (grades, carousel), g2-downloads-to-zip (moodle_chaos, reel), g2-aim-75 (grades, reel), g2-moed-b-78 (grades, reel), g2-st-chapters (israeli_student, story), g2-st-pack (community_privacy, story), g3-st-recall (study_tools, story), g2-wa-sheet (study_tools, reel), g2-db-quota (moodle_chaos, reel)
