@@ -42,13 +42,17 @@ async function make(dir, name, b, OUT, film_) {
   const images = Object.fromEntries([1, 2, 3].map((n) => [`scene_${n}`, list.find((f) => new RegExp(`^scene_${n}\\.(png|jpe?g|webp)$`, "i").test(f))]).filter(([, f]) => f));
   // scene_N.mp4 beside (or instead of) the picture: the scene moves.
   const clips = Object.fromEntries([1, 2, 3].map((n) => [`scene_${n}`, list.find((f) => new RegExp(`^scene_${n}\\.(mp4|mov|webm)$`, "i").test(f))]).filter(([, f]) => f));
-  normalize(m); let bad = checkMeta(m, { ...clips, ...images }); if (bad.length) throw new Error(bad.join("; "));
+  normalize(m);
+  // meta.art: drawings of the channel's own (art/<name>/scene_N.svg) that move, in place of pictures.
+  const puppets = {};
+  for (const n of [1, 2, 3]) if (m.art && fs.existsSync(path.join(ROOT, "art", path.basename(m.art), `scene_${n}.svg`))) puppets[`scene_${n}`] = path.join(ROOT, "art", path.basename(m.art), `scene_${n}.svg`);
+  let bad = checkMeta(m, { ...clips, ...images, ...puppets }); if (bad.length) throw new Error(bad.join("; "));
   const id = `vs-${m.id.replace(/_/g, "-")}`, said = [m.title, m.caption, m.payoff?.title, ...(m.hashtags || []), ...m.chapters.flatMap((c) => [c.label, c.text, c.chart_data && JSON.stringify(c.chart_data)])].filter(Boolean).join("\n").replace(/\[\[|\]\]/g, "");
   const test = name.startsWith("_test"), taken = [...read("queue.json").items, ...read("published.json").items, ...read("voice_ready.json").items];
   if (!test && taken.some((i) => i.id === id)) throw new Error(`there is already a piece called ${id}: give meta.json a new id`);
   bad = claims(said); if (bad.length) throw new Error("not true or not allowed: " + bad.join("; "));
   const work = path.join(OUT, "work", id); fs.mkdirSync(work, { recursive: true });
-  const files = { images: {}, voice: path.join(work, "voice.wav") };
+  const files = { images: {}, puppets, voice: path.join(work, "voice.wav") };
   for (const [k, f] of Object.entries(images)) { run("ffmpeg", ["-v", "error", "-y", "-i", path.join(dir, f), "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-frames:v", "1", "-q:v", "3", `${work}/${k}.jpg`]); files.images[`a/img/${k}.jpg`] = `${work}/${k}.jpg`; }
   for (const [k, f] of Object.entries(clips)) {
     const still = `${work}/${k}.jpg`;
@@ -59,7 +63,10 @@ async function make(dir, name, b, OUT, film_) {
     files.images[`a/img/${k}.mp4`] = `${work}/${k}.mp4`;
   }
   console.log(`${id}: ${run("python3", ["voice/audio.py", dir, work]).split("\n").join(" | ")}`);
-  const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`)); bad = claims(tl.transcript); if (bad.length) throw new Error("said in the recording: " + bad.join("; "));
+  const tl = JSON.parse(fs.readFileSync(`${work}/timeline.json`)); bad = claims(tl.transcript);
+  // A preview never leaves this computer, so it is filmed and the problem is only said; anything bound for the queue stops here.
+  if (bad.length && args.includes("--no-publish")) console.log(`${id}: NOT FOR PUBLISHING as it is, said in the recording: ${bad.join("; ")}`);
+  else if (bad.length) throw new Error("said in the recording: " + bad.join("; "));
   // What was heard against what was said, and clean voice samples for later training: on the home computer only.
   if (!test && !process.env.GITHUB_ACTIONS) console.log(`${id}: ${run("python3", ["voice/dataset.py", id, work, path.join(dir, "meta.json")])}`);
   const skin = m.dna.theme_skin || "kinetic_contrast", bed = m.dna.audio_bed === "none" ? null : m.dna.audio_bed || "bed_chill_pulse";

@@ -1,0 +1,70 @@
+{
+  "id": "reel-04-a4",
+  "title": "אגדת [[דף ה-A4]] במבחן",
+  "caption": "דף נוסחאות טוב לא נכתב בפונט שלוש. בחברותא יש בונה דף נוסחאות להדפסה, בשתיים עד ארבע עמודות.\n\nחינם, בקישור בביו.",
+  "alt_text": "דף נוסחאות טוב לא נכתב בפונט שלוש. בחברותא יש בונה דף נוסחאות להדפסה, בשתיים עד ארבע עמודות.",
+  "hashtags": [
+    "#סטודנטים",
+    "#מבחנים",
+    "#דףנוסחאות",
+    "#אוניברסיטה",
+    "#חברותא"
+  ],
+  "topics": [
+    "study_tools"
+  ],
+  "chapters": [
+    {
+      "visual": "scene_1",
+      "text": "יש אגדת אינטרנט על מרצה שאמר לסטודנטים: תביאו למבחן כל מה שנכנס על דף A4. אז אחד מהם מביא סטודנט גאון מתואר שני, והעמיד אותו פיזית על הדף.",
+      "fx": [
+        "shake@והעמיד"
+      ],
+      "scene_prompt": "A lecture hall, a surprised old professor points at a grad student who stands proudly on a giant sheet of paper",
+      "motion": "The grad student drops onto the paper, the professor jumps in surprise"
+    },
+    {
+      "visual": "scene_2",
+      "text": "רובנו לא כאלה חוצפנים, ואנחנו פשוט דוחסים 400 נוסחאות בפונט שלוש בוורד, ואז במבחן משחקים איפה אפי עם נוסחה אחת בזמן שהשעון נגמר.",
+      "cue_phrase": "רובנו לא כאלה",
+      "fx": [
+        "pulse@נגמר"
+      ],
+      "scene_prompt": "A worried student searches a paper crammed with tiny lines with a big magnifying glass, a clock is ticking",
+      "motion": "The magnifying glass moves back and forth, the clock hand races, sweat drops fall"
+    },
+    {
+      "visual": "scene_3",
+      "text": "הטריק של המצטיינים: שלוש עמודות קבועות לפי סוג שאלה, וכל נוסחה שלא הופיעה בשלושת המבחנים האחרונים עפה לפח.",
+      "cue_phrase": "הטריק של המצטיינים",
+      "fx": [
+        "shake@לפח"
+      ],
+      "scene_prompt": "A tidy sheet with three colored columns, crumpled paper balls fly into a bin, a smiling student points",
+      "motion": "Paper balls fly into the bin, the student points and nods"
+    },
+    {
+      "visual": "clip",
+      "text": "ובמקום להילחם עם וורד שמתפרק מכל רווח, יש בונה דף נוסחאות מוכן להדפסה בחברותא. חינם בביו.",
+      "cue_phrase": "ובמקום להילחם",
+      "clip_id": "clip_cheat_sheet"
+    }
+  ],
+  "payoff": {
+    "title": "דף נוסחאות [[בלי וורד]]",
+    "clip": "clip_cheat_sheet",
+    "badge": "חינם בביו"
+  },
+  "dna": {
+    "source": "voice_story",
+    "generation": 1,
+    "track": "track_study_tools",
+    "reel_archetype": "comedy_explainer",
+    "hook_formula": "absurd_problem",
+    "visual_style": "ai_comic_3plus1",
+    "product_tie_in": "last_4s_punchline",
+    "cta_trigger": "bio_tool",
+    "theme_skin": "havruta_midnight",
+    "audio_bed": "bed_clean_groove"
+  }
+}

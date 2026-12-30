@@ -1,0 +1,71 @@
+{
+  "id": "reel-03-casino",
+  "title": "הטריק של [[הקזינו]]",
+  "caption": "לפני שניגשים למועד ב׳, שווה לחשב מה נפילה תעשה לממוצע. בחברותא יש סימולטור „מה אם”.\n\nחינם, בקישור בביו.",
+  "alt_text": "לפני שניגשים למועד ב׳, שווה לחשב מה נפילה תעשה לממוצע. בחברותא יש סימולטור „מה אם”.",
+  "hashtags": [
+    "#סטודנטים",
+    "#מועדב",
+    "#ממוצע",
+    "#מבחנים",
+    "#חברותא"
+  ],
+  "topics": [
+    "grades"
+  ],
+  "chapters": [
+    {
+      "visual": "scene_1",
+      "text": "בקזינו בלאס וגאס יש טריק פסיכולוגי שגורם לאנשים להפסיד בית שלם, וזה בדיוק מה שקורה לך במועד ב׳.",
+      "fx": [
+        "shake@בית"
+      ],
+      "scene_prompt": "A casino with a spinning roulette wheel and chips, a shocked player watches a small house fly away",
+      "motion": "The roulette spins, the house floats away, the player waves his arms"
+    },
+    {
+      "visual": "scene_2",
+      "text": "קוראים לזה אשליית המהמר. כשאתה מחזיק 76 ביד, המוח שלך לא מחשב את הסיכון, הוא רואה רק את ה-92 הדמיוני.",
+      "cue_phrase": "קוראים לזה אשליית",
+      "fx": [
+        "glow"
+      ],
+      "scene_prompt": "A happy student holds an exam paper with a red 76 while dreaming of a golden 92 in a big thought bubble",
+      "motion": "The thought bubble grows and sparkles, the student smiles dreamily"
+    },
+    {
+      "visual": "scene_3",
+      "text": "הבעיה שבאוניברסיטה הקזינו עוד יותר אכזרי, כי הציון האחרון מוחק את הקודם. שאלה אחת מהגיהנום וירדת ל-61. מהמרים מקצועיים לא יושבים לשולחן בלי לחשב נזק מראש.",
+      "cue_phrase": "הבעיה שבאוניברסיטה",
+      "fx": [
+        "pulse@מוחק",
+        "shake@ירדת"
+      ],
+      "scene_prompt": "A grinning professor spins a huge roulette wheel, a red 61 drops down and the student sinks in panic",
+      "motion": "The wheel spins, the number 61 slams down, the student panics"
+    },
+    {
+      "visual": "clip",
+      "text": "לפני שאתה מהמר על הממוצע שלך, תבדוק בחמש שניות בסימולטור של חברותא כמה נפילה תעלה לך. חינם בביו.",
+      "cue_phrase": "לפני שאתה מהמר",
+      "clip_id": "clip_what_if"
+    }
+  ],
+  "payoff": {
+    "title": "חשבו לפני [[מועד ב׳]]",
+    "clip": "clip_what_if",
+    "badge": "חינם בביו"
+  },
+  "dna": {
+    "source": "voice_story",
+    "generation": 1,
+    "track": "track_grades",
+    "reel_archetype": "math_mythbuster",
+    "hook_formula": "paradox_question",
+    "visual_style": "ai_comic_3plus1",
+    "product_tie_in": "last_4s_punchline",
+    "cta_trigger": "bio_tool",
+    "theme_skin": "havruta_midnight",
+    "audio_bed": "bed_clean_groove"
+  }
+}

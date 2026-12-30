@@ -1,0 +1,68 @@
+{
+  "id": "reel-02-flashlight",
+  "title": "התרמית של [[אפליקציית הפנס]]",
+  "caption": "כשמשהו חינם, שווה לשאול מי משלם. בחברותא אין שרת: מה שאתם מכניסים נשאר בדפדפן שלכם.\n\nחינם, בקישור בביו.",
+  "alt_text": "כשמשהו חינם, שווה לשאול מי משלם. בחברותא אין שרת: מה שאתם מכניסים נשאר בדפדפן שלכם.",
+  "hashtags": [
+    "#סטודנטים",
+    "#פרטיות",
+    "#לימודים",
+    "#אוניברסיטה",
+    "#חברותא"
+  ],
+  "topics": [
+    "community_privacy"
+  ],
+  "chapters": [
+    {
+      "visual": "scene_1",
+      "text": "פעם, אפליקציית פנס פשוטה באייפון עשתה מיליוני דולרים. מפנס! איך לעזאזל?",
+      "scene_prompt": "A surprised student in a dark room holds a glowing phone flashlight while gold coins rain down",
+      "motion": "The student looks at the phone in disbelief, coins keep falling, the light beam flickers"
+    },
+    {
+      "visual": "scene_2",
+      "text": "כי היא שאבה את המיקום של המשתמשים ומכרה אותו למפרסמים. ככה עובד כמעט כל חינם באינטרנט:",
+      "cue_phrase": "כי היא שאבה",
+      "fx": [
+        "shake@ומכרה"
+      ],
+      "scene_prompt": "A sly man in a black hat and coat pulls red map pins out of a phone into a money sack",
+      "motion": "Map pins fly out of the phone into the sack, the man grins and rubs his hands"
+    },
+    {
+      "visual": "scene_3",
+      "text": "יש שרתים שעולים הון, אז או שמוכרים אותך, או שתוקעים חומת תשלום ברגע הכי לחוץ.",
+      "cue_phrase": "יש שרתים שעולים",
+      "fx": [
+        "pulse@חומת",
+        "shake@לחוץ"
+      ],
+      "scene_prompt": "A stressed student at night grabs his head as a tall wall with a golden padlock rises from the desk",
+      "motion": "The wall with the padlock slams up, the student panics, the clock shakes"
+    },
+    {
+      "visual": "clip",
+      "text": "כשהקמתי את חברותא, עקפתי את המשחק. אין לנו שרת. הכול יושב מקומית בדפדפן שלך, ואפילו כשמשתפים קוויז בוואטסאפ, השאלות מקופלות בתוך הלינק. אפס שרתים שווה אפס סיבה לגבות ממך שקל, ואין לי אפילו דרך לראות שנכשלת בחדו״א. חינם בביו.",
+      "cue_phrase": "כשהקמתי את חברותא",
+      "clip_id": "clip_share_link"
+    }
+  ],
+  "payoff": {
+    "title": "בלי שרת, [[בדפדפן שלכם]]",
+    "clip": "clip_share_link",
+    "badge": "חינם בביו"
+  },
+  "dna": {
+    "source": "voice_story",
+    "generation": 1,
+    "track": "track_community_privacy",
+    "reel_archetype": "student_survival",
+    "hook_formula": "paradox_question",
+    "visual_style": "ai_comic_3plus1",
+    "product_tie_in": "last_4s_punchline",
+    "cta_trigger": "bio_tool",
+    "theme_skin": "havruta_midnight",
+    "audio_bed": "bed_clean_groove"
+  }
+}

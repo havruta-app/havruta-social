@@ -1,0 +1,67 @@
+{
+  "id": "reel-05-silent",
+  "title": "הבאג של [[מי שבוהה בך]] בשקט",
+  "caption": "לפעמים כל מה שצריך כדי לשבת ללמוד זה עוד מישהו על אותו טיימר. בחברותא יש חדרי לימוד עם טיימר ולוח משותף.\n\nבקישור בביו.",
+  "alt_text": "לפעמים כל מה שצריך כדי לשבת ללמוד זה עוד מישהו על אותו טיימר. בחברותא יש חדרי לימוד עם טיימר ולוח משותף.",
+  "hashtags": [
+    "#סטודנטים",
+    "#לימודים",
+    "#פומודורו",
+    "#ריכוז",
+    "#חברותא"
+  ],
+  "topics": [
+    "community_privacy"
+  ],
+  "chapters": [
+    {
+      "visual": "scene_1",
+      "text": "יש באג הזוי במוח האנושי שגורם לך לעבוד פי ארבע יותר מהר, רק אם מישהו יושב לידך ושותק. קוראים לזה אפקט הות׳ורן.",
+      "scene_prompt": "A student types furiously at a laptop while a calm person sits beside and silently stares",
+      "motion": "The hands type very fast, pages fly, the other person only blinks"
+    },
+    {
+      "visual": "scene_2",
+      "text": "כשאתה לבד מול מסך, המוח שלך הוא ילד בלי השגחה: פותח מצגת, ותוך ארבע עשרה שניות בודק כמה עולה אלפקה ביד שתיים.",
+      "cue_phrase": "כשאתה לבד",
+      "fx": [
+        "glow"
+      ],
+      "scene_prompt": "A dreamy student stares at a giant phone showing a cute fluffy alpaca, little hearts around",
+      "motion": "The alpaca bobs and hearts pulse, the student smiles"
+    },
+    {
+      "visual": "scene_3",
+      "text": "ברגע שיש עוד בן אדם על אותו טיימר, הבושה השקטה נועלת אותך על המשימה, בלי שהוא אפילו ידבר איתך.",
+      "cue_phrase": "ברגע שיש עוד",
+      "fx": [
+        "shake@נועלת"
+      ],
+      "scene_prompt": "Two students study quietly side by side under a big tomato timer, a padlock below",
+      "motion": "The timer hand turns, both type calmly, the padlock clicks into place"
+    },
+    {
+      "visual": "clip",
+      "text": "בגלל זה בניתי בחברותא חדרי למידה שקטים בדפדפן, עם טיימר ולוח משותף. קישור אחד, זורקים לחבר, ונכנסים למצב מכונה. בביו.",
+      "cue_phrase": "בגלל זה בניתי",
+      "clip_id": "clip_study_room"
+    }
+  ],
+  "payoff": {
+    "title": "לומדים [[ביחד]], בשקט",
+    "clip": "clip_study_room",
+    "badge": "חינם בביו"
+  },
+  "dna": {
+    "source": "voice_story",
+    "generation": 1,
+    "track": "track_community_privacy",
+    "reel_archetype": "brain_science",
+    "hook_formula": "paradox_question",
+    "visual_style": "ai_comic_3plus1",
+    "product_tie_in": "last_4s_punchline",
+    "cta_trigger": "bio_tool",
+    "theme_skin": "havruta_midnight",
+    "audio_bed": "bed_clean_groove"
+  }
+}

@@ -17,6 +17,7 @@ export function patch(workflow, v) {
 /** Which scenes of a folder must be drawn: [{name, scene_prompt}]. */
 export function wanted(meta, files, { regen = [], force = false } = {}) {
   const seen = new Set();
+  if (meta.art && !force && !regen.length) return [];  // drawn and moving: nothing to draw
   return meta.chapters.filter((c) => /^scene_\d$/.test(c.visual) && c.scene_prompt && !seen.has(c.visual) && seen.add(c.visual))
     .filter((c) => force || regen.includes(c.visual) || !files.some((f) => IMAGE(c.visual).test(f))).map((c) => ({ name: c.visual, scene_prompt: c.scene_prompt }));
 }

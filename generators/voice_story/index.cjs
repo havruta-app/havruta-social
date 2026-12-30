@@ -21,6 +21,11 @@ function effects(list, a, b, tl, len) {
   }
   return out;
 }
+/** A drawn scene, inline, so that its parts can move: every data-m gets this chapter's start and length. */
+function puppet(file, name, a, len) {
+  return fs.readFileSync(file, "utf8").replace(/id="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace("<svg ", '<svg class=vimg ')
+    .replace(/data-m="([a-z]+)"/g, (m, move) => `${m} style="${g(an(move, Math.max(0.02, a), len))}"`);
+}
 function chart(c, at) {
   const top = Math.max(...c.items.map((i) => +i[1]), 1), color = { good: "#34d399", bad: "#fb7185", plain: "#94a3b8" };
   return `<div class=vct style="top:520px"><span data-t>${esc(c.title)}</span></div>` + c.items.map((it, k) => `<div class=vrow style="top:${640 + k * 170}px"><div class=vrl data-t>${esc(it[0])}</div><div class=vbar><i style="width:${r2((it[1] / top) * 100)}%;background:${color[it[2] || "plain"]};${g(an("wide", at + 0.25 + k * 0.45, 0.6))}"></i></div><b class=num data-t>${esc(it[1])}${esc(c.unit || "")}</b></div>`).join("");
@@ -41,7 +46,10 @@ module.exports = (meta, tl, { skin, bed }, files) => {
     }
     if (c.visual === "chart") return `<div class=sc style="background:linear-gradient(160deg,#111a33,#090b10)">${chart(c.chart_data, a)}</div>`;
     const moving = !!files.images[`a/img/${c.visual}.mp4`], x = effects(c.fx, a, b, tl, len), shake = x.shake || (!c.fx && i === last && last ? an("shake", a + 0.25, 0.5) : "");
-    return `<div class=sc style="${shake ? g(shake) : ""}"><div class=vart data-kb="${c.kb || (moving ? "1,1.05,0,0" : KB[i % KB.length])}" style="${g(an("kb", a, len))}"><img class=vimg src="a/img/${c.visual}.jpg">${moving ? `<video class=vimg id="vs${i}" src="a/img/${c.visual}.mp4" muted playsinline data-start="${r2(a)}" data-duration="${r2(i === last ? dur - a : tl.chapters[i].end - a)}" data-media-start="0" data-track-index="${60 + i}"></video>` : ""}</div>${x.over}</div>`;
+    const art = files.puppets?.[c.visual]
+      ? `<div class=vart data-kb="${c.kb || KB[i % KB.length]}" style="${g(an("kb", a, len))}">${puppet(files.puppets[c.visual], c.visual, a, len)}</div>`
+      : `<div class=vart data-kb="${c.kb || (moving ? "1,1.05,0,0" : KB[i % KB.length])}" style="${g(an("kb", a, len))}"><img class=vimg src="a/img/${c.visual}.jpg">${moving ? `<video class=vimg id="vs${i}" src="a/img/${c.visual}.mp4" muted playsinline data-start="${r2(a)}" data-duration="${r2(i === last ? dur - a : tl.chapters[i].end - a)}" data-media-start="0" data-track-index="${60 + i}"></video>` : ""}</div>`;
+    return `<div class=sc style="${shake ? g(shake) : ""}">${art}${x.over}</div>`;
   };
   const scenes = ch.map((c, i) => {
     const a = tl.chapters[i].start, b = i === last ? 0 : tl.chapters[i].end;

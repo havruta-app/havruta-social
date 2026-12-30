@@ -9,5 +9,8 @@
  "clip_board": {"about":"two axes are drawn on the shared whiteboard","tone":"light","dur":3.57,"look":[0.128,0.545,0.769,0.308],"at":"2026-12-29"},
  "clip_quota": {"about":"8 of 10 is written down, and the count appears","dur":3.73,"look":[0.03,0.27,0.94,0.3],"at":"2026-12-29"},
  "clip_free": {"about":"busy hours are marked for a common free time","dur":3.27,"look":[0.095,0.201,0.81,0.322],"at":"2026-12-29"},
- "clip_notebooks": {"about":"a PDF in the notebooks, marked with a highlighter and a pen (next version only)","dur":4.4,"look":[0.077,0.737,0.687,0.114],"at":"2026-12-29"}
+ "clip_notebooks": {"about":"a PDF in the notebooks, marked with a highlighter and a pen (next version only)","dur":4.4,"look":[0.077,0.737,0.687,0.114],"at":"2026-12-29"},
+ "clip_share_link": {"dur":2.53,"look":[0,0.498,1,0.502],"at":"2026-12-30"},
+ "clip_study_room": {"dur":3.33,"look":[0,0.083,1,0.829],"at":"2026-12-30"},
+ "clip_cheat_sheet": {"dur":3.27,"look":[0,0.083,1,0.829],"at":"2026-12-30"}
 }
