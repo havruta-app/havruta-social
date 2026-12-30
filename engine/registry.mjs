@@ -17,7 +17,7 @@ export function storyOf(slug, root = ROOT) {
   const dir = path.join(root, "stories", slug), md = path.join(dir, "script.md"), json = path.join(dir, "story.json");
   const s = fs.existsSync(json) ? JSON.parse(fs.readFileSync(json, "utf8")) : null;
   // the fetched stories (numbers) built by an older director are built again by the renderer
-  if (s && !(/^\d\d$/.test(slug) && fs.existsSync(md) && s.director !== 4)) return s;
+  if (s && !(/^\d\d$/.test(slug) && fs.existsSync(md) && s.director !== 5)) return s;
   return fs.existsSync(md) ? direct(slug, fs.readFileSync(md, "utf8")) : null;
 }
 /** The screen the story shows (stories/clip-map.json). Throws when it has none. */

@@ -87,3 +87,13 @@ test("a story without a screen in the map fails, and nothing else is shown inste
   assert.throws(() => C.withClips("50", direct("50", "# x\n\nמשהו. ובחברותא זה. חינם בביו."), root), /no clip/);
   assert.ok(A.plan(R.sync(root).reg, 1, { root }).problems[0].includes("clip-map"));
 });
+test("all 100 drawings exist, and a reel never repeats one or moves the same way twice in a row", async () => {
+  const M = await import("../engine/visuals/matcher.mjs"), A = await import("../engine/visuals/AnimatedLineArt.mjs");
+  assert.equal(M.dictionary.length, 100);
+  for (const e of M.dictionary) A.resolve(e);
+  const next = M.picker("x", "מבחן מבחן מבחן"), got = Array.from({ length: 12 }, () => next("המבחן מחר"));
+  assert.equal(got[0].visual, "exam-sheet");
+  assert.equal(new Set(got.map((g) => g.visual)).size, got.length);
+  got.forEach((g, i) => i && assert.notEqual(g.motion, got[i - 1].motion));
+  assert.equal(M.score("למבורגיני")[0].e.id, "supercar");
+});

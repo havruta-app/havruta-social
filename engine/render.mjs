@@ -37,7 +37,7 @@ export async function renderStory(b, slug, { check = false, style: forced, fresh
   if (!voice) throw new Error("no voice.m4a in the folder");
   // the fetched stories (numbers) are always built by rules, so a newer director builds them again
   const json = path.join(dir, "story.json"), write = () => fs.writeFileSync(json, JSON.stringify(direct(slug, fs.readFileSync(path.join(dir, "script.md"), "utf8")), null, 1));
-  if (!fs.existsSync(json) || (/^\d\d$/.test(slug) && JSON.parse(fs.readFileSync(json, "utf8")).director !== 4)) {
+  if (!fs.existsSync(json) || (/^\d\d$/.test(slug) && JSON.parse(fs.readFileSync(json, "utf8")).director !== 5)) {
     write();
     console.log(`${slug}: story.json built from script.md`);
   }

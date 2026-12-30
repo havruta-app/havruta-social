@@ -15,7 +15,7 @@ function opening(story, hook) {
     const w = words(title).slice(0, 6), cut = Math.ceil(w.length / 2);
     const lines = [w.slice(0, cut).join(" "), w.slice(cut).join(" ")].filter(Boolean);
     const size = Math.max(84, Math.min(150, Math.floor(1500 / Math.max(...lines.map((l) => l.length)))));
-    return { type: "punch", lines: lines.map((t, i) => ({ t, size, color: i ? "GOLD" : "WHITE" })) };
+    return { type: "punch", visual: first.visual, motion: first.motion, lines: lines.map((t, i) => ({ t, size, color: i ? "GOLD" : "WHITE" })) };
   }
   if (hook === "3d-era-portal") return { type: "3d-era-portal", year: year(story.chapters[0].text), title: first.title };
   return first;
