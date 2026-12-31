@@ -188,7 +188,7 @@
         "media/g2-st-room.jpg"
       ],
       "caption": "",
-      "status": "ready",
+      "status": "publishing",
       "origin": "g2-st-room",
       "features": [],
       "dna": {
@@ -209,7 +209,9 @@
         "duration_bucket": null,
         "post_hour": "evening_19_20",
         "is_trial_reel": false
-      }
+      },
+      "container": "18197686099406855",
+      "started": "2026-12-31T19:12:39+00:00"
     },
     {
       "id": "g1-ed-4hours",
