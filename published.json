@@ -83,6 +83,36 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-30T19:11:51+00:00"
+    },
+    {
+      "id": "vs-reel-04-a4",
+      "type": "reel",
+      "media_id": "17997284769071086",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "voice_story",
+        "track": "study_tools",
+        "template": "voice_story",
+        "theme_skin": "havruta_midnight",
+        "style_id": "bold-pop-kinetic",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "04-a4-cheatsheet",
+        "concept": "vs-reel-04-a4",
+        "title": "אגדת דף ה-A4 במבחן",
+        "hook_type": "voice_story",
+        "hook_formula": "absurd_problem",
+        "reel_archetype": "comedy_explainer",
+        "visual_style": "diagram_story",
+        "product_tie_in": "last_4s_punchline",
+        "cta_trigger": "bio_tool",
+        "duration_sec": 33.8,
+        "duration_bucket": "voice_30_38",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-31T10:42:54+00:00"
     }
   ]
 }
