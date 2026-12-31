@@ -113,6 +113,32 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-31T10:42:54+00:00"
+    },
+    {
+      "id": "g4-np-sylvester",
+      "type": "reel",
+      "media_id": "18358629127270063",
+      "dna": {
+        "generation": 4,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "moodle_chaos",
+        "template": "notification_panic",
+        "theme_skin": "havruta_midnight",
+        "audio_bed": "bed_urgent_tick",
+        "has_live_clip": false,
+        "topic": "deadlines",
+        "concept": "sylvester_deadline",
+        "moment": "sylvester",
+        "hook_type": "relatable_pov",
+        "hook_formula": "deadline",
+        "cta_trigger": "tag_friend",
+        "duration_sec": 10.3,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-31T17:42:51+00:00"
     }
   ]
 }
