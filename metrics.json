@@ -16,6 +16,24 @@
         "follows": "(#10) Not enough viewers for the media to show insights",
         "profile_visits": "(#10) Not enough viewers for the media to show insights"
       }
+    },
+    {
+      "id": "g1-ed-dict",
+      "type": "carousel",
+      "slot": "24h",
+      "age_h": 24.2,
+      "at": "2026-12-31T14:22:14+00:00",
+      "metrics": {
+        "views": 9,
+        "reach": 4,
+        "saved": 0,
+        "shares": 0,
+        "likes": 2,
+        "comments": 0,
+        "follows": 0,
+        "profile_visits": 1
+      },
+      "unavailable": {}
     }
   ],
   "baseline": [
