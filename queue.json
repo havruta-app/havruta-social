@@ -152,7 +152,7 @@
       ],
       "cover": "media/g4-np-sylvester.jpg",
       "caption": "23:55 בסילבסטר. כולם סופרים לאחור, ואתם עוד מעלים PDF.\n\nכל ההגשות מהמודל ברשימה אחת, אז לפחות תדעו מראש מה מחכה לכם בחצות. החיבור למודל נבדק בטכניון ובאוניברסיטת חיפה.\n\nתייגו את מי שמגיש היום ב-23:59. הקישור בביו.\n\n#סילבסטר #סטודנטים #אוניברסיטה #מכללה #מודל",
-      "status": "ready",
+      "status": "publishing",
       "origin": "g4-np-sylvester",
       "features": [
         "deadlines"
@@ -176,7 +176,9 @@
         "duration_bucket": "ultra_short_7_10s",
         "post_hour": "evening_19_20",
         "is_trial_reel": false
-      }
+      },
+      "container": "18197674420406855",
+      "started": "2026-12-31T17:42:37+00:00"
     },
     {
       "id": "g2-st-room",
