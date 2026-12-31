@@ -139,6 +139,31 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-31T17:42:51+00:00"
+    },
+    {
+      "id": "g2-st-room",
+      "type": "story",
+      "media_id": "18087225266737682",
+      "dna": {
+        "generation": 2,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "community_privacy",
+        "template": "story",
+        "theme_skin": "havruta_midnight",
+        "audio_bed": "none",
+        "has_live_clip": false,
+        "topic": "study_room",
+        "concept": "room_timer",
+        "hook_type": "relatable_pov",
+        "hook_formula": "if_this",
+        "cta_trigger": "link_in_bio",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "evening_19_20",
+        "is_trial_reel": false
+      },
+      "published_at": "2026-12-31T19:12:44+00:00"
     }
   ]
 }
