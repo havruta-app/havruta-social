@@ -110,7 +110,7 @@
       ],
       "cover": "media/vs-reel-04-a4.jpg",
       "caption": "דף נוסחאות טוב לא נכתב בפונט שלוש. בחברותא יש בונה דף נוסחאות להדפסה.\n\nשמרו למבחן הבא ושלחו לקבוצה של הקורס. הקישור בביו @havrutaapp\n\n#סטודנטים #מבחנים #דףנוסחאות #אוניברסיטה #חברותא",
-      "status": "ready",
+      "status": "publishing",
       "origin": "vs-reel-04-a4",
       "features": [
         "cheat_sheet"
@@ -139,7 +139,9 @@
         "post_hour": "morning_11_12",
         "is_trial_reel": false
       },
-      "publish_at": "2026-12-31T12:37:00+02:00"
+      "publish_at": "2026-12-31T12:37:00+02:00",
+      "container": "18197626537406855",
+      "started": "2026-12-31T10:42:41+00:00"
     },
     {
       "id": "g4-np-sylvester",
