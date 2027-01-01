@@ -306,7 +306,7 @@
         "media/g1-st-friday.jpg"
       ],
       "caption": "",
-      "status": "ready",
+      "status": "publishing",
       "origin": "g1-st-friday",
       "features": [],
       "dna": {
@@ -327,7 +327,9 @@
         "duration_bucket": null,
         "post_hour": "morning_11_12",
         "is_trial_reel": false
-      }
+      },
+      "container": "18197782600406855",
+      "started": "2027-01-01T10:42:37+00:00"
     },
     {
       "id": "g2-cc-free",
