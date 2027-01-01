@@ -270,7 +270,7 @@
       ],
       "cover": "media/g4-cc-resolution.jpg",
       "caption": "החלטה ל-2027: מפסיקים לחשב ממוצע באקסל.\n\nמקלידים ציון שעוד לא קיבלתם, ורואים מה הוא עושה לממוצע. בלי נוסחאות ובלי v7_סופי.\n\nשלחו לחבר עם הגיליון. ההדגמה פתוחה, הקישור בביו.\n\n#2027 #סטודנטים #ממוצע #אוניברסיטה #מכללה",
-      "status": "ready",
+      "status": "publishing",
       "origin": "g4-cc-resolution",
       "features": [
         "what_if"
@@ -294,7 +294,9 @@
         "duration_bucket": "ultra_short_7_10s",
         "post_hour": "morning_11_12",
         "is_trial_reel": false
-      }
+      },
+      "container": "18197777338406855",
+      "started": "2027-01-01T09:12:37+00:00"
     },
     {
       "id": "g1-st-friday",
