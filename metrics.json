@@ -89,6 +89,23 @@
         "reels_skip_rate": 70
       },
       "unavailable": {}
+    },
+    {
+      "id": "g2-st-room",
+      "type": "story",
+      "slot": "20h",
+      "age_h": 21.2,
+      "at": "2027-01-01T16:22:10+00:00",
+      "metrics": {
+        "views": 9,
+        "reach": 7,
+        "shares": 0,
+        "replies": 0,
+        "navigation": 8,
+        "follows": 0,
+        "profile_visits": 0
+      },
+      "unavailable": {}
     }
   ],
   "baseline": [
