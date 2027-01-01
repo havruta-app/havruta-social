@@ -70,6 +70,25 @@
         "reels_skip_rate": 60
       },
       "unavailable": {}
+    },
+    {
+      "id": "vs-reel-04-a4",
+      "type": "reel",
+      "slot": "24h",
+      "age_h": 25.7,
+      "at": "2027-01-01T12:22:10+00:00",
+      "metrics": {
+        "views": 22,
+        "reach": 19,
+        "saved": 0,
+        "shares": 0,
+        "likes": 2,
+        "comments": 0,
+        "ig_reels_avg_watch_time": 12758,
+        "ig_reels_video_view_total_time": 280696,
+        "reels_skip_rate": 70
+      },
+      "unavailable": {}
     }
   ],
   "baseline": [
