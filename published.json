@@ -189,6 +189,32 @@
         "is_trial_reel": false
       },
       "published_at": "2027-01-01T07:13:29+00:00"
+    },
+    {
+      "id": "g4-cc-resolution",
+      "type": "reel",
+      "media_id": "18198297925408723",
+      "dna": {
+        "generation": 4,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "grades",
+        "template": "chaos_vs_calm",
+        "theme_skin": "editorial_cream",
+        "audio_bed": "bed_clean_groove",
+        "has_live_clip": true,
+        "topic": "gpa_credits",
+        "concept": "resolution_no_excel",
+        "moment": "new_year",
+        "hook_type": "relatable_pov",
+        "hook_formula": "contrarian_flip",
+        "cta_trigger": "share_to_group",
+        "duration_sec": 8.7,
+        "duration_bucket": "ultra_short_7_10s",
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "published_at": "2027-01-01T09:12:51+00:00"
     }
   ]
 }
