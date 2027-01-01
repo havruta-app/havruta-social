@@ -215,6 +215,31 @@
         "is_trial_reel": false
       },
       "published_at": "2027-01-01T09:12:51+00:00"
+    },
+    {
+      "id": "g1-st-friday",
+      "type": "story",
+      "media_id": "18069799616633950",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "israeli_student",
+        "template": "story",
+        "theme_skin": "editorial_cream",
+        "audio_bed": "none",
+        "has_live_clip": false,
+        "topic": "student_humor",
+        "concept": "friday",
+        "hook_type": "relatable_pov",
+        "hook_formula": "permission",
+        "cta_trigger": "none",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "published_at": "2027-01-01T10:42:42+00:00"
     }
   ]
 }
