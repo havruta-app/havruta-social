@@ -164,6 +164,31 @@
         "is_trial_reel": false
       },
       "published_at": "2026-12-31T19:12:44+00:00"
+    },
+    {
+      "id": "g1-ed-4hours",
+      "type": "carousel",
+      "media_id": "18205053988386264",
+      "dna": {
+        "generation": 1,
+        "parent_id": null,
+        "source": "wildcard",
+        "track": "study_tools",
+        "template": "editorial_guide",
+        "theme_skin": "editorial_cream",
+        "audio_bed": "none",
+        "has_live_clip": true,
+        "topic": "exam_night_panic",
+        "concept": "four_hours",
+        "hook_type": "number_shock",
+        "hook_formula": "if_this",
+        "cta_trigger": "save_for_finals",
+        "duration_sec": null,
+        "duration_bucket": null,
+        "post_hour": "morning_11_12",
+        "is_trial_reel": false
+      },
+      "published_at": "2027-01-01T07:13:29+00:00"
     }
   ]
 }
