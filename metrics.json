@@ -125,6 +125,41 @@
         "reels_skip_rate": 56.3
       },
       "unavailable": {}
+    },
+    {
+      "id": "g1-ed-4hours",
+      "type": "carousel",
+      "slot": "24h",
+      "age_h": 25.1,
+      "at": "2027-01-02T08:22:27+00:00",
+      "metrics": {
+        "views": 10,
+        "reach": 2,
+        "saved": 0,
+        "shares": 0,
+        "likes": 2,
+        "comments": 0,
+        "follows": 0,
+        "profile_visits": 0
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "g1-st-friday",
+      "type": "story",
+      "slot": "20h",
+      "age_h": 21.7,
+      "at": "2027-01-02T08:22:27+00:00",
+      "metrics": {
+        "views": 6,
+        "reach": 5,
+        "shares": 0,
+        "replies": 0,
+        "navigation": 5,
+        "follows": 0,
+        "profile_visits": 0
+      },
+      "unavailable": {}
     }
   ],
   "baseline": [
