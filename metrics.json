@@ -160,6 +160,25 @@
         "profile_visits": 0
       },
       "unavailable": {}
+    },
+    {
+      "id": "g4-cc-resolution",
+      "type": "reel",
+      "slot": "24h",
+      "age_h": 25.2,
+      "at": "2027-01-02T10:22:09+00:00",
+      "metrics": {
+        "views": 14,
+        "reach": 11,
+        "saved": 0,
+        "shares": 0,
+        "likes": 1,
+        "comments": 0,
+        "ig_reels_avg_watch_time": 2026,
+        "ig_reels_video_view_total_time": 26347,
+        "reels_skip_rate": 83.3
+      },
+      "unavailable": {}
     }
   ],
   "baseline": [
